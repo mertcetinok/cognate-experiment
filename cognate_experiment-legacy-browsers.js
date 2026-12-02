@@ -2398,19 +2398,18 @@ function trialRoutineEnd(snapshot) {
     });
     psychoJS.experiment.addData('trial.stopped', globalClock.getTime());
     // Run 'End Routine' code from pos_code
-    if ((mouse.clicked_name.length > 0)) {
-        resp = mouse.clicked_name.slice((- 1))[0];
+    if (mouse.clicked_name.length > 0) {
+        resp = mouse.clicked_name.slice(-1)[0];
     } else {
         resp = "timeout";
     }
-    if ((resp === "img_target")) {
+    if (resp === "img_target") {
         corr = 1;
     } else {
         corr = 0;
     }
     psychoJS.experiment.addData("response", resp);
     psychoJS.experiment.addData("correct", corr);
-    
     snd.stop();  // ensure sound has stopped at end of Routine
     // store data for psychoJS.experiment (ExperimentHandler)
     psychoJS.experiment.addData('mouse.x', mouse.x);
