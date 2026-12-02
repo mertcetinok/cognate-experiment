@@ -52,6 +52,9 @@ flowScheduler.add(welcomeRoutineEnd());
 flowScheduler.add(consentRoutineBegin());
 flowScheduler.add(consentRoutineEachFrame());
 flowScheduler.add(consentRoutineEnd());
+flowScheduler.add(demographicsRoutineBegin());
+flowScheduler.add(demographicsRoutineEachFrame());
+flowScheduler.add(demographicsRoutineEnd());
 const audio_loopLoopScheduler = new Scheduler(psychoJS);
 flowScheduler.add(audio_loopLoopBegin(audio_loopLoopScheduler));
 flowScheduler.add(audio_loopLoopScheduler);
@@ -97,6 +100,9 @@ flowScheduler.add(tr_loopLoopScheduler);
 flowScheduler.add(tr_loopLoopEnd);
 
 
+flowScheduler.add(leapqRoutineBegin());
+flowScheduler.add(leapqRoutineEachFrame());
+flowScheduler.add(leapqRoutineEnd());
 flowScheduler.add(debriefRoutineBegin());
 flowScheduler.add(debriefRoutineEachFrame());
 flowScheduler.add(debriefRoutineEnd());
@@ -172,11 +178,6 @@ psychoJS.start({
     {'name': 'images/butterfly.png', 'path': 'images/butterfly.png'},
     {'name': 'images/vacuum_cleaner.png', 'path': 'images/vacuum_cleaner.png'},
     {'name': 'images/camera.png', 'path': 'images/camera.png'},
-    {'name': 'audio/tc_champion.wav', 'path': 'audio/tc_champion.wav'},
-    {'name': 'images/medal.png', 'path': 'images/medal.png'},
-    {'name': 'images/padlock.png', 'path': 'images/padlock.png'},
-    {'name': 'images/pear.png', 'path': 'images/pear.png'},
-    {'name': 'images/shield.png', 'path': 'images/shield.png'},
     {'name': 'audio/tc_professor.wav', 'path': 'audio/tc_professor.wav'},
     {'name': 'images/blackboard.png', 'path': 'images/blackboard.png'},
     {'name': 'images/umbrella.png', 'path': 'images/umbrella.png'},
@@ -197,31 +198,16 @@ psychoJS.start({
     {'name': 'images/kangaroo.png', 'path': 'images/kangaroo.png'},
     {'name': 'images/airport.png', 'path': 'images/airport.png'},
     {'name': 'images/toaster.png', 'path': 'images/toaster.png'},
-    {'name': 'audio/tc_restaurant.wav', 'path': 'audio/tc_restaurant.wav'},
-    {'name': 'images/waiter.png', 'path': 'images/waiter.png'},
-    {'name': 'images/peacock.png', 'path': 'images/peacock.png'},
-    {'name': 'images/snowman.png', 'path': 'images/snowman.png'},
-    {'name': 'images/elephant.png', 'path': 'images/elephant.png'},
     {'name': 'audio/tc_captain.wav', 'path': 'audio/tc_captain.wav'},
     {'name': 'images/ship.png', 'path': 'images/ship.png'},
     {'name': 'images/house.png', 'path': 'images/house.png'},
     {'name': 'images/motorcycle.png', 'path': 'images/motorcycle.png'},
     {'name': 'images/horse.png', 'path': 'images/horse.png'},
-    {'name': 'audio/tc_television.wav', 'path': 'audio/tc_television.wav'},
-    {'name': 'images/remote_control.png', 'path': 'images/remote_control.png'},
-    {'name': 'images/bridge.png', 'path': 'images/bridge.png'},
-    {'name': 'images/grapes.png', 'path': 'images/grapes.png'},
-    {'name': 'images/flag.png', 'path': 'images/flag.png'},
     {'name': 'audio/tc_ambulance.wav', 'path': 'audio/tc_ambulance.wav'},
     {'name': 'images/hospital.png', 'path': 'images/hospital.png'},
     {'name': 'images/crab.png', 'path': 'images/crab.png'},
     {'name': 'images/plum.png', 'path': 'images/plum.png'},
     {'name': 'images/rose.png', 'path': 'images/rose.png'},
-    {'name': 'audio/tc_museum.wav', 'path': 'audio/tc_museum.wav'},
-    {'name': 'images/statue.png', 'path': 'images/statue.png'},
-    {'name': 'images/shovel.png', 'path': 'images/shovel.png'},
-    {'name': 'images/donkey.png', 'path': 'images/donkey.png'},
-    {'name': 'images/button.png', 'path': 'images/button.png'},
     {'name': 'audio/tc_football.wav', 'path': 'audio/tc_football.wav'},
     {'name': 'images/goal.png', 'path': 'images/goal.png'},
     {'name': 'images/mailbox.png', 'path': 'images/mailbox.png'},
@@ -232,11 +218,6 @@ psychoJS.start({
     {'name': 'images/kettle.png', 'path': 'images/kettle.png'},
     {'name': 'images/deer.png', 'path': 'images/deer.png'},
     {'name': 'images/saddle.png', 'path': 'images/saddle.png'},
-    {'name': 'audio/tc_pyjamas.wav', 'path': 'audio/tc_pyjamas.wav'},
-    {'name': 'images/bedroom.png', 'path': 'images/bedroom.png'},
-    {'name': 'images/goose.png', 'path': 'images/goose.png'},
-    {'name': 'images/map.png', 'path': 'images/map.png'},
-    {'name': 'images/cloud.png', 'path': 'images/cloud.png'},
     {'name': 'audio/tc_panda.wav', 'path': 'audio/tc_panda.wav'},
     {'name': 'images/bamboo.png', 'path': 'images/bamboo.png'},
     {'name': 'images/harmonica.png', 'path': 'images/harmonica.png'},
@@ -257,11 +238,6 @@ psychoJS.start({
     {'name': 'images/helicopter.png', 'path': 'images/helicopter.png'},
     {'name': 'images/globe.png', 'path': 'images/globe.png'},
     {'name': 'images/socks.png', 'path': 'images/socks.png'},
-    {'name': 'audio/nc_umbrella.wav', 'path': 'audio/nc_umbrella.wav'},
-    {'name': 'images/rain.png', 'path': 'images/rain.png'},
-    {'name': 'images/bagel.png', 'path': 'images/bagel.png'},
-    {'name': 'images/starfish.png', 'path': 'images/starfish.png'},
-    {'name': 'images/coconut.png', 'path': 'images/coconut.png'},
     {'name': 'audio/nc_apple.wav', 'path': 'audio/nc_apple.wav'},
     {'name': 'images/tree.png', 'path': 'images/tree.png'},
     {'name': 'images/lollipop.png', 'path': 'images/lollipop.png'},
@@ -287,11 +263,6 @@ psychoJS.start({
     {'name': 'images/pyramid.png', 'path': 'images/pyramid.png'},
     {'name': 'images/helmet.png', 'path': 'images/helmet.png'},
     {'name': 'images/microphone.png', 'path': 'images/microphone.png'},
-    {'name': 'audio/nc_onion.wav', 'path': 'audio/nc_onion.wav'},
-    {'name': 'images/kebab.png', 'path': 'images/kebab.png'},
-    {'name': 'images/bus_stop.png', 'path': 'images/bus_stop.png'},
-    {'name': 'images/hand_dryer.png', 'path': 'images/hand_dryer.png'},
-    {'name': 'images/donut.png', 'path': 'images/donut.png'},
     {'name': 'audio/nc_rabbit.wav', 'path': 'audio/nc_rabbit.wav'},
     {'name': 'images/carrot.png', 'path': 'images/carrot.png'},
     {'name': 'images/balloon.png', 'path': 'images/balloon.png'},
@@ -317,16 +288,6 @@ psychoJS.start({
     {'name': 'images/walrus.png', 'path': 'images/walrus.png'},
     {'name': 'images/banjo.png', 'path': 'images/banjo.png'},
     {'name': 'images/cabbage.png', 'path': 'images/cabbage.png'},
-    {'name': 'audio/nc_firefighter.wav', 'path': 'audio/nc_firefighter.wav'},
-    {'name': 'images/hose.png', 'path': 'images/hose.png'},
-    {'name': 'images/monkey.png', 'path': 'images/monkey.png'},
-    {'name': 'images/zipper.png', 'path': 'images/zipper.png'},
-    {'name': 'images/popcorn.png', 'path': 'images/popcorn.png'},
-    {'name': 'audio/nc_squirrel.wav', 'path': 'audio/nc_squirrel.wav'},
-    {'name': 'images/nuts.png', 'path': 'images/nuts.png'},
-    {'name': 'images/dustbin.png', 'path': 'images/dustbin.png'},
-    {'name': 'images/fan.png', 'path': 'images/fan.png'},
-    {'name': 'images/pine_tree.png', 'path': 'images/pine_tree.png'},
     {'name': 'audio/nc_plane.wav', 'path': 'audio/nc_plane.wav'},
     {'name': 'images/wings.png', 'path': 'images/wings.png'},
     {'name': 'images/cucumber.png', 'path': 'images/cucumber.png'},
@@ -352,11 +313,6 @@ psychoJS.start({
     {'name': 'images/sled.png', 'path': 'images/sled.png'},
     {'name': 'images/jar.png', 'path': 'images/jar.png'},
     {'name': 'images/surfboard.png', 'path': 'images/surfboard.png'},
-    {'name': 'audio/nc_butcher.wav', 'path': 'audio/nc_butcher.wav'},
-    {'name': 'images/shank.png', 'path': 'images/shank.png'},
-    {'name': 'images/caterpillar.png', 'path': 'images/caterpillar.png'},
-    {'name': 'images/crown.png', 'path': 'images/crown.png'},
-    {'name': 'images/hippo.png', 'path': 'images/hippo.png'},
     {'name': 'audio/nc_cave.wav', 'path': 'audio/nc_cave.wav'},
     {'name': 'images/bat.png', 'path': 'images/bat.png'},
     {'name': 'images/tricycle.png', 'path': 'images/tricycle.png'},
@@ -397,11 +353,6 @@ psychoJS.start({
     {'name': 'images/gloves.png', 'path': 'images/gloves.png'},
     {'name': 'images/hourglass.png', 'path': 'images/hourglass.png'},
     {'name': 'images/parrot.png', 'path': 'images/parrot.png'},
-    {'name': 'audio/fc_sandal.wav', 'path': 'audio/fc_sandal.wav'},
-    {'name': 'images/strap.png', 'path': 'images/strap.png'},
-    {'name': 'images/anchor.png', 'path': 'images/anchor.png'},
-    {'name': 'images/flamingo.png', 'path': 'images/flamingo.png'},
-    {'name': 'images/heater.png', 'path': 'images/heater.png'},
     {'name': 'audio/fc_dish.wav', 'path': 'audio/fc_dish.wav'},
     {'name': 'images/sponge.png', 'path': 'images/sponge.png'},
     {'name': 'images/toothbrush.png', 'path': 'images/toothbrush.png'},
@@ -467,31 +418,11 @@ psychoJS.start({
     {'name': 'images/tank.png', 'path': 'images/tank.png'},
     {'name': 'images/spinach.png', 'path': 'images/spinach.png'},
     {'name': 'images/smartwatch.png', 'path': 'images/smartwatch.png'},
-    {'name': 'audio/fc_apartment.wav', 'path': 'audio/fc_apartment.wav'},
-    {'name': 'images/kitchen.png', 'path': 'images/kitchen.png'},
-    {'name': 'images/roof.png', 'path': 'images/roof.png'},
-    {'name': 'images/christmas_tree.png', 'path': 'images/christmas_tree.png'},
-    {'name': 'images/lighthouse.png', 'path': 'images/lighthouse.png'},
-    {'name': 'audio/fc_college.wav', 'path': 'audio/fc_college.wav'},
-    {'name': 'images/lawn.png', 'path': 'images/lawn.png'},
-    {'name': 'images/seesaw.png', 'path': 'images/seesaw.png'},
-    {'name': 'images/feather.png', 'path': 'images/feather.png'},
-    {'name': 'images/broom.png', 'path': 'images/broom.png'},
-    {'name': 'audio/fc_laugh.wav', 'path': 'audio/fc_laugh.wav'},
-    {'name': 'images/smile.png', 'path': 'images/smile.png'},
-    {'name': 'images/speech_bubble.png', 'path': 'images/speech_bubble.png'},
-    {'name': 'images/dustpan.png', 'path': 'images/dustpan.png'},
-    {'name': 'images/pinecone.png', 'path': 'images/pinecone.png'},
     {'name': 'audio/fc_mama.wav', 'path': 'audio/fc_mama.wav'},
     {'name': 'images/father.png', 'path': 'images/father.png'},
     {'name': 'images/spoon.png', 'path': 'images/spoon.png'},
     {'name': 'images/pirate.png', 'path': 'images/pirate.png'},
     {'name': 'images/tulip.png', 'path': 'images/tulip.png'},
-    {'name': 'audio/fc_hay.wav', 'path': 'audio/fc_hay.wav'},
-    {'name': 'images/barn.png', 'path': 'images/barn.png'},
-    {'name': 'images/raise_a_hand.png', 'path': 'images/raise_a_hand.png'},
-    {'name': 'images/cupcake.png', 'path': 'images/cupcake.png'},
-    {'name': 'images/lobster.png', 'path': 'images/lobster.png'},
     {'name': 'lextale.csv', 'path': 'lextale.csv'},
     {'name': 'translation.csv', 'path': 'translation.csv'},
     {'name': 'audio/sound_check.wav', 'path': 'audio/sound_check.wav'},
@@ -534,22 +465,19 @@ async function updateInfo() {
 
 var welcomeClock;
 var welcome_title;
-var welcome_cont;
-var key_welcome;
 var consentClock;
 var consent_text;
-var btn_consent;
+var demographicsClock;
+var demo_keepalive;
 var audio_checkClock;
 var check_text;
 var snd_check;
-var btn_again;
-var btn_continue;
 var instructionsClock;
 var instr_text;
-var key_instr;
 var trialClock;
 var fixation;
 var labels;
+var n_items;
 var idx;
 var order;
 var img_target;
@@ -560,12 +488,10 @@ var snd;
 var mouse;
 var practice_endClock;
 var end_prac_text;
-var key_prac_end;
 var main_endClock;
 var main_end_text;
 var lex_instrClock;
 var lex_instr_text;
-var key_lex_instr;
 var lex_trialClock;
 var lex_word;
 var btn_yes;
@@ -574,17 +500,15 @@ var lex_word_corr;
 var lex_nonword_corr;
 var tr_instrClock;
 var tr_instr_text;
-var key_tr_inst5;
 var tr_trialClock;
 var tr_word;
 var tr_box;
 var btn_next;
 var btn_idk;
+var leapqClock;
+var leapq_keepalive;
 var debriefClock;
 var debrief_text;
-var code_text;
-var debrief_end;
-var key_debrief;
 var globalClock;
 var routineTimer;
 async function experimentInit() {
@@ -593,7 +517,7 @@ async function experimentInit() {
   welcome_title = new visual.TextStim({
     win: psychoJS.window,
     name: 'welcome_title',
-    text: 'Spoken Sentence Comprehension in English as a Second Language\n\nResearcher: Mert ÇETİNOK , PhD Student\nYıldız Technical University, Department of English Language Teaching',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.15], draggable: false, height: 0.035,  wrapWidth: 1.3, ori: 0.0,
@@ -602,26 +526,164 @@ async function experimentInit() {
     depth: 0.0 
   });
   
-  welcome_cont = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'welcome_cont',
-    text: 'Thank you for your interest in this study. The session takes about 45 minutes. Please complete it in one sitting, in a quiet place, using headphones.\n\nPress the SPACE bar to continue.',
-    font: 'Arial',
-    units: undefined, 
-    pos: [0, (- 0.15)], draggable: false, height: 0.03,  wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
-    depth: -1.0 
-  });
+  // ===== device_code: Begin Experiment (JS) =====
+  // Telefon/tablet dik tutulursa ekranı kaplayan bir uyarı gösterir.
+  window.isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  window.orientCheck = function () {
+    var portrait = window.innerHeight > window.innerWidth;
+    var el = document.getElementById('orient-overlay');
+    if (window.isTouchDevice && portrait) {
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'orient-overlay';
+        el.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#ffffff;display:flex;'
+          + 'flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;'
+          + 'font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:#1f2328;';
+        el.innerHTML = '<div style="font-size:64px;line-height:1;margin-bottom:16px">&#8635;</div>'
+          + '<div style="font-size:22px;font-weight:600;margin-bottom:8px">Lütfen cihazınızı yatay konuma çeviriniz.</div>'
+          + '<div style="font-size:16px;color:#57606a">Çalışma, cihaz yatay tutulduğunda devam edecektir.</div>';
+        document.body.appendChild(el);
+      }
+      el.style.display = 'flex';
+    } else if (el) {
+      el.style.display = 'none';
+    }
+  };
+  window.addEventListener('resize', window.orientCheck);
+  window.addEventListener('orientationchange', window.orientCheck);
+  window.orientCheck();
   
-  key_welcome = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
+  // ===== Ekran tasarımı (HTML sayfaları) =====
+  window.ui_done = false;
+  window.ui_choice = null;
+  window.uiShow = function (html, opts) {
+    opts = opts || {};
+    var buttons = opts.buttons || [{ label: 'Devam', value: 'continue', primary: true }];
+    var delay = (opts.delay === undefined) ? 2 : opts.delay;
+    window.ui_done = false;
+    window.ui_choice = null;
+    if (!document.getElementById('ui-style')) {
+      var st = document.createElement('style');
+      st.id = 'ui-style';
+      st.textContent = ''
+        + '#ui-overlay{position:fixed;inset:0;z-index:99998;overflow-y:auto;background:#f4f5f7;cursor:auto;display:flex;align-items:flex-start;justify-content:center;'
+        + 'font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'
+        + '#ui-overlay *{box-sizing:border-box}'
+        + '#ui-card{background:#fff;border:1px solid #d8dee4;border-radius:12px;max-width:780px;width:100%;margin:6vh 16px;padding:clamp(20px,4vw,40px) clamp(18px,4vw,44px);'
+        + 'font-size:clamp(15px,1.15vw + 8px,19px);line-height:1.6;text-align:left}'
+        + '#ui-card h1{font-size:1.45em;line-height:1.3;margin:0 0 .7em;font-weight:700}'
+        + '#ui-card p{margin:0 0 .85em}'
+        + '#ui-card ul,#ui-card ol{margin:0 0 .85em;padding-left:1.3em}'
+        + '#ui-card li{margin:0 0 .35em}'
+        + '#ui-card .meta{color:#57606a;font-size:.92em;margin-top:-.3em}'
+        + '#ui-card .box{background:#f6f8fa;border:1px solid #d8dee4;border-radius:8px;padding:.7em 1em;margin:0 0 .85em}'
+        + '#ui-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.4em}'
+        + '#ui-btns button{font:inherit;font-weight:600;font-size:1em;padding:.65em 2.2em;border-radius:8px;cursor:pointer;border:1px solid #d8dee4;background:#fff;color:#1f2328}'
+        + '#ui-btns button.primary{background:#1a7f37;border-color:#1a7f37;color:#fff}'
+        + '#ui-btns button:disabled{opacity:.45;cursor:default}'
+        + '#ui-hint{text-align:center;color:#57606a;font-size:.85em;margin-top:.9em}';
+      document.head.appendChild(st);
+    }
+    var old = document.getElementById('ui-overlay');
+    if (old) { old.remove(); }
+    var ov = document.createElement('div');
+    ov.id = 'ui-overlay';
+    var bhtml = '';
+    buttons.forEach(function (b, i) {
+      bhtml += '<button type="button" data-v="' + b.value + '"' + (b.primary ? ' class="primary"' : '') + (delay > 0 ? ' disabled' : '') + '>' + b.label + '</button>';
+    });
+    var hint = (opts.space === false || opts.autoEnd) ? '' : '<div id="ui-hint">Bilgisayarda BOŞLUK tuşunu da kullanabilirsiniz.</div>';
+    ov.innerHTML = '<div id="ui-card">' + html + (opts.autoEnd ? '' : '<div id="ui-btns">' + bhtml + '</div>' + hint) + '</div>';
+    document.body.appendChild(ov);
+    var finish = function (v) { if (window.ui_done) { return; } window.ui_choice = v; window.ui_done = true; };
+    ov.querySelectorAll('#ui-btns button').forEach(function (btn) {
+      btn.addEventListener('click', function () { if (!btn.disabled) { finish(btn.getAttribute('data-v')); } });
+    });
+    var ready = (delay <= 0);
+    if (!ready) {
+      window.setTimeout(function () {
+        ready = true;
+        ov.querySelectorAll('#ui-btns button').forEach(function (btn) { btn.disabled = false; });
+      }, delay * 1000);
+    }
+    window.ui_keyHandler = function (e) {
+      if (opts.space === false || !ready) { return; }
+      if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        var p = buttons.filter(function (b) { return b.primary; })[0] || buttons[0];
+        finish(p.value);
+      }
+    };
+    document.addEventListener('keydown', window.ui_keyHandler, true);
+    if (opts.autoEnd) { window.setTimeout(function () { finish('auto'); }, opts.autoEnd * 1000); }
+  };
+  window.uiHide = function () {
+    var ov = document.getElementById('ui-overlay');
+    if (ov) { ov.remove(); }
+    if (window.ui_keyHandler) { document.removeEventListener('keydown', window.ui_keyHandler, true); window.ui_keyHandler = null; }
+  };
+  
+  // ===== Ekran metinleri (değiştirmek için yalnızca burayı düzenleyin) =====
+  window.PAGES = {
+  welcome: ["<h1>İkinci Dil Olarak İngilizcede Sözlü Cümle Anlama</h1>"
+   + "<p class='meta'>Araştırmacı: <b>Mert ÇETİNOK</b>, Doktora Öğrencisi<br>Yıldız Teknik Üniversitesi, İngiliz Dili Eğitimi Anabilim Dalı</p>"
+   + "<p>Bu çalışmaya gösterdiğiniz ilgi için teşekkür ederiz. Çalışma <b>yaklaşık 30-35 dakika</b> sürmektedir.</p>"
+   + "<p>Lütfen çalışmayı <b>sessiz bir ortamda</b>, <b>kulaklık kullanarak</b> ve <b>tek oturumda</b> tamamlayınız.</p>"
+   + "<p>Telefon ya da tablet kullanıyorsanız cihazınızı <b>yatay</b> tutunuz.</p>",
+   {buttons: [{label: 'Devam', value: 'continue', primary: true}], delay: 2}],
+  consent: ["<h1>Bilgilendirilmiş Onam</h1>"
+   + "<p>Bu çalışma, İngilizce cümlelerin dinlenerek nasıl anlaşıldığını incelemektedir. Çalışmada:</p>"
+   + "<ul><li>kişisel bilgileriniz ve dil geçmişinizle ilgili kısa soruları yanıtlayacak,</li><li>İngilizce cümleler dinleyecek,</li><li>kısa bir kelime testi ve bir çeviri görevi yapacaksınız.</li></ul>"
+   + "<p>Katılım <b>tamamen gönüllüdür</b>. İstediğiniz an, hiçbir gerekçe göstermeden tarayıcı penceresini kapatarak çalışmayı bırakabilirsiniz.</p>"
+   + "<p><b>Adınız sorulmayacaktır.</b> Yanıtlarınız yalnızca bir katılımcı koduyla kaydedilecek ve yalnızca bilimsel amaçlarla kullanılacaktır.</p>"
+   + "<p>Aşağıdaki düğmeye basarak bu araştırmaya gönüllü olarak katılmayı kabul ettiğimi beyan ederim. Katılmak istemiyorsanız bu pencereyi kapatabilirsiniz.</p>",
+   {buttons: [{label: 'Kabul ediyorum', value: 'continue', primary: true}], delay: 3, space: false}],
+  audio: ["<h1>Ses Kontrolü</h1>"
+   + "<p>Lütfen şimdi <b>kulaklığınızı takınız</b>.</p>"
+   + "<p>Birazdan İngilizce bir cümle duyacaksınız. Cihazınızın ses düzeyini <b>rahatça duyabileceğiniz</b> bir seviyeye getiriniz.</p>"
+   + "<ul><li>Cümleyi net duyamadıysanız <b>TEKRAR DİNLE</b> düğmesini seçiniz.</li><li>Ses net ve rahat olduğunda <b>DEVAM</b> düğmesini seçiniz.</li></ul>",
+   {buttons: [{label: 'Tekrar dinle', value: 'again'}, {label: 'Devam', value: 'continue', primary: true}], delay: 3, space: false}],
+  instructions: ["<h1>Bölüm 2: Cümle–Resim Eşleştirme Görevi</h1>"
+   + "<p>Bu görevde ekranda <b>dört resim</b> göreceksiniz. Birkaç saniye sonra, <b>son kelimesinden önce biten</b> İngilizce bir cümle duyacaksınız.</p>"
+   + "<p>Göreviniz, <b>cümleyi en iyi tamamlayan resme</b> tıklamak ya da dokunmaktır.</p>"
+   + "<ul><li>Yalnızca <b>cümle bittikten sonra</b> yanıt verebilirsiniz.</li>"
+   + "<li>Lütfen <b>olabildiğince hızlı ve doğru</b> yanıt veriniz.</li>"
+   + "<li>Her deneme, ekranın ortasında beliren bir <b>artı işaretiyle (+)</b> başlar. Artı işareti göründüğünde lütfen ona bakınız.</li></ul>"
+   + "<p>Önce <b>4 alıştırma denemesi</b> yapacaksınız.</p>",
+   {buttons: [{label: 'Alıştırmayı başlat', value: 'continue', primary: true}], delay: 3}],
+  practice_end: ["<h1>Alıştırma bitti</h1>"
+   + "<p>Şimdi asıl görev başlayacak. Görev alıştırmayla aynıdır ve <b>yaklaşık 10 dakika</b> sürer.</p>"
+   + "<p>Unutmayın: Cümleyi en iyi tamamlayan resme <b>olabildiğince hızlı ve doğru</b> biçimde tıklayınız ya da dokununuz.</p>",
+   {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 2}],
+  main_end: ["<h1>Bu bölümü tamamladınız</h1><p>Teşekkür ederiz! Bir sonraki bölüm birkaç saniye içinde başlayacak.</p>",
+   {autoEnd: 4}],
+  lex_instr: ["<h1>Bölüm 3: Kelime Testi</h1>"
+   + "<p>Şimdi ekranda tek tek <b>harf dizileri</b> göreceksiniz. Her biri için bunun İngilizcede <b>var olan bir kelime</b> olup olmadığına karar veriniz.</p>"
+   + "<ul><li>Var olan bir İngilizce kelime olduğunu düşünüyorsanız <b>EVET</b> düğmesini,</li><li>olmadığını düşünüyorsanız <b>HAYIR</b> düğmesini seçiniz.</li></ul>"
+   + "<p>Kelimenin tam anlamını bilmeseniz bile var olduğundan eminseniz EVET düğmesini seçebilirsiniz. Gerçek bir kelime olup olmadığından <b>emin değilseniz HAYIR</b> düğmesini seçiniz.</p>"
+   + "<p>Kelimeler İngiliz İngilizcesi yazımıyla verilmiştir (örneğin <i>color</i> yerine <i>colour</i>). <b>Süre sınırı yoktur.</b> Bu bölüm yaklaşık 5 dakika sürer.</p>",
+   {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 3}],
+  tr_instr: ["<h1>Bölüm 4: Çeviri Görevi</h1>"
+   + "<p>Şimdi ekranda tek tek <b>İngilizce kelimeler</b> göreceksiniz. Her kelimenin <b>Türkçe anlamını</b> kutuya yazıp <b>İLERİ</b> düğmesini seçiniz.</p>"
+   + "<p>Kelimenin anlamını bilmiyorsanız <b>BİLMİYORUM</b> düğmesini seçiniz. Lütfen <b>tahminde bulunmayınız</b>.</p>"
+   + "<p><b>Süre sınırı yoktur.</b> Bu bölüm yaklaşık 5 dakika sürer.</p>",
+   {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 3}],
+  debrief: ["<h1>Katılımınız için çok teşekkür ederiz!</h1>"
+   + "<p>Bu çalışmanın amacı, İngilizce cümleleri dinlerken <b>Türkçe kelimelere ses bakımından benzeyen İngilizce kelimelerin</b>, cümlenin devamını tahmin etmeyi nasıl etkilediğini incelemektir.</p>"
+   + "<ul><li>Kelimelerin bir kısmı Türkçe karşılığıyla <b>hem sesçe hem anlamca</b> benzerdi (örneğin <i>taxi</i> ve <i>taksi</i>).</li>"
+   + "<li>Bir kısmı ise <b>sesçe benzediği hâlde farklı bir anlama</b> geliyordu (örneğin İngilizcede <i>pasta</i> makarna anlamına gelir, Türkçede ise tatlı anlamına gelir).</li></ul>"
+   + "<p>Yanıtlarınızı etkilememesi için bu amacı çalışmanın başında ayrıntılı olarak açıklamadık.</p>"
+   + "<div class='box'>Katılımcı kodunuz: <b>" + '{CODE}' + "</b></div>"
+   + "<p class='meta'>Sorularınız için: Mert ÇETİNOK – mertcetinokk@gmail.com</p>",
+   {buttons: [{label: 'Çalışmayı bitir', value: 'continue', primary: true}], delay: 5}]
+  };
   
   // Initialize components for Routine "consent"
   consentClock = new util.Clock();
   consent_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'consent_text',
-    text: 'Bilgilendirilmiş Onam\n\nBu çalışmaya katılım tamamen gönüllüdür. İstediğiniz an, hiçbir gerekçe göstermeden tarayıcı penceresini kapatarak çalışmayı bırakabilirsiniz.\n\nAşağıdaki düğmeye tıklayarak bu araştırmaya gönüllü olarak katılmayı kabul ettiğimi beyan ederim.\n\nKatılmak istemiyorsanız bu pencereyi kapatabilirsiniz.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.1], draggable: false, height: 0.032,  wrapWidth: 1.2, ori: 0.0,
@@ -630,36 +692,26 @@ async function experimentInit() {
     depth: 0.0 
   });
   
-  btn_consent = new visual.ButtonStim({
+  // Initialize components for Routine "demographics"
+  demographicsClock = new util.Clock();
+  demo_keepalive = new visual.TextStim({
     win: psychoJS.window,
-    name: 'btn_consent',
-    text: 'Kabul ediyorum',
-    font: 'Arvo',
-    pos: [0, (- 0.25)],
-    size: [0.35, 0.08],
-    padding: null,
-    anchor: 'center',
-    ori: 0.0,
-    units: psychoJS.window.units,
-    color: 'white',
-    fillColor: 'darkgreen',
-    borderColor: null,
-    colorSpace: 'rgb',
-    borderWidth: 0.0,
-    opacity: null,
-    depth: -1,
-    letterHeight: 0.03,
-    bold: true,
-    italic: false,
+    name: 'demo_keepalive',
+    text: ' ',
+    font: 'Arial',
+    units: undefined, 
+    pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,
+    languageStyle: 'LTR',
+    color: new util.Color('white'),  opacity: undefined,
+    depth: -1.0 
   });
-  btn_consent.clock = new util.Clock();
   
   // Initialize components for Routine "audio_check"
   audio_checkClock = new util.Clock();
   check_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'check_text',
-    text: 'Audio Check\n\nPlease put on your headphones now.\n\nYou will hear an English sentence. Please adjust the volume of your computer to a comfortable level.\n\nIf you could not hear the sentence clearly, click PLAY AGAIN. When the sound is clear and comfortable, click CONTINUE.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.12], draggable: false, height: 0.032,  wrapWidth: 1.2, ori: 0.0,
@@ -676,60 +728,12 @@ async function experimentInit() {
   snd_check.setVolume(1.0);
   snd_check.isPlaying = false;
   snd_check.isFinished = false;
-  btn_again = new visual.ButtonStim({
-    win: psychoJS.window,
-    name: 'btn_again',
-    text: 'Play again',
-    font: 'Arvo',
-    pos: [(- 0.2), (- 0.25)],
-    size: [0.3, 0.08],
-    padding: null,
-    anchor: 'center',
-    ori: 0.0,
-    units: psychoJS.window.units,
-    color: 'white',
-    fillColor: 'grey',
-    borderColor: null,
-    colorSpace: 'rgb',
-    borderWidth: 0.0,
-    opacity: null,
-    depth: -2,
-    letterHeight: 0.03,
-    bold: true,
-    italic: false,
-  });
-  btn_again.clock = new util.Clock();
-  
-  btn_continue = new visual.ButtonStim({
-    win: psychoJS.window,
-    name: 'btn_continue',
-    text: 'Continue',
-    font: 'Arvo',
-    pos: [0.2, (- 0.25)],
-    size: [0.3, 0.08],
-    padding: null,
-    anchor: 'center',
-    ori: 0.0,
-    units: psychoJS.window.units,
-    color: 'white',
-    fillColor: 'darkgreen',
-    borderColor: null,
-    colorSpace: 'rgb',
-    borderWidth: 0.0,
-    opacity: null,
-    depth: -3,
-    letterHeight: 0.03,
-    bold: true,
-    italic: false,
-  });
-  btn_continue.clock = new util.Clock();
-  
   // Initialize components for Routine "instructions"
   instructionsClock = new util.Clock();
   instr_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'instr_text',
-    text: 'Sentence–Picture Matching Task\n\nIn this task, you will see four pictures on the screen. After a few seconds, you will hear an English sentence that stops before its last word.\n\nYour task is to click on the picture that best completes the sentence.\n\nYou can click only after the sentence has ended. Please respond as quickly and as accurately as you can.\n\nEach trial begins with a cross (+) in the centre of the screen. Please look at the cross when it appears.\n\nYou will first complete 4 practice trials.\n\nPress the SPACE bar to start the practice.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.035,  wrapWidth: 1.4, ori: 0.0,
@@ -737,8 +741,6 @@ async function experimentInit() {
     color: new util.Color('black'),  opacity: undefined,
     depth: 0.0 
   });
-  
-  key_instr = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
   
   // Initialize components for Routine "trial"
   trialClock = new util.Clock();
@@ -755,33 +757,24 @@ async function experimentInit() {
   });
   
   // Run 'Begin Experiment' code from pos_code
-  let ok = false;
-  let streak = 1;
   labels = [];
-  for (let i = 0; i < 24; i++) { labels.push("TC"); }
-  for (let i = 0; i < 24; i++) { labels.push("NC"); }
-  for (let i = 0; i < 24; i++) { labels.push("FC"); }
-  
+  for (let i = 0; i < 19; i++) { labels.push("TC"); }
+  for (let i = 0; i < 19; i++) { labels.push("NC"); }
+  for (let i = 0; i < 19; i++) { labels.push("FC"); }
+  n_items = labels.length;
   idx = [];
-  for (let i = 0; i < 72; i++) { idx.push(i); }
-  
+  for (let i = 0; i < n_items; i++) { idx.push(i); }
   for (let attempt = 0; attempt < 1000; attempt++) {
       util.shuffle(idx);
-      ok = true;
-      streak = 1;
-      for (let j = 1; j < 72; j++) {
-          if (labels[idx[j]] === labels[idx[j - 1]]) {
-              streak = streak + 1;
-          } else {
-              streak = 1;
-          }
-          if (streak > 3) { ok = false; }
+      let ok = true;
+      let streak = 1;
+      for (let j = 1; j < n_items; j++) {
+          if (labels[idx[j]] === labels[idx[j - 1]]) { streak = streak + 1; } else { streak = 1; }
+          if (streak > 3) { ok = false; break; }
       }
       if (ok) { break; }
   }
-  
-  order = [];
-  for (let j = 0; j < 72; j++) { order.push(idx[j]); }
+  order = idx;    
   img_target = new visual.ImageStim({
     win : psychoJS.window,
     name : 'img_target', units : undefined, 
@@ -851,7 +844,7 @@ async function experimentInit() {
   end_prac_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'end_prac_text',
-    text: 'The practice is over.\n\nThe main task will now begin. It is the same as the practice and takes about 10 minutes.\n\nRemember: click on the picture that best completes the sentence, as quickly and as accurately as you can.\n\nPress the SPACE bar to begin.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.035,  wrapWidth: 1.4, ori: 0.0,
@@ -860,14 +853,12 @@ async function experimentInit() {
     depth: 0.0 
   });
   
-  key_prac_end = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
-  
   // Initialize components for Routine "main_end"
   main_endClock = new util.Clock();
   main_end_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'main_end_text',
-    text: 'You have completed this part of the study. Thank you!\n\nThe next part will begin in a few seconds.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.035,  wrapWidth: 1.2, ori: 0.0,
@@ -881,7 +872,7 @@ async function experimentInit() {
   lex_instr_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'lex_instr_text',
-    text: 'Part 5: Vocabulary Test\n\nYou will now see a series of letter strings, one at a time. For each one, decide whether it is an existing English word or not.\n\nClick YES if you think it is an existing English word. Click NO if you think it is not.\n\nIf you are sure that the word exists, even if you do not know its exact meaning, you may click YES. If you are not sure whether it is a real word, click NO.\n\nBritish English spelling is used (for example, colour instead of color). There is no time limit. This part takes about 5 minutes.\n\nPress the SPACE bar to begin.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.3, ori: 0.0,
@@ -889,8 +880,6 @@ async function experimentInit() {
     color: new util.Color('black'),  opacity: undefined,
     depth: 0.0 
   });
-  
-  key_lex_instr = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
   
   // Initialize components for Routine "lex_trial"
   lex_trialClock = new util.Clock();
@@ -909,7 +898,7 @@ async function experimentInit() {
   btn_yes = new visual.ButtonStim({
     win: psychoJS.window,
     name: 'btn_yes',
-    text: 'YES',
+    text: 'EVET',
     font: 'Arvo',
     pos: [(- 0.2), (- 0.2)],
     size: [0.25, 0.08],
@@ -933,7 +922,7 @@ async function experimentInit() {
   btn_no = new visual.ButtonStim({
     win: psychoJS.window,
     name: 'btn_no',
-    text: 'NO',
+    text: 'HAYIR',
     font: 'Arvo',
     pos: [0.2, (- 0.2)],
     size: [0.25, 0.08],
@@ -963,7 +952,7 @@ async function experimentInit() {
   tr_instr_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'tr_instr_text',
-    text: 'Part 6: Translation Task\n\nYou will now see English words, one at a time. Type the Turkish meaning of each word in the box and click NEXT.\n\nIf you do not know the meaning of the word, click I DO NOT KNOW. Please do not guess.\n\nThere is no time limit. This part takes about 10 minutes.\n\nPress the SPACE bar to begin.',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.032,  wrapWidth: 1.2, ori: 0.0,
@@ -971,8 +960,6 @@ async function experimentInit() {
     color: new util.Color('black'),  opacity: undefined,
     depth: 0.0 
   });
-  
-  key_tr_inst5 = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
   
   // Initialize components for Routine "tr_trial"
   tr_trialClock = new util.Clock();
@@ -1018,8 +1005,8 @@ async function experimentInit() {
   btn_next = new visual.ButtonStim({
     win: psychoJS.window,
     name: 'btn_next',
-    text: 'NEXT',
-    font: 'Arvo',
+    text: 'İLERİ',
+    font: 'Noto Sans',
     pos: [0.22, (- 0.2)],
     size: [0.3, 0.08],
     padding: null,
@@ -1042,8 +1029,8 @@ async function experimentInit() {
   btn_idk = new visual.ButtonStim({
     win: psychoJS.window,
     name: 'btn_idk',
-    text: 'I DO NOT KNOW',
-    font: 'Arvo',
+    text: 'BİLMİYORUM',
+    font: 'Noto Sans',
     pos: [(- 0.22), (- 0.2)],
     size: [0.3, 0.08],
     padding: null,
@@ -1063,12 +1050,26 @@ async function experimentInit() {
   });
   btn_idk.clock = new util.Clock();
   
+  // Initialize components for Routine "leapq"
+  leapqClock = new util.Clock();
+  leapq_keepalive = new visual.TextStim({
+    win: psychoJS.window,
+    name: 'leapq_keepalive',
+    text: ' ',
+    font: 'Arial',
+    units: undefined, 
+    pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,
+    languageStyle: 'LTR',
+    color: new util.Color('white'),  opacity: undefined,
+    depth: 0.0 
+  });
+  
   // Initialize components for Routine "debrief"
   debriefClock = new util.Clock();
   debrief_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'debrief_text',
-    text: 'Katılımınız için çok teşekkür ederiz!\n\nBu çalışmanın amacı, İngilizce cümleleri dinlerken Türkçe kelimelere ses bakımından benzeyen İngilizce kelimelerin, cümlenin devamını tahmin etmeyi nasıl etkilediğini incelemektir. Kelimelerin bir kısmı Türkçe karşılığıyla hem sesçe hem anlamca benzerdi (örneğin taxi – taksi). Bir kısmı ise sesçe benzediği hâlde farklı bir anlama geliyordu (örneğin İngilizce pasta = makarna, Türkçe pasta = cake). Yanıtlarınızı etkilememesi için bu amacı çalışmanın başında ayrıntılı olarak açıklamadık.\n\n\nSorularınız için: Mert ÇETİNOK – mertcetinokk@gmail.com',
+    text: ' ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.1], draggable: false, height: 0.028,  wrapWidth: 1.3, ori: 0.0,
@@ -1076,32 +1077,6 @@ async function experimentInit() {
     color: new util.Color('black'),  opacity: undefined,
     depth: 0.0 
   });
-  
-  code_text = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'code_text',
-    text: '',
-    font: 'Arial',
-    units: undefined, 
-    pos: [0, (- 0.3)], draggable: false, height: 0.032,  wrapWidth: undefined, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
-    depth: -1.0 
-  });
-  
-  debrief_end = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'debrief_end',
-    text: 'Çalışmayı bitirmek için BOŞLUK tuşuna basın.',
-    font: 'Arial',
-    units: undefined, 
-    pos: [0, (- 0.42)], draggable: false, height: 0.025,  wrapWidth: undefined, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
-    depth: -2.0 
-  });
-  
-  key_debrief = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
   
   psychoJS._saveResults = 0;
   // Create some handy timers
@@ -1117,7 +1092,6 @@ var frameN;
 var continueRoutine;
 var routineForceEnded;
 var welcomeMaxDurationReached;
-var _key_welcome_allKeys;
 var welcomeMaxDuration;
 var welcomeComponents;
 function welcomeRoutineBegin(snapshot) {
@@ -1134,16 +1108,27 @@ function welcomeRoutineBegin(snapshot) {
     routineTimer.reset();
     welcomeMaxDurationReached = false;
     // update component parameters for each repeat
-    key_welcome.keys = undefined;
-    key_welcome.rt = undefined;
-    _key_welcome_allKeys = [];
+    // ===== device_code: Begin Routine (JS) =====
+    // Cihaz bilgisini otomatik kaydeder.
+    var ua = navigator.userAgent;
+    var isTablet = /iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(ua)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isPhone = !isTablet && /Mobi|iPhone|iPod|Android.*Mobile/i.test(ua);
+    var deviceType = isPhone ? 'phone' : (isTablet ? 'tablet' : 'computer');
+    psychoJS.experiment.addData('device_type', deviceType);
+    psychoJS.experiment.addData('touch_screen', window.isTouchDevice ? 1 : 0);
+    psychoJS.experiment.addData('screen_w', window.screen.width);
+    psychoJS.experiment.addData('screen_h', window.screen.height);
+    psychoJS.experiment.addData('window_w', window.innerWidth);
+    psychoJS.experiment.addData('window_h', window.innerHeight);
+    psychoJS.experiment.addData('user_agent', ua);
+    // Run 'Begin Routine' code from ui_welcome
+    uiShow(PAGES.welcome[0], PAGES.welcome[1]);
     psychoJS.experiment.addData('welcome.started', globalClock.getTime());
     welcomeMaxDuration = null
     // keep track of which components have finished
     welcomeComponents = [];
     welcomeComponents.push(welcome_title);
-    welcomeComponents.push(welcome_cont);
-    welcomeComponents.push(key_welcome);
     
     for (const thisComponent of welcomeComponents)
       if ('status' in thisComponent)
@@ -1175,50 +1160,7 @@ function welcomeRoutineEachFrame() {
     if (welcome_title.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *welcome_cont* updates
-    if (t >= 0 && welcome_cont.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      welcome_cont.tStart = t;  // (not accounting for frame time here)
-      welcome_cont.frameNStart = frameN;  // exact frame index
-      
-      welcome_cont.setAutoDraw(true);
-    }
-    
-    
-    // if welcome_cont is active this frame...
-    if (welcome_cont.status === PsychoJS.Status.STARTED) {
-    }
-    
-    
-    // *key_welcome* updates
-    if (t >= 0.5 && key_welcome.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_welcome.tStart = t;  // (not accounting for frame time here)
-      key_welcome.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_welcome.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_welcome.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_welcome.clearEvents(); });
-    }
-    
-    // if key_welcome is active this frame...
-    if (key_welcome.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_welcome.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_welcome_allKeys = _key_welcome_allKeys.concat(theseKeys);
-      if (_key_welcome_allKeys.length > 0) {
-        key_welcome.keys = _key_welcome_allKeys[_key_welcome_allKeys.length - 1].name;  // just the last key pressed
-        key_welcome.rt = _key_welcome_allKeys[_key_welcome_allKeys.length - 1].rt;
-        key_welcome.duration = _key_welcome_allKeys[_key_welcome_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -1256,18 +1198,7 @@ function welcomeRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('welcome.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_welcome.corr, level);
-    }
-    psychoJS.experiment.addData('key_welcome.keys', key_welcome.keys);
-    if (typeof key_welcome.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_welcome.rt', key_welcome.rt);
-        psychoJS.experiment.addData('key_welcome.duration', key_welcome.duration);
-        routineTimer.reset();
-        }
-    
-    key_welcome.stop();
+    uiHide();
     // the Routine "welcome" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -1297,14 +1228,13 @@ function consentRoutineBegin(snapshot) {
     routineTimer.reset();
     consentMaxDurationReached = false;
     // update component parameters for each repeat
-    // reset btn_consent to account for continued clicks & clear times on/off
-    btn_consent.reset()
+    // Run 'Begin Routine' code from ui_consen
+    uiShow(PAGES.consent[0], PAGES.consent[1]);
     psychoJS.experiment.addData('consent.started', globalClock.getTime());
     consentMaxDuration = null
     // keep track of which components have finished
     consentComponents = [];
     consentComponents.push(consent_text);
-    consentComponents.push(btn_consent);
     
     for (const thisComponent of consentComponents)
       if ('status' in thisComponent)
@@ -1336,50 +1266,7 @@ function consentRoutineEachFrame() {
     if (consent_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *btn_consent* updates
-    if (t >= 1 && btn_consent.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      btn_consent.tStart = t;  // (not accounting for frame time here)
-      btn_consent.frameNStart = frameN;  // exact frame index
-      
-      btn_consent.setAutoDraw(true);
-    }
-    
-    
-    // if btn_consent is active this frame...
-    if (btn_consent.status === PsychoJS.Status.STARTED) {
-    }
-    
-    if (btn_consent.status === PsychoJS.Status.STARTED) {
-      // check whether btn_consent has been pressed
-      if (btn_consent.isClicked) {
-        if (!btn_consent.wasClicked) {
-          // store time of first click
-          btn_consent.timesOn.push(btn_consent.clock.getTime());
-          // store time clicked until
-          btn_consent.timesOff.push(btn_consent.clock.getTime());
-        } else {
-          // update time clicked until;
-          btn_consent.timesOff[btn_consent.timesOff.length - 1] = btn_consent.clock.getTime();
-        }
-        if (!btn_consent.wasClicked) {
-          // end routine when btn_consent is clicked
-          continueRoutine = false;
-          
-        }
-        // if btn_consent is still clicked next frame, it is not a new click
-        btn_consent.wasClicked = true;
-      } else {
-        // if btn_consent is clicked next frame, it is a new click
-        btn_consent.wasClicked = false;
-      }
-    } else {
-      // keep clock at 0 if btn_consent hasn't started / has finished
-      btn_consent.clock.reset();
-      // if btn_consent is clicked next frame, it is a new click
-      btn_consent.wasClicked = false;
-    }
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -1417,10 +1304,235 @@ function consentRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('consent.stopped', globalClock.getTime());
-    psychoJS.experiment.addData('btn_consent.numClicks', btn_consent.numClicks);
-    psychoJS.experiment.addData('btn_consent.timesOn', btn_consent.timesOn);
-    psychoJS.experiment.addData('btn_consent.timesOff', btn_consent.timesOff);
+    uiHide();
     // the Routine "consent" was not non-slip safe, so reset the non-slip timer
+    routineTimer.reset();
+    
+    // Routines running outside a loop should always advance the datafile row
+    if (currentLoop === psychoJS.experiment) {
+      psychoJS.experiment.nextEntry(snapshot);
+    }
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
+var demographicsMaxDurationReached;
+var demographicsMaxDuration;
+var demographicsComponents;
+function demographicsRoutineBegin(snapshot) {
+  return async function () {
+    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
+    
+    //--- Prepare to start Routine 'demographics' ---
+    t = 0;
+    frameN = -1;
+    continueRoutine = true; // until we're told otherwise
+    // keep track of whether this Routine was forcibly ended
+    routineForceEnded = false;
+    demographicsClock.reset();
+    routineTimer.reset();
+    demographicsMaxDurationReached = false;
+    // update component parameters for each repeat
+    // Run 'Begin Routine' code from demo_html
+    // ===== demographics: Begin Routine (JS) =====
+    window.demo_done = false;
+    
+    (function () {
+      var QUESTIONS = [
+        { id: 'demo_age', text: 'Yaşınız', type: 'number', min: 15, max: 90 },
+        { id: 'demo_gender', text: 'Cinsiyetiniz', type: 'radio', options: ['Kadın', 'Erkek'] },
+        { id: 'demo_l1_turkish', text: 'Anadiliniz Türkçe mi?', type: 'radio', options: ['Evet', 'Hayır'] },
+        { id: 'demo_education', text: 'Eğitim durumunuz (şu an almakta olduğunuz eğitim)', type: 'radio', options: ['Lise', 'Önlisans', 'Lisans', 'Yüksek lisans', 'Doktora'] },
+        { id: 'demo_hearing', text: 'Bilinen bir işitme sorununuz var mı?', type: 'radio', options: ['Evet', 'Hayır'] },
+        { id: 'demo_vision', text: 'Gözlük ya da lensle düzeltilemeyen bir görme sorununuz var mı?', type: 'radio', options: ['Evet', 'Hayır'] },
+        { id: 'demo_learning', text: 'Tanı konmuş bir okuma ya da öğrenme güçlüğünüz (örneğin disleksi) var mı?', type: 'radio', options: ['Evet', 'Hayır'] }
+      ];
+    
+      var css = ''
+        + '#demo-overlay{position:fixed;inset:0;z-index:99999;overflow-y:auto;background:#f4f5f7;cursor:auto;'
+        + 'font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'
+        + '#demo-overlay *{box-sizing:border-box}'
+        + '#demo-wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}'
+        + '#demo-wrap h1{font-size:26px;font-weight:600;margin:0 0 6px}'
+        + '#demo-wrap .lead{font-size:16px;color:#57606a;margin:0 0 24px;line-height:1.5}'
+        + '.dq{background:#fff;border:1px solid #d8dee4;border-radius:10px;padding:18px 20px;margin:0 0 14px}'
+        + '.dq.err{border-color:#cf222e;box-shadow:0 0 0 2px rgba(207,34,46,.15)}'
+        + '.dq .qt{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.4}'
+        + '.dq .qn{color:#57606a;font-weight:500;margin-right:6px}'
+        + '.dq label.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0 0 6px;border:1px solid #d8dee4;border-radius:8px;cursor:pointer;font-size:16px;background:#fff}'
+        + '.dq label.opt:hover{background:#f6f8fa}'
+        + '.dq label.opt.sel{border-color:#0969da;background:#eef5ff}'
+        + '.dq input[type=radio]{width:18px;height:18px;margin:0;accent-color:#0969da}'
+        + '.dq input[type=text]{font-size:17px;padding:9px 12px;width:140px;border:1px solid #d8dee4;border-radius:8px}'
+        + '.dq input[type=text]:focus{outline:2px solid #0969da;border-color:#0969da}'
+        + '.dq .em{color:#cf222e;font-size:14px;margin-top:8px;display:none}'
+        + '.dq.err .em{display:block}'
+        + '#demo-submit{display:block;margin:24px auto 0;font-size:18px;font-weight:600;padding:12px 48px;border:0;border-radius:8px;background:#1a7f37;color:#fff;cursor:pointer}'
+        + '#demo-submit:hover{background:#176b2f}'
+        + '#demo-summary{text-align:center;color:#cf222e;font-size:15px;margin-top:12px;min-height:20px}';
+    
+      var style = document.createElement('style');
+      style.id = 'demo-style';
+      style.textContent = css;
+      document.head.appendChild(style);
+    
+      var overlay = document.createElement('div');
+      overlay.id = 'demo-overlay';
+      var html = '<div id="demo-wrap"><h1>Bölüm 1: Kişisel Bilgiler</h1>'
+        + '<p class="lead">Lütfen aşağıdaki soruların tümünü yanıtlayınız. Yanıtlarınız yalnızca bilimsel amaçlarla kullanılacaktır.</p>';
+      QUESTIONS.forEach(function (q, i) {
+        html += '<div class="dq" id="box_' + q.id + '"><div class="qt"><span class="qn">' + (i + 1) + '.</span>' + q.text + '</div>';
+        if (q.type === 'number') {
+          html += '<input type="text" inputmode="numeric" maxlength="2" id="in_' + q.id + '" autocomplete="off">';
+          html += '<div class="em">Lütfen yaşınızı rakamla yazınız (' + q.min + '–' + q.max + ').</div>';
+        } else {
+          q.options.forEach(function (o, j) {
+            html += '<label class="opt"><input type="radio" name="' + q.id + '" value="' + o + '"> <span>' + o + '</span></label>';
+          });
+          html += '<div class="em">Lütfen bir seçenek işaretleyiniz.</div>';
+        }
+        html += '</div>';
+      });
+      html += '<button type="button" id="demo-submit">Devam</button><div id="demo-summary"></div></div>';
+      overlay.innerHTML = html;
+      document.body.appendChild(overlay);
+    
+      // keep key presses inside the form (so they do not reach the experiment)
+      overlay.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') e.preventDefault(); });
+      overlay.addEventListener('keyup', function (e) { e.stopPropagation(); });
+    
+      // highlight the selected option and clear the error
+      overlay.addEventListener('change', function (e) {
+        if (e.target.type === 'radio') {
+          var name = e.target.name;
+          overlay.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+            r.parentNode.classList.toggle('sel', r.checked);
+          });
+          document.getElementById('box_' + name).classList.remove('err');
+        }
+      });
+      overlay.addEventListener('input', function (e) {
+        if (e.target.type === 'text') {
+          e.target.value = e.target.value.replace(/[^0-9]/g, '');
+          e.target.parentNode.classList.remove('err');
+        }
+      });
+    
+      document.getElementById('demo-submit').addEventListener('click', function () {
+        var answers = {};
+        var firstErr = null;
+        QUESTIONS.forEach(function (q) {
+          var box = document.getElementById('box_' + q.id);
+          var val = null;
+          if (q.type === 'number') {
+            var v = document.getElementById('in_' + q.id).value.trim();
+            var n = parseInt(v, 10);
+            if (v !== '' && !isNaN(n) && n >= q.min && n <= q.max) val = n;
+          } else {
+            var c = overlay.querySelector('input[name="' + q.id + '"]:checked');
+            if (c) val = c.value;
+          }
+          if (val === null) {
+            box.classList.add('err');
+            if (!firstErr) firstErr = box;
+          } else {
+            box.classList.remove('err');
+            answers[q.id] = val;
+          }
+        });
+        if (firstErr) {
+          document.getElementById('demo-summary').textContent = 'Lütfen işaretli soruları yanıtlayınız.';
+          firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        Object.keys(answers).forEach(function (k) { psychoJS.experiment.addData(k, answers[k]); });
+        window.demo_done = true;
+      });
+    
+      overlay.scrollTop = 0;
+    })();
+    psychoJS.experiment.addData('demographics.started', globalClock.getTime());
+    demographicsMaxDuration = null
+    // keep track of which components have finished
+    demographicsComponents = [];
+    demographicsComponents.push(demo_keepalive);
+    
+    for (const thisComponent of demographicsComponents)
+      if ('status' in thisComponent)
+        thisComponent.status = PsychoJS.Status.NOT_STARTED;
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
+function demographicsRoutineEachFrame() {
+  return async function () {
+    //--- Loop for each frame of Routine 'demographics' ---
+    // get current time
+    t = demographicsClock.getTime();
+    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    // update/draw components on each frame
+    if (window.demo_done) {
+        continueRoutine = false;
+    }
+    
+    // *demo_keepalive* updates
+    if (t >= 0 && demo_keepalive.status === PsychoJS.Status.NOT_STARTED) {
+      // keep track of start time/frame for later
+      demo_keepalive.tStart = t;  // (not accounting for frame time here)
+      demo_keepalive.frameNStart = frameN;  // exact frame index
+      
+      demo_keepalive.setAutoDraw(true);
+    }
+    
+    
+    // if demo_keepalive is active this frame...
+    if (demo_keepalive.status === PsychoJS.Status.STARTED) {
+    }
+    
+    // check for quit (typically the Esc key)
+    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
+      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
+    }
+    
+    // check if the Routine should terminate
+    if (!continueRoutine) {  // a component has requested a forced-end of Routine
+      routineForceEnded = true;
+      return Scheduler.Event.NEXT;
+    }
+    
+    continueRoutine = false;  // reverts to True if at least one component still running
+    for (const thisComponent of demographicsComponents)
+      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
+        continueRoutine = true;
+        break;
+      }
+    
+    // refresh the screen if continuing
+    if (continueRoutine) {
+      return Scheduler.Event.FLIP_REPEAT;
+    } else {
+      return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+
+function demographicsRoutineEnd(snapshot) {
+  return async function () {
+    //--- Ending Routine 'demographics' ---
+    for (const thisComponent of demographicsComponents) {
+      if (typeof thisComponent.setAutoDraw === 'function') {
+        thisComponent.setAutoDraw(false);
+      }
+    }
+    psychoJS.experiment.addData('demographics.stopped', globalClock.getTime());
+    var demoOverlay = document.getElementById('demo-overlay');
+    if (demoOverlay) { demoOverlay.remove(); }
+    var demoStyle = document.getElementById('demo-style');
+    if (demoStyle) { demoStyle.remove(); }
+    // the Routine "demographics" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
     // Routines running outside a loop should always advance the datafile row
@@ -1767,18 +1879,14 @@ function audio_checkRoutineBegin(snapshot) {
     snd_check.isFinished = false;
     snd_check.setValue('audio/sound_check.wav');
     snd_check.setVolume(1.0);
-    // reset btn_again to account for continued clicks & clear times on/off
-    btn_again.reset()
-    // reset btn_continue to account for continued clicks & clear times on/off
-    btn_continue.reset()
+    // Run 'Begin Routine' code from ui_audio
+    uiShow(PAGES.audio[0], PAGES.audio[1]);
     psychoJS.experiment.addData('audio_check.started', globalClock.getTime());
     audio_checkMaxDuration = null
     // keep track of which components have finished
     audio_checkComponents = [];
     audio_checkComponents.push(check_text);
     audio_checkComponents.push(snd_check);
-    audio_checkComponents.push(btn_again);
-    audio_checkComponents.push(btn_continue);
     
     for (const thisComponent of audio_checkComponents)
       if ('status' in thisComponent)
@@ -1834,94 +1942,7 @@ function audio_checkRoutineEachFrame() {
       // stop playback
       snd_check.stop();
     }
-    
-    // *btn_again* updates
-    if (t >= 4.5 && btn_again.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      btn_again.tStart = t;  // (not accounting for frame time here)
-      btn_again.frameNStart = frameN;  // exact frame index
-      
-      btn_again.setAutoDraw(true);
-    }
-    
-    
-    // if btn_again is active this frame...
-    if (btn_again.status === PsychoJS.Status.STARTED) {
-    }
-    
-    if (btn_again.status === PsychoJS.Status.STARTED) {
-      // check whether btn_again has been pressed
-      if (btn_again.isClicked) {
-        if (!btn_again.wasClicked) {
-          // store time of first click
-          btn_again.timesOn.push(btn_again.clock.getTime());
-          // store time clicked until
-          btn_again.timesOff.push(btn_again.clock.getTime());
-        } else {
-          // update time clicked until;
-          btn_again.timesOff[btn_again.timesOff.length - 1] = btn_again.clock.getTime();
-        }
-        if (!btn_again.wasClicked) {
-          // end routine when btn_again is clicked
-          continueRoutine = false;
-          
-        }
-        // if btn_again is still clicked next frame, it is not a new click
-        btn_again.wasClicked = true;
-      } else {
-        // if btn_again is clicked next frame, it is a new click
-        btn_again.wasClicked = false;
-      }
-    } else {
-      // keep clock at 0 if btn_again hasn't started / has finished
-      btn_again.clock.reset();
-      // if btn_again is clicked next frame, it is a new click
-      btn_again.wasClicked = false;
-    }
-    
-    // *btn_continue* updates
-    if (t >= 4.5 && btn_continue.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      btn_continue.tStart = t;  // (not accounting for frame time here)
-      btn_continue.frameNStart = frameN;  // exact frame index
-      
-      btn_continue.setAutoDraw(true);
-    }
-    
-    
-    // if btn_continue is active this frame...
-    if (btn_continue.status === PsychoJS.Status.STARTED) {
-    }
-    
-    if (btn_continue.status === PsychoJS.Status.STARTED) {
-      // check whether btn_continue has been pressed
-      if (btn_continue.isClicked) {
-        if (!btn_continue.wasClicked) {
-          // store time of first click
-          btn_continue.timesOn.push(btn_continue.clock.getTime());
-          // store time clicked until
-          btn_continue.timesOff.push(btn_continue.clock.getTime());
-        } else {
-          // update time clicked until;
-          btn_continue.timesOff[btn_continue.timesOff.length - 1] = btn_continue.clock.getTime();
-        }
-        if (!btn_continue.wasClicked) {
-          // end routine when btn_continue is clicked
-          continueRoutine = false;
-          
-        }
-        // if btn_continue is still clicked next frame, it is not a new click
-        btn_continue.wasClicked = true;
-      } else {
-        // if btn_continue is clicked next frame, it is a new click
-        btn_continue.wasClicked = false;
-      }
-    } else {
-      // keep clock at 0 if btn_continue hasn't started / has finished
-      btn_continue.clock.reset();
-      // if btn_continue is clicked next frame, it is a new click
-      btn_continue.wasClicked = false;
-    }
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -1960,17 +1981,8 @@ function audio_checkRoutineEnd(snapshot) {
     }
     psychoJS.experiment.addData('audio_check.stopped', globalClock.getTime());
     snd_check.stop();  // ensure sound has stopped at end of Routine
-    psychoJS.experiment.addData('btn_again.numClicks', btn_again.numClicks);
-    psychoJS.experiment.addData('btn_again.timesOn', btn_again.timesOn);
-    psychoJS.experiment.addData('btn_again.timesOff', btn_again.timesOff);
-    psychoJS.experiment.addData('btn_continue.numClicks', btn_continue.numClicks);
-    psychoJS.experiment.addData('btn_continue.timesOn', btn_continue.timesOn);
-    psychoJS.experiment.addData('btn_continue.timesOff', btn_continue.timesOff);
-    // Run 'End Routine' code from check_code
-    if ((btn_continue.numClicks > 0)) {
-        audio_loop.finished = true;
-    }
-    
+    if (window.ui_choice === 'continue') { audio_loop.finished = true; }
+    uiHide();
     // the Routine "audio_check" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -1984,7 +1996,6 @@ function audio_checkRoutineEnd(snapshot) {
 
 
 var instructionsMaxDurationReached;
-var _key_instr_allKeys;
 var instructionsMaxDuration;
 var instructionsComponents;
 function instructionsRoutineBegin(snapshot) {
@@ -2001,15 +2012,13 @@ function instructionsRoutineBegin(snapshot) {
     routineTimer.reset();
     instructionsMaxDurationReached = false;
     // update component parameters for each repeat
-    key_instr.keys = undefined;
-    key_instr.rt = undefined;
-    _key_instr_allKeys = [];
+    // Run 'Begin Routine' code from ui_instr
+    uiShow(PAGES.instructions[0], PAGES.instructions[1]);
     psychoJS.experiment.addData('instructions.started', globalClock.getTime());
     instructionsMaxDuration = null
     // keep track of which components have finished
     instructionsComponents = [];
     instructionsComponents.push(instr_text);
-    instructionsComponents.push(key_instr);
     
     for (const thisComponent of instructionsComponents)
       if ('status' in thisComponent)
@@ -2041,35 +2050,7 @@ function instructionsRoutineEachFrame() {
     if (instr_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *key_instr* updates
-    if (t >= 0.5 && key_instr.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_instr.tStart = t;  // (not accounting for frame time here)
-      key_instr.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_instr.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_instr.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_instr.clearEvents(); });
-    }
-    
-    // if key_instr is active this frame...
-    if (key_instr.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_instr.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_instr_allKeys = _key_instr_allKeys.concat(theseKeys);
-      if (_key_instr_allKeys.length > 0) {
-        key_instr.keys = _key_instr_allKeys[_key_instr_allKeys.length - 1].name;  // just the last key pressed
-        key_instr.rt = _key_instr_allKeys[_key_instr_allKeys.length - 1].rt;
-        key_instr.duration = _key_instr_allKeys[_key_instr_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -2107,18 +2088,7 @@ function instructionsRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('instructions.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_instr.corr, level);
-    }
-    psychoJS.experiment.addData('key_instr.keys', key_instr.keys);
-    if (typeof key_instr.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_instr.rt', key_instr.rt);
-        psychoJS.experiment.addData('key_instr.duration', key_instr.duration);
-        routineTimer.reset();
-        }
-    
-    key_instr.stop();
+    uiHide();
     // the Routine "instructions" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -2461,7 +2431,6 @@ function trialRoutineEnd(snapshot) {
 
 
 var practice_endMaxDurationReached;
-var _key_prac_end_allKeys;
 var practice_endMaxDuration;
 var practice_endComponents;
 function practice_endRoutineBegin(snapshot) {
@@ -2478,15 +2447,13 @@ function practice_endRoutineBegin(snapshot) {
     routineTimer.reset();
     practice_endMaxDurationReached = false;
     // update component parameters for each repeat
-    key_prac_end.keys = undefined;
-    key_prac_end.rt = undefined;
-    _key_prac_end_allKeys = [];
+    // Run 'Begin Routine' code from ui_prac_end
+    uiShow(PAGES.practice_end[0], PAGES.practice_end[1]);
     psychoJS.experiment.addData('practice_end.started', globalClock.getTime());
     practice_endMaxDuration = null
     // keep track of which components have finished
     practice_endComponents = [];
     practice_endComponents.push(end_prac_text);
-    practice_endComponents.push(key_prac_end);
     
     for (const thisComponent of practice_endComponents)
       if ('status' in thisComponent)
@@ -2518,35 +2485,7 @@ function practice_endRoutineEachFrame() {
     if (end_prac_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *key_prac_end* updates
-    if (t >= 0.5 && key_prac_end.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_prac_end.tStart = t;  // (not accounting for frame time here)
-      key_prac_end.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_prac_end.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_prac_end.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_prac_end.clearEvents(); });
-    }
-    
-    // if key_prac_end is active this frame...
-    if (key_prac_end.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_prac_end.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_prac_end_allKeys = _key_prac_end_allKeys.concat(theseKeys);
-      if (_key_prac_end_allKeys.length > 0) {
-        key_prac_end.keys = _key_prac_end_allKeys[_key_prac_end_allKeys.length - 1].name;  // just the last key pressed
-        key_prac_end.rt = _key_prac_end_allKeys[_key_prac_end_allKeys.length - 1].rt;
-        key_prac_end.duration = _key_prac_end_allKeys[_key_prac_end_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -2584,18 +2523,6 @@ function practice_endRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('practice_end.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_prac_end.corr, level);
-    }
-    psychoJS.experiment.addData('key_prac_end.keys', key_prac_end.keys);
-    if (typeof key_prac_end.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_prac_end.rt', key_prac_end.rt);
-        psychoJS.experiment.addData('key_prac_end.duration', key_prac_end.duration);
-        routineTimer.reset();
-        }
-    
-    key_prac_end.stop();
     // the Routine "practice_end" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -2625,6 +2552,8 @@ function main_endRoutineBegin(snapshot) {
     routineTimer.add(4.000000);
     main_endMaxDurationReached = false;
     // update component parameters for each repeat
+    // Run 'Begin Routine' code from ui_main_end
+    uiShow(PAGES.main_end[0], PAGES.main_end[1]);
     psychoJS.experiment.addData('main_end.started', globalClock.getTime());
     main_endMaxDuration = null
     // keep track of which components have finished
@@ -2671,6 +2600,7 @@ function main_endRoutineEachFrame() {
       main_end_text.setAutoDraw(false);
     }
     
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -2708,6 +2638,7 @@ function main_endRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('main_end.stopped', globalClock.getTime());
+    uiHide();
     if (routineForceEnded) {
         routineTimer.reset();} else if (main_endMaxDurationReached) {
         main_endClock.add(main_endMaxDuration);
@@ -2724,7 +2655,6 @@ function main_endRoutineEnd(snapshot) {
 
 
 var lex_instrMaxDurationReached;
-var _key_lex_instr_allKeys;
 var lex_instrMaxDuration;
 var lex_instrComponents;
 function lex_instrRoutineBegin(snapshot) {
@@ -2741,15 +2671,13 @@ function lex_instrRoutineBegin(snapshot) {
     routineTimer.reset();
     lex_instrMaxDurationReached = false;
     // update component parameters for each repeat
-    key_lex_instr.keys = undefined;
-    key_lex_instr.rt = undefined;
-    _key_lex_instr_allKeys = [];
+    // Run 'Begin Routine' code from ui_lex_instr
+    uiShow(PAGES.lex_instr[0], PAGES.lex_instr[1]);
     psychoJS.experiment.addData('lex_instr.started', globalClock.getTime());
     lex_instrMaxDuration = null
     // keep track of which components have finished
     lex_instrComponents = [];
     lex_instrComponents.push(lex_instr_text);
-    lex_instrComponents.push(key_lex_instr);
     
     for (const thisComponent of lex_instrComponents)
       if ('status' in thisComponent)
@@ -2781,35 +2709,7 @@ function lex_instrRoutineEachFrame() {
     if (lex_instr_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *key_lex_instr* updates
-    if (t >= 0.5 && key_lex_instr.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_lex_instr.tStart = t;  // (not accounting for frame time here)
-      key_lex_instr.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_lex_instr.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_lex_instr.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_lex_instr.clearEvents(); });
-    }
-    
-    // if key_lex_instr is active this frame...
-    if (key_lex_instr.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_lex_instr.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_lex_instr_allKeys = _key_lex_instr_allKeys.concat(theseKeys);
-      if (_key_lex_instr_allKeys.length > 0) {
-        key_lex_instr.keys = _key_lex_instr_allKeys[_key_lex_instr_allKeys.length - 1].name;  // just the last key pressed
-        key_lex_instr.rt = _key_lex_instr_allKeys[_key_lex_instr_allKeys.length - 1].rt;
-        key_lex_instr.duration = _key_lex_instr_allKeys[_key_lex_instr_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -2847,18 +2747,7 @@ function lex_instrRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('lex_instr.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_lex_instr.corr, level);
-    }
-    psychoJS.experiment.addData('key_lex_instr.keys', key_lex_instr.keys);
-    if (typeof key_lex_instr.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_lex_instr.rt', key_lex_instr.rt);
-        psychoJS.experiment.addData('key_lex_instr.duration', key_lex_instr.duration);
-        routineTimer.reset();
-        }
-    
-    key_lex_instr.stop();
+    uiHide();
     // the Routine "lex_instr" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -3101,7 +2990,6 @@ function lex_trialRoutineEnd(snapshot) {
 
 
 var tr_instrMaxDurationReached;
-var _key_tr_inst5_allKeys;
 var tr_instrMaxDuration;
 var tr_instrComponents;
 function tr_instrRoutineBegin(snapshot) {
@@ -3118,15 +3006,13 @@ function tr_instrRoutineBegin(snapshot) {
     routineTimer.reset();
     tr_instrMaxDurationReached = false;
     // update component parameters for each repeat
-    key_tr_inst5.keys = undefined;
-    key_tr_inst5.rt = undefined;
-    _key_tr_inst5_allKeys = [];
+    // Run 'Begin Routine' code from ui_tr_instr
+    uiShow(PAGES.tr_instr[0], PAGES.tr_instr[1]);
     psychoJS.experiment.addData('tr_instr.started', globalClock.getTime());
     tr_instrMaxDuration = null
     // keep track of which components have finished
     tr_instrComponents = [];
     tr_instrComponents.push(tr_instr_text);
-    tr_instrComponents.push(key_tr_inst5);
     
     for (const thisComponent of tr_instrComponents)
       if ('status' in thisComponent)
@@ -3158,35 +3044,7 @@ function tr_instrRoutineEachFrame() {
     if (tr_instr_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *key_tr_inst5* updates
-    if (t >= 0.5 && key_tr_inst5.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_tr_inst5.tStart = t;  // (not accounting for frame time here)
-      key_tr_inst5.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_tr_inst5.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_tr_inst5.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_tr_inst5.clearEvents(); });
-    }
-    
-    // if key_tr_inst5 is active this frame...
-    if (key_tr_inst5.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_tr_inst5.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_tr_inst5_allKeys = _key_tr_inst5_allKeys.concat(theseKeys);
-      if (_key_tr_inst5_allKeys.length > 0) {
-        key_tr_inst5.keys = _key_tr_inst5_allKeys[_key_tr_inst5_allKeys.length - 1].name;  // just the last key pressed
-        key_tr_inst5.rt = _key_tr_inst5_allKeys[_key_tr_inst5_allKeys.length - 1].rt;
-        key_tr_inst5.duration = _key_tr_inst5_allKeys[_key_tr_inst5_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -3224,18 +3082,7 @@ function tr_instrRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('tr_instr.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_tr_inst5.corr, level);
-    }
-    psychoJS.experiment.addData('key_tr_inst5.keys', key_tr_inst5.keys);
-    if (typeof key_tr_inst5.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_tr_inst5.rt', key_tr_inst5.rt);
-        psychoJS.experiment.addData('key_tr_inst5.duration', key_tr_inst5.duration);
-        routineTimer.reset();
-        }
-    
-    key_tr_inst5.stop();
+    uiHide();
     // the Routine "tr_instr" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -3479,8 +3326,418 @@ function tr_trialRoutineEnd(snapshot) {
 }
 
 
+var leapqMaxDurationReached;
+var leapqMaxDuration;
+var leapqComponents;
+function leapqRoutineBegin(snapshot) {
+  return async function () {
+    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
+    
+    //--- Prepare to start Routine 'leapq' ---
+    t = 0;
+    frameN = -1;
+    continueRoutine = true; // until we're told otherwise
+    // keep track of whether this Routine was forcibly ended
+    routineForceEnded = false;
+    leapqClock.reset();
+    routineTimer.reset();
+    leapqMaxDurationReached = false;
+    // update component parameters for each repeat
+    // Run 'Begin Routine' code from leapq_code
+    // ===== leapq: Begin Routine (JS) =====
+    // Türkçe LEAP-Q (DBVY-A, 2023 kağıt-kalem uyarlaması): genel bölüm + İngilizce dil bölümü
+    window.leapq_done = false;
+    
+    (function () {
+      var LAB_CULT = { 0: 'Hiç', 1: 'Çok az', 5: 'orta derece', 10: 'tamamen' };
+      var LAB_PROF = { 0: 'hiç', 1: 'çok az', 2: 'az', 3: 'idare eder', 4: 'biraz', 5: 'yeterli', 6: 'yeterliden iyi', 7: 'iyi', 8: 'çok iyi', 9: 'fevkalade', 10: 'kusursuz' };
+      var LAB_FACT = { 0: 'Etken değil', 1: 'Düşük etken', 5: 'Orta seviye etken', 10: 'En önemli etken' };
+      var LAB_FREQ = { 0: 'hiç', 1: 'neredeyse hiç', 5: 'arada sırada', 10: 'her zaman' };
+      var LAB_ACC = { 0: 'hiç', 1: 'neredeyse hiç', 2: 'çok hafif', 3: 'hafif', 4: 'biraz', 5: 'orta', 6: 'anlaşılır', 7: 'ağır', 8: 'çok ağır', 9: 'fazlasıyla ağır', 10: 'yaygın' };
+    
+      var css = ''
+        + '#lq-overlay{position:fixed;inset:0;z-index:99999;overflow-y:auto;background:#f4f5f7;cursor:auto;'
+        + 'font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'
+        + '#lq-overlay *{box-sizing:border-box}'
+        + '#lq-wrap{max-width:820px;margin:0 auto;padding:36px 16px 60px}'
+        + '#lq-wrap h1{font-size:25px;font-weight:700;margin:0 0 4px}'
+        + '#lq-wrap .lead{font-size:15px;color:#57606a;margin:0 0 22px;line-height:1.5}'
+        + '.lq{background:#fff;border:1px solid #d8dee4;border-radius:10px;padding:18px 20px;margin:0 0 14px}'
+        + '.lq.err{border-color:#cf222e;box-shadow:0 0 0 2px rgba(207,34,46,.15)}'
+        + '.lq .qt{font-size:16.5px;font-weight:600;margin:0 0 12px;line-height:1.45}'
+        + '.lq .qn{color:#57606a;font-weight:600;margin-right:6px}'
+        + '.lq .note{color:#bc4c00;font-weight:500}'
+        + '.lq .sub{font-size:15px;font-weight:600;margin:14px 0 6px}'
+        + '.lq .em{color:#cf222e;font-size:14px;margin-top:8px;display:none}'
+        + '.lq.err .em{display:block}'
+        + '.lq input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #d8dee4;border-radius:8px;width:100%}'
+        + '.lq input[type=text]:focus{outline:2px solid #0969da;border-color:#0969da}'
+        + '.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}'
+        + '.row5 label,.grid4 label{font-size:13px;color:#57606a;display:block;margin-bottom:3px}'
+        + '.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'
+        + '.pct{width:100%;border-collapse:collapse}'
+        + '.pct td{padding:5px 6px;border-bottom:1px solid #eef1f4;font-size:16px}'
+        + '.pct td.n{width:110px}'
+        + '.pct input{text-align:right}'
+        + '.sum{font-size:14px;margin-top:6px;color:#57606a}.sum b.ok{color:#1a7f37}.sum b.bad{color:#cf222e}'
+        + '.ym{width:100%;border-collapse:collapse}.ym td,.ym th{padding:5px 6px;border-bottom:1px solid #eef1f4;font-size:15px;text-align:left}.ym th{font-weight:600;color:#57606a;font-size:13px}.ym td.n{width:90px}'
+        + '.scale{margin:6px 0 4px}'
+        + '.scale .sl{font-size:15px;font-weight:600;margin:12px 0 6px}'
+        + '.scale .btns{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}'
+        + '.scale button{font:inherit;font-size:15px;font-weight:600;padding:8px 0;border:1px solid #d0d7de;border-radius:7px;background:#fff;color:#1f2328;cursor:pointer;min-height:38px}'
+        + '.scale button:hover{background:#f6f8fa}'
+        + '.scale button.sel{background:#0969da;border-color:#0969da;color:#fff}'
+        + '.scale .labs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:3px}'
+        + '.scale .labs span{font-size:11px;line-height:1.2;color:#57606a;text-align:center;word-break:break-word}'
+        + '.scale.err .btns button{border-color:#cf222e}'
+        + '.scale .cur{font-weight:500;color:#0969da;margin-left:6px}'
+        + '.leg{display:none;font-size:13.5px;color:#57606a;background:#f6f8fa;border-radius:7px;padding:7px 10px;margin:0 0 4px;line-height:1.5}'
+        + '@media (max-width:640px){.scale .labs{display:none}.leg{display:block}.scale button{font-size:14px;padding:7px 0}}'
+        + '.opts label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;margin:0 8px 8px 0;border:1px solid #d8dee4;border-radius:8px;cursor:pointer;font-size:16px}'
+        + '.opts label.sel{border-color:#0969da;background:#eef5ff}'
+        + '.opts input{accent-color:#0969da;width:17px;height:17px;margin:0}'
+        + '.cult{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:start;margin-bottom:10px}'
+        + '@media (max-width:640px){.cult{grid-template-columns:1fr}.row5{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+        + '#lq-next{display:block;margin:22px auto 0;font-size:18px;font-weight:600;padding:12px 48px;border:0;border-radius:8px;background:#1a7f37;color:#fff;cursor:pointer}'
+        + '#lq-summary{text-align:center;color:#cf222e;font-size:15px;margin-top:12px;min-height:20px}';
+    
+      var style = document.createElement('style');
+      style.id = 'lq-style';
+      style.textContent = css;
+      document.head.appendChild(style);
+    
+      var overlay = document.createElement('div');
+      overlay.id = 'lq-overlay';
+      document.body.appendChild(overlay);
+    
+      var answers = {};
+      var page = 1;
+    
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    
+      function scaleHTML(id, label, labels) {
+        var h = '<div class="scale" id="sc_' + id + '" data-id="' + id + '" data-labs="' + esc(JSON.stringify(labels)) + '">';
+        h += '<div class="sl">' + (label || '') + '<span class="cur"></span></div>';
+        h += '<div class="btns">';
+        for (var i = 0; i <= 10; i++) { h += '<button type="button" data-v="' + i + '">' + i + '</button>'; }
+        h += '</div><div class="labs">';
+        for (var k = 0; k <= 10; k++) { h += '<span>' + (labels[k] || '') + '</span>'; }
+        h += '</div></div>';
+        return h;
+      }
+      function legend(labels) {
+        var parts = []; Object.keys(labels).forEach(function (k) { parts.push('<b>' + k + '</b> = ' + labels[k]); });
+        return '<div class="leg">' + parts.join(' · ') + '</div>';
+      }
+      function box(id, num, text, inner, em) {
+        return '<div class="lq" id="box_' + id + '"><div class="qt"><span class="qn">(' + num + ')</span>' + text + '</div>'
+          + inner + '<div class="em">' + (em || 'Lütfen bu soruyu yanıtlayınız.') + '</div></div>';
+      }
+      function five(prefix) {
+        var h = '<div class="row5">';
+        for (var i = 1; i <= 5; i++) { h += '<div><label>' + i + '</label><input type="text" id="' + prefix + i + '" autocomplete="off"></div>'; }
+        return h + '</div>';
+      }
+    
+      // ---------- PAGE 1: general section ----------
+      function renderPage1() {
+        var h = '<div id="lq-wrap"><h1>Bölüm 5: Dil Geçmişi (1/2)</h1>'
+          + '<p class="lead">Dil Becerisi ve Yeterlilik Anketi (DBVY-A). Lütfen tüm soruları yanıtlayınız.</p>';
+        h += box('q1', 1, 'Lütfen, bildiğiniz dilleri <b>dil hakimiyetine göre</b>, sıralı bir şekilde yazınız:', five('q1_'), 'Lütfen en az iki dil yazınız.');
+        h += box('q2', 2, 'Lütfen, bildiğiniz tüm dilleri <b>öğrenme sıranıza göre</b> (anadil başta olmak üzere) sıralı bir şekilde yazınız:', five('q2_'), 'Lütfen en az iki dil yazınız.');
+        var pctQ = [
+          ['q3', 3, 'Lütfen, <i>şu anda</i> ve <i>ortalama olarak</i> her bir dile maruz kalma sürenizi yüzdesel olarak belirtiniz. <span class="note">(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)</span>'],
+          ['q4', 4, 'Bildiğiniz tüm dillerde yazılmış olan bir metni istediğiniz dilde okumayı seçeceğinizde, dillerinizin her biri için yüzdesel olarak seçim tercihiniz ne olurdu? Lütfen her dil için, yüzdelik bir değer giriniz. Yazının orijinal dilini bilmediğinizi farz ediniz. <span class="note">(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)</span>'],
+          ['q5', 5, 'Bildiğiniz tüm dillerde eşit derecede akıcı olan bir kişiyle konuşmak için bir dili seçerken, her bir dili konuşmayı yüzde kaç seçerdiniz? <span class="note">(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)</span>']
+        ];
+        pctQ.forEach(function (q) {
+          h += box(q[0], q[1], q[2], '<div id="tbl_' + q[0] + '"><div class="sum">Önce 2. soruda dillerinizi yazınız; diller burada otomatik olarak görünecektir.</div></div>', 'Yüzdelerin toplamı 100 olmalıdır.');
+        });
+        var c = '';
+        for (var i = 1; i <= 4; i++) {
+          c += '<div class="cult"><div><label style="font-size:13px;color:#57606a;display:block;margin-bottom:3px">Kültür ' + i + (i === 1 ? '' : ' (isteğe bağlı)') + '</label><input type="text" id="q6_name' + i + '" autocomplete="off"></div>'
+            + scaleHTML('q6_rate' + i, '', LAB_CULT) + '</div>';
+        }
+        c = legend(LAB_CULT) + c;
+        h += box('q6', 6, 'Lütfen, kendinizi ait hissettiğiniz kültürleri yazınız. Lütfen 0 ile 10 arasındaki bir ölçekte, her bir kültüre ne kadar ait hissettiğinizi derecelendirin. (Örnek kültürler; Türk, Laz, Kürt, Rum, Ermeni, Alman, Amerikan, vs.)', c, 'Lütfen en az bir kültür yazıp derecelendiriniz; yazdığınız her kültür için bir derece seçiniz.');
+        h += box('q8', 8, 'Türkiye’ye göç ettiyseniz, göç tarihinizi yazınız. Eğer farklı bir ülkeye göç ettiyseniz, lütfen ülke adını ve göç tarihini yazınız.',
+          '<div class="grid4" style="grid-template-columns:1fr 1fr"><div><label>Türkiye’ye göç tarihi</label><input type="text" id="q8_tr" autocomplete="off"></div><div><label>Ülke adı ve göç tarihi</label><input type="text" id="q8_other" autocomplete="off"></div></div>'
+          + '<div class="sum">Göç etmediyseniz boş bırakabilirsiniz.</div>');
+        h += '<button type="button" id="lq-next">Devam</button><div id="lq-summary"></div></div>';
+        overlay.innerHTML = h;
+        overlay.scrollTop = 0;
+        overlay.querySelectorAll('[id^="q2_"]').forEach(function (inp) { inp.addEventListener('input', buildPctTables); });
+        bindScales();
+        document.getElementById('lq-next').addEventListener('click', submitPage1);
+      }
+    
+      function langs() {
+        var L = [];
+        for (var i = 1; i <= 5; i++) { var v = document.getElementById('q2_' + i).value.trim(); if (v) { L.push(v); } }
+        return L;
+      }
+      function buildPctTables() {
+        var L = langs();
+        ['q3', 'q4', 'q5'].forEach(function (q) {
+          var holder = document.getElementById('tbl_' + q);
+          var old = {};
+          holder.querySelectorAll('input').forEach(function (inp) { old[inp.getAttribute('data-lang')] = inp.value; });
+          if (L.length === 0) { holder.innerHTML = '<div class="sum">Önce 2. soruda dillerinizi yazınız; diller burada otomatik olarak görünecektir.</div>'; return; }
+          var t = '<table class="pct">';
+          L.forEach(function (lang) {
+            t += '<tr><td>' + esc(lang) + '</td><td class="n"><input type="text" inputmode="numeric" maxlength="3" data-lang="' + esc(lang) + '" value="' + esc(old[lang] || '') + '"></td><td style="width:20px">%</td></tr>';
+          });
+          t += '</table><div class="sum">Toplam: <b id="sum_' + q + '">0</b> / 100</div>';
+          holder.innerHTML = t;
+          holder.querySelectorAll('input').forEach(function (inp) {
+            inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^0-9]/g, ''); updSum(q); document.getElementById('box_' + q).classList.remove('err'); });
+          });
+          updSum(q);
+        });
+      }
+      function pctValues(q) {
+        var out = [];
+        document.getElementById('tbl_' + q).querySelectorAll('input').forEach(function (inp) {
+          out.push([inp.getAttribute('data-lang'), inp.value === '' ? null : parseInt(inp.value, 10)]);
+        });
+        return out;
+      }
+      function updSum(q) {
+        var s = 0; pctValues(q).forEach(function (p) { s += (p[1] || 0); });
+        var b = document.getElementById('sum_' + q);
+        if (b) { b.textContent = s; b.className = (s === 100 ? 'ok' : 'bad'); }
+      }
+    
+      function bindScales() {
+        overlay.querySelectorAll('.scale').forEach(function (sc) {
+          sc.querySelectorAll('button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              sc.querySelectorAll('button').forEach(function (b) { b.classList.remove('sel'); });
+              btn.classList.add('sel');
+              sc.setAttribute('data-val', btn.getAttribute('data-v'));
+              var lb = JSON.parse(sc.getAttribute('data-labs'))[btn.getAttribute('data-v')];
+              sc.querySelector('.cur').textContent = lb ? '(' + btn.getAttribute('data-v') + ' = ' + lb + ')' : '';
+              sc.classList.remove('err');
+              var bx = sc.closest('.lq'); if (bx) { bx.classList.remove('err'); }
+            });
+          });
+        });
+        overlay.querySelectorAll('.opts input').forEach(function (r) {
+          r.addEventListener('change', function () {
+            overlay.querySelectorAll('input[name="' + r.name + '"]').forEach(function (x) { x.parentNode.classList.toggle('sel', x.checked); });
+            var bx = r.closest('.lq'); if (bx) { bx.classList.remove('err'); }
+          });
+        });
+        overlay.querySelectorAll('input[type=text]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var bx = inp.closest('.lq'); if (bx) { bx.classList.remove('err'); } });
+        });
+      }
+      function scaleVal(id) { var sc = document.getElementById('sc_' + id); var v = sc ? sc.getAttribute('data-val') : null; return v === null ? null : parseInt(v, 10); }
+      function val(id) { return document.getElementById(id).value.trim(); }
+    
+      function fail(list) {
+        list.forEach(function (id) { document.getElementById('box_' + id).classList.add('err'); });
+        document.getElementById('lq-summary').textContent = 'Lütfen işaretli soruları yanıtlayınız.';
+        document.getElementById('box_' + list[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    
+      function submitPage1() {
+        var bad = [];
+        var q1 = [], q2 = [];
+        for (var i = 1; i <= 5; i++) { if (val('q1_' + i)) { q1.push(val('q1_' + i)); } if (val('q2_' + i)) { q2.push(val('q2_' + i)); } }
+        if (q1.length < 2) { bad.push('q1'); }
+        if (q2.length < 2) { bad.push('q2'); }
+        var pcts = {};
+        ['q3', 'q4', 'q5'].forEach(function (q) {
+          var v = pctValues(q); var s = 0; var miss = false;
+          v.forEach(function (p) { if (p[1] === null || p[1] > 100) { miss = true; } else { s += p[1]; } });
+          if (v.length === 0 || miss || s !== 100) { bad.push(q); } else { pcts[q] = v; }
+        });
+        var cult = []; var cultBad = false;
+        for (var c = 1; c <= 4; c++) {
+          var nm = val('q6_name' + c); var r = scaleVal('q6_rate' + c);
+          if (nm && r === null) { cultBad = true; }
+          if (!nm && r !== null) { cultBad = true; }
+          if (nm && r !== null) { cult.push([nm, r]); }
+        }
+        if (cult.length === 0 || cultBad) { bad.push('q6'); }
+        if (bad.length) { fail(bad); return; }
+    
+        answers.leapq_q1_dominance = q1.join('; ');
+        answers.leapq_q2_order = q2.join('; ');
+        ['q3', 'q4', 'q5'].forEach(function (q) {
+          answers['leapq_' + q] = pcts[q].map(function (p) { return p[0] + ': ' + p[1]; }).join('; ');
+        });
+        var en = pcts.q3.filter(function (p) { return /ngiliz|english/i.test(p[0]); })[0];
+        answers.leapq_q3_english_pct = en ? en[1] : '';
+        var tr = pcts.q3.filter(function (p) { return /ürk|turk/i.test(p[0]); })[0];
+        answers.leapq_q3_turkish_pct = tr ? tr[1] : '';
+        answers.leapq_q6_cultures = cult.map(function (p) { return p[0] + ': ' + p[1]; }).join('; ');
+        answers.leapq_q8_migration_tr = val('q8_tr');
+        answers.leapq_q8_migration_other = val('q8_other');
+        page = 2;
+        renderPage2();
+      }
+    
+      // ---------- PAGE 2: English section ----------
+      var LEARN = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['reading', 'Okumak'], ['selfstudy', 'Dil edinim uygulamaları/Kendi kendine eğitim'], ['tv', 'TV izlemek'], ['radio', 'Radyo dinlemek']];
+      var EXPO = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['tv', 'TV izlemek'], ['radio', 'Radyo/müzik dinlemek'], ['reading', 'Okumak'], ['course', 'Dil kursu/Kendi kendine eğitim']];
+    
+      function renderPage2() {
+        var h = '<div id="lq-wrap"><h1>Bölüm 5: Dil Geçmişi (2/2)</h1>'
+          + '<p class="lead"><b>Dil: İngilizce.</b> Bu sayfadaki tüm sorular İngilizce ile ilgilidir.</p>';
+        var opts = ['Ana', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci'];
+        var o = '<div class="opts">';
+        opts.forEach(function (x) { o += '<label><input type="radio" name="en_rank" value="' + x + '"> ' + x + '</label>'; });
+        o += '</div>';
+        h += '<div class="lq" id="box_en0"><div class="qt">Bu dil benim (Ana / İkinci / Üçüncü / Dördüncü / Beşinci) dilim.</div>' + o + '<div class="em">Lütfen bir seçenek işaretleyiniz.</div></div>';
+        var ages = [['start', 'Öğrenmeye başladığınız yaş'], ['fluent_speak', 'Akıcı konuşmaya başladığınız yaş'], ['read', 'Okumaya başladığınız yaş'], ['fluent_read', 'Akıcı olarak okumaya başladığınız yaş']];
+        var a = '<div class="grid4">';
+        ages.forEach(function (x) { a += '<div><label>' + x[1] + ':</label><input type="text" inputmode="numeric" maxlength="2" id="en_age_' + x[0] + '" autocomplete="off"></div>'; });
+        a += '</div>';
+        h += box('en1', 1, 'Dil gelişim dönemlerinizi yaş olarak giriniz:', a, 'Lütfen yaşları rakamla yazınız (öğrenmeye ve okumaya başladığınız yaş gereklidir).');
+        var env = [['country', 'Bu dilin konuşulduğu ülkede'], ['family', 'Bu dilin konuşulduğu ailede'], ['school', 'Bu dilin konuşulduğu okul ve/veya iş yerinde']];
+        var t = '<table class="ym"><tr><th></th><th>Yıl</th><th>Ay</th></tr>';
+        env.forEach(function (x) { t += '<tr><td>' + x[1] + '</td><td class="n"><input type="text" inputmode="numeric" maxlength="2" id="en_env_' + x[0] + '_y" autocomplete="off"></td><td class="n"><input type="text" inputmode="numeric" maxlength="2" id="en_env_' + x[0] + '_m" autocomplete="off"></td></tr>'; });
+        t += '</table>';
+        h += box('en2', 2, 'Lütfen, bu dili öğrendiğiniz çevrelerde geçen süreyi yıl ve ay olarak yazınız.', t, 'Lütfen her satır için yıl ve ay yazınız (hiç bulunmadıysanız 0 yazınız).');
+        h += box('en3', 3, 'Sıfırdan 10’a kadar bir ölçekte, lütfen bu dildeki konuşma, anlama ve okumadaki yeterlilik seviyenizi değerlendiriniz.',
+          legend(LAB_PROF) + scaleHTML('en_prof_speak', 'Konuşma', LAB_PROF) + scaleHTML('en_prof_comp', 'Anlama', LAB_PROF) + scaleHTML('en_prof_read', 'Okuma', LAB_PROF));
+        var l = legend(LAB_FACT); LEARN.forEach(function (x) { l += scaleHTML('en_learn_' + x[0], x[1], LAB_FACT); });
+        h += box('en4', 4, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen aşağıdaki faktörlerin her birinin bu dili öğrenmenize ne kadar katkıda bulunduğunu değerlendiriniz.', l);
+        var e = legend(LAB_FREQ); EXPO.forEach(function (x) { e += scaleHTML('en_expo_' + x[0], x[1], LAB_FREQ); });
+        h += box('en5', 5, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen bu dile şu anda aşağıdaki bağlamlarda ne ölçüde maruz kaldığınızı değerlendiriniz:', e);
+        h += box('en6', 6, 'Sizce, bu dildeki yabancı aksanınız ne düzeyde? (Lütfen seçiniz)', legend(LAB_ACC) + scaleHTML('en_accent', '', LAB_ACC));
+        h += box('en7', 7, 'Bu dilinizdeki aksanınızdan dolayı, çevrenizdeki kişiler anadilinizde konuşmadığınızı ne sıklıkla anlar?', legend(LAB_FREQ) + scaleHTML('en_accent_id', '', LAB_FREQ));
+        h += '<button type="button" id="lq-next">Bitir</button><div id="lq-summary"></div></div>';
+        overlay.innerHTML = h;
+        overlay.scrollTop = 0;
+        overlay.querySelectorAll('input[inputmode=numeric]').forEach(function (inp) { inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^0-9]/g, ''); }); });
+        bindScales();
+        document.getElementById('lq-next').addEventListener('click', submitPage2);
+      }
+    
+      function submitPage2() {
+        var bad = [];
+        var rk = overlay.querySelector('input[name="en_rank"]:checked');
+        if (!rk) { bad.push('en0'); }
+        if (!val('en_age_start') || !val('en_age_read')) { bad.push('en1'); }
+        var envOk = true;
+        ['country', 'family', 'school'].forEach(function (k) { if (val('en_env_' + k + '_y') === '' || val('en_env_' + k + '_m') === '') { envOk = false; } });
+        if (!envOk) { bad.push('en2'); }
+        var groups = { en3: ['en_prof_speak', 'en_prof_comp', 'en_prof_read'], en4: LEARN.map(function (x) { return 'en_learn_' + x[0]; }), en5: EXPO.map(function (x) { return 'en_expo_' + x[0]; }), en6: ['en_accent'], en7: ['en_accent_id'] };
+        Object.keys(groups).forEach(function (g) {
+          var miss = false;
+          groups[g].forEach(function (id) { if (scaleVal(id) === null) { miss = true; document.getElementById('sc_' + id).classList.add('err'); } });
+          if (miss) { bad.push(g); }
+        });
+        if (bad.length) { fail(bad); return; }
+    
+        answers.leapq_en_rank = rk.value;
+        ['start', 'fluent_speak', 'read', 'fluent_read'].forEach(function (k) { answers['leapq_en_age_' + k] = val('en_age_' + k); });
+        ['country', 'family', 'school'].forEach(function (k) {
+          answers['leapq_en_' + k + '_years'] = parseInt(val('en_env_' + k + '_y'), 10);
+          answers['leapq_en_' + k + '_months'] = parseInt(val('en_env_' + k + '_m'), 10);
+        });
+        Object.keys(groups).forEach(function (g) { groups[g].forEach(function (id) { answers['leapq_' + id] = scaleVal(id); }); });
+        Object.keys(answers).forEach(function (k) { psychoJS.experiment.addData(k, answers[k]); });
+        window.leapq_done = true;
+      }
+    
+      overlay.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); } });
+      overlay.addEventListener('keyup', function (e) { e.stopPropagation(); });
+      renderPage1();
+    })();
+    
+    psychoJS.experiment.addData('leapq.started', globalClock.getTime());
+    leapqMaxDuration = null
+    // keep track of which components have finished
+    leapqComponents = [];
+    leapqComponents.push(leapq_keepalive);
+    
+    for (const thisComponent of leapqComponents)
+      if ('status' in thisComponent)
+        thisComponent.status = PsychoJS.Status.NOT_STARTED;
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
+function leapqRoutineEachFrame() {
+  return async function () {
+    //--- Loop for each frame of Routine 'leapq' ---
+    // get current time
+    t = leapqClock.getTime();
+    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    // update/draw components on each frame
+    
+    // *leapq_keepalive* updates
+    if (t >= 0.0 && leapq_keepalive.status === PsychoJS.Status.NOT_STARTED) {
+      // keep track of start time/frame for later
+      leapq_keepalive.tStart = t;  // (not accounting for frame time here)
+      leapq_keepalive.frameNStart = frameN;  // exact frame index
+      
+      leapq_keepalive.setAutoDraw(true);
+    }
+    
+    
+    // if leapq_keepalive is active this frame...
+    if (leapq_keepalive.status === PsychoJS.Status.STARTED) {
+    }
+    
+    if (window.leapq_done) { continueRoutine = false; }
+    // check for quit (typically the Esc key)
+    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
+      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
+    }
+    
+    // check if the Routine should terminate
+    if (!continueRoutine) {  // a component has requested a forced-end of Routine
+      routineForceEnded = true;
+      return Scheduler.Event.NEXT;
+    }
+    
+    continueRoutine = false;  // reverts to True if at least one component still running
+    for (const thisComponent of leapqComponents)
+      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
+        continueRoutine = true;
+        break;
+      }
+    
+    // refresh the screen if continuing
+    if (continueRoutine) {
+      return Scheduler.Event.FLIP_REPEAT;
+    } else {
+      return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+
+function leapqRoutineEnd(snapshot) {
+  return async function () {
+    //--- Ending Routine 'leapq' ---
+    for (const thisComponent of leapqComponents) {
+      if (typeof thisComponent.setAutoDraw === 'function') {
+        thisComponent.setAutoDraw(false);
+      }
+    }
+    psychoJS.experiment.addData('leapq.stopped', globalClock.getTime());
+    var o = document.getElementById('lq-overlay'); if (o) { o.remove(); }
+    var s = document.getElementById('lq-style'); if (s) { s.remove(); }
+    // the Routine "leapq" was not non-slip safe, so reset the non-slip timer
+    routineTimer.reset();
+    
+    // Routines running outside a loop should always advance the datafile row
+    if (currentLoop === psychoJS.experiment) {
+      psychoJS.experiment.nextEntry(snapshot);
+    }
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
 var debriefMaxDurationReached;
-var _key_debrief_allKeys;
 var debriefMaxDuration;
 var debriefComponents;
 function debriefRoutineBegin(snapshot) {
@@ -3497,10 +3754,6 @@ function debriefRoutineBegin(snapshot) {
     routineTimer.reset();
     debriefMaxDurationReached = false;
     // update component parameters for each repeat
-    code_text.setText('Katılımcı kodunuz: ' + expInfo['participant']);
-    key_debrief.keys = undefined;
-    key_debrief.rt = undefined;
-    _key_debrief_allKeys = [];
     psychoJS.experiment.nextEntry();
     const dp_filename = expInfo['participant'] + '_' + expInfo['date'] + '.json';
     const dp_data = JSON.stringify(psychoJS.experiment._trialsData);
@@ -3509,14 +3762,13 @@ function debriefRoutineBegin(snapshot) {
       headers: {'Content-Type': 'application/json', Accept: '*/*'},
       body: JSON.stringify({experimentID: 'b6GNel3tUICA', filename: dp_filename, data: dp_data})
     }).then(r => r.json()).then(d => console.log('DataPipe:', d)).catch(e => console.error('DataPipe error:', e));
+    // Run 'Begin Routine' code from ui_debrief
+    uiShow(PAGES.debrief[0].replace('{CODE}', expInfo['participant']), PAGES.debrief[1]);
     psychoJS.experiment.addData('debrief.started', globalClock.getTime());
     debriefMaxDuration = null
     // keep track of which components have finished
     debriefComponents = [];
     debriefComponents.push(debrief_text);
-    debriefComponents.push(code_text);
-    debriefComponents.push(debrief_end);
-    debriefComponents.push(key_debrief);
     
     for (const thisComponent of debriefComponents)
       if ('status' in thisComponent)
@@ -3548,65 +3800,7 @@ function debriefRoutineEachFrame() {
     if (debrief_text.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *code_text* updates
-    if (t >= 0 && code_text.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      code_text.tStart = t;  // (not accounting for frame time here)
-      code_text.frameNStart = frameN;  // exact frame index
-      
-      code_text.setAutoDraw(true);
-    }
-    
-    
-    // if code_text is active this frame...
-    if (code_text.status === PsychoJS.Status.STARTED) {
-    }
-    
-    
-    // *debrief_end* updates
-    if (t >= 3 && debrief_end.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      debrief_end.tStart = t;  // (not accounting for frame time here)
-      debrief_end.frameNStart = frameN;  // exact frame index
-      
-      debrief_end.setAutoDraw(true);
-    }
-    
-    
-    // if debrief_end is active this frame...
-    if (debrief_end.status === PsychoJS.Status.STARTED) {
-    }
-    
-    
-    // *key_debrief* updates
-    if (t >= 3 && key_debrief.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_debrief.tStart = t;  // (not accounting for frame time here)
-      key_debrief.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_debrief.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_debrief.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_debrief.clearEvents(); });
-    }
-    
-    // if key_debrief is active this frame...
-    if (key_debrief.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_debrief.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_debrief_allKeys = _key_debrief_allKeys.concat(theseKeys);
-      if (_key_debrief_allKeys.length > 0) {
-        key_debrief.keys = _key_debrief_allKeys[_key_debrief_allKeys.length - 1].name;  // just the last key pressed
-        key_debrief.rt = _key_debrief_allKeys[_key_debrief_allKeys.length - 1].rt;
-        key_debrief.duration = _key_debrief_allKeys[_key_debrief_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
+    if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -3644,18 +3838,7 @@ function debriefRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('debrief.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_debrief.corr, level);
-    }
-    psychoJS.experiment.addData('key_debrief.keys', key_debrief.keys);
-    if (typeof key_debrief.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_debrief.rt', key_debrief.rt);
-        psychoJS.experiment.addData('key_debrief.duration', key_debrief.duration);
-        routineTimer.reset();
-        }
-    
-    key_debrief.stop();
+    uiHide();
     // the Routine "debrief" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     

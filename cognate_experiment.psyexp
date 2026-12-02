@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+﻿<?xml version="1.0" ?>
 <PsychoPy2experiment encoding="utf-8" version="2026.2.5">
   <Settings>
     <Param val="use prefs" valType="str" updates="None" name="Audio lib"/>
@@ -99,8 +99,8 @@
       <CodeComponent name="pos_code" plugin="None">
         <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
-        <Param val="labels = []&amp;#10;for i in range(24):&amp;#10;    labels.append('TC')&amp;#10;for i in range(24):&amp;#10;    labels.append('NC')&amp;#10;for i in range(24):&amp;#10;    labels.append('FC')&amp;#10;&amp;#10;idx = []&amp;#10;for i in range(72):&amp;#10;    idx.append(i)&amp;#10;&amp;#10;for attempt in range(1000):&amp;#10;    shuffle(idx)&amp;#10;    ok = True&amp;#10;    streak = 1&amp;#10;    for j in range(1, 72):&amp;#10;        if labels[idx[j]] == labels[idx[j - 1]]:&amp;#10;            streak = streak + 1&amp;#10;        else:&amp;#10;            streak = 1&amp;#10;        if streak &gt; 3:&amp;#10;            ok = False&amp;#10;    if ok:&amp;#10;        break&amp;#10;&amp;#10;order = []&amp;#10;for j in range(72):&amp;#10;    order.append(idx[j])" valType="extendedCode" updates="constant" name="Begin Experiment"/>
-        <Param val="let ok = false;&amp;#10;let streak = 1;&amp;#10;labels = [];&amp;#10;for (let i = 0; i &lt; 24; i++) { labels.push(&quot;TC&quot;); }&amp;#10;for (let i = 0; i &lt; 24; i++) { labels.push(&quot;NC&quot;); }&amp;#10;for (let i = 0; i &lt; 24; i++) { labels.push(&quot;FC&quot;); }&amp;#10;&amp;#10;idx = [];&amp;#10;for (let i = 0; i &lt; 72; i++) { idx.push(i); }&amp;#10;&amp;#10;for (let attempt = 0; attempt &lt; 1000; attempt++) {&amp;#10;    util.shuffle(idx);&amp;#10;    ok = true;&amp;#10;    streak = 1;&amp;#10;    for (let j = 1; j &lt; 72; j++) {&amp;#10;        if (labels[idx[j]] === labels[idx[j - 1]]) {&amp;#10;            streak = streak + 1;&amp;#10;        } else {&amp;#10;            streak = 1;&amp;#10;        }&amp;#10;        if (streak &gt; 3) { ok = false; }&amp;#10;    }&amp;#10;    if (ok) { break; }&amp;#10;}&amp;#10;&amp;#10;order = [];&amp;#10;for (let j = 0; j &lt; 72; j++) { order.push(idx[j]); }" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="labels = ['TC'] * 19 + ['NC'] * 19 + ['FC'] * 19&amp;#10;n_items = len(labels)&amp;#10;idx = list(range(n_items))&amp;#10;for attempt in range(1000):&amp;#10;    shuffle(idx)&amp;#10;    ok = True&amp;#10;    streak = 1&amp;#10;    for j in range(1, n_items):&amp;#10;        if labels[idx[j]] == labels[idx[j - 1]]:&amp;#10;            streak = streak + 1&amp;#10;        else:&amp;#10;            streak = 1&amp;#10;        if streak &gt; 3:&amp;#10;            ok = False&amp;#10;            break&amp;#10;    if ok:&amp;#10;        break&amp;#10;order = idx" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="labels = [];&amp;#10;for (let i = 0; i &lt; 19; i++) { labels.push(&quot;TC&quot;); }&amp;#10;for (let i = 0; i &lt; 19; i++) { labels.push(&quot;NC&quot;); }&amp;#10;for (let i = 0; i &lt; 19; i++) { labels.push(&quot;FC&quot;); }&amp;#10;n_items = labels.length;&amp;#10;idx = [];&amp;#10;for (let i = 0; i &lt; n_items; i++) { idx.push(i); }&amp;#10;for (let attempt = 0; attempt &lt; 1000; attempt++) {&amp;#10;    util.shuffle(idx);&amp;#10;    let ok = true;&amp;#10;    let streak = 1;&amp;#10;    for (let j = 1; j &lt; n_items; j++) {&amp;#10;        if (labels[idx[j]] === labels[idx[j - 1]]) { streak = streak + 1; } else { streak = 1; }&amp;#10;        if (streak &gt; 3) { ok = false; break; }&amp;#10;    }&amp;#10;    if (ok) { break; }&amp;#10;}&amp;#10;order = idx;    " valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
         <Param val="positions = [[(- 0.35), 0.22], [0.35, 0.22], [(- 0.35), (- 0.25)], [0.35, (- 0.25)]];&amp;#10;util.shuffle(positions);&amp;#10;pos_target = positions[0];&amp;#10;pos_d1 = positions[1];&amp;#10;pos_d2 = positions[2];&amp;#10;pos_d3 = positions[3];&amp;#10;psychoJS.experiment.addData(&quot;target_pos&quot;, pos_target);&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
         <Param val="positions = [[-0.35, 0.22], [0.35, 0.22], [-0.35, -0.25], [0.35, -0.25]]&amp;#10;shuffle(positions)&amp;#10;pos_target = positions[0]&amp;#10;pos_d1 = positions[1]&amp;#10;pos_d2 = positions[2]&amp;#10;pos_d3 = positions[3]&amp;#10;thisExp.addData('target_pos', pos_target)" valType="extendedCode" updates="constant" name="Begin Routine"/>
         <Param val="Both" valType="str" updates="None" name="Code Type"/>
@@ -308,7 +308,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Sentence–Picture Matching Task&amp;#10;&amp;#10;In this task, you will see four pictures on the screen. After a few seconds, you will hear an English sentence that stops before its last word.&amp;#10;&amp;#10;Your task is to click on the picture that best completes the sentence.&amp;#10;&amp;#10;You can click only after the sentence has ended. Please respond as quickly and as accurately as you can.&amp;#10;&amp;#10;Each trial begins with a cross (+) in the centre of the screen. Please look at the cross when it appears.&amp;#10;&amp;#10;You will first complete 4 practice trials.&amp;#10;&amp;#10;Press the SPACE bar to start the practice." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.4" valType="num" updates="constant" name="wrapWidth"/>
@@ -316,7 +316,7 @@
       <KeyboardComponent name="key_instr" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -332,6 +332,43 @@
         <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
         <Param val="True" valType="bool" updates="constant" name="syncScreenRefresh"/>
       </KeyboardComponent>
+      <MouseComponent name="mouse_instr" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_instr" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="3" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="1.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="ui_instr" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.instructions[0], PAGES.instructions[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_instr" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="practice_end">
       <RoutineSettingsComponent name="practice_end" plugin="None">
@@ -372,7 +409,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="The practice is over.&amp;#10;&amp;#10;The main task will now begin. It is the same as the practice and takes about 10 minutes.&amp;#10;&amp;#10;Remember: click on the picture that best completes the sentence, as quickly and as accurately as you can.&amp;#10;&amp;#10;Press the SPACE bar to begin." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.4" valType="num" updates="constant" name="wrapWidth"/>
@@ -380,7 +417,7 @@
       <KeyboardComponent name="key_prac_end" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -396,6 +433,43 @@
         <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
         <Param val="True" valType="bool" updates="constant" name="syncScreenRefresh"/>
       </KeyboardComponent>
+      <MouseComponent name="mouse_prac_end" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_prac_end" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="2" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="1.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="ui_prac_end" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.practice_end[0], PAGES.practice_end[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_prac_end" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="welcome">
       <RoutineSettingsComponent name="welcome" plugin="None">
@@ -436,7 +510,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Spoken Sentence Comprehension in English as a Second Language&amp;#10;&amp;#10;Researcher: Mert ÇETİNOK , PhD Student&amp;#10;Yıldız Technical University, Department of English Language Teaching" valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.3" valType="num" updates="constant" name="wrapWidth"/>
@@ -445,7 +519,7 @@
         <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="False" valType="code" updates="constant" name="draggable"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="None" valType="str" updates="constant" name="flip"/>
@@ -463,7 +537,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Thank you for your interest in this study. The session takes about 45 minutes. Please complete it in one sitting, in a quiet place, using headphones.&amp;#10;&amp;#10;Press the SPACE bar to continue." valType="str" updates="constant" name="text"/>
+        <Param val="Bu çalışmaya gösterdiğiniz ilgi için teşekkür ederiz. Çalışma yaklaşık 30-35 dakika sürmektedir. Lütfen çalışmayı sessiz bir ortamda, kulaklık kullanarak ve tek oturumda tamamlayınız. Telefon ya da tablet kullanıyorsanız cihazınızı yatay tutunuz.&amp;#10;&amp;#10;Devam etmek için BOŞLUK tuşuna basınız ya da ekrana dokununuz." valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.3" valType="num" updates="constant" name="wrapWidth"/>
@@ -471,7 +545,7 @@
       <KeyboardComponent name="key_welcome" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -487,6 +561,60 @@
         <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
         <Param val="True" valType="bool" updates="constant" name="syncScreenRefresh"/>
       </KeyboardComponent>
+      <MouseComponent name="mouse_welcome" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_welcome" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="2" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="device_code" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="// ===== device_code: Begin Experiment (JS) =====&amp;#10;// Telefon/tablet dik tutulursa ekranı kaplayan bir uyarı gösterir.&amp;#10;window.isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints &gt; 0);&amp;#10;window.orientCheck = function () {&amp;#10;  var portrait = window.innerHeight &gt; window.innerWidth;&amp;#10;  var el = document.getElementById('orient-overlay');&amp;#10;  if (window.isTouchDevice &amp;&amp; portrait) {&amp;#10;    if (!el) {&amp;#10;      el = document.createElement('div');&amp;#10;      el.id = 'orient-overlay';&amp;#10;      el.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#ffffff;display:flex;'&amp;#10;        + 'flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;'&amp;#10;        + 'font-family:&quot;Segoe UI&quot;,Roboto,&quot;Noto Sans&quot;,Arial,sans-serif;color:#1f2328;';&amp;#10;      el.innerHTML = '&lt;div style=&quot;font-size:64px;line-height:1;margin-bottom:16px&quot;&gt;&amp;#8635;&lt;/div&gt;'&amp;#10;        + '&lt;div style=&quot;font-size:22px;font-weight:600;margin-bottom:8px&quot;&gt;Lütfen cihazınızı yatay konuma çeviriniz.&lt;/div&gt;'&amp;#10;        + '&lt;div style=&quot;font-size:16px;color:#57606a&quot;&gt;Çalışma, cihaz yatay tutulduğunda devam edecektir.&lt;/div&gt;';&amp;#10;      document.body.appendChild(el);&amp;#10;    }&amp;#10;    el.style.display = 'flex';&amp;#10;  } else if (el) {&amp;#10;    el.style.display = 'none';&amp;#10;  }&amp;#10;};&amp;#10;window.addEventListener('resize', window.orientCheck);&amp;#10;window.addEventListener('orientationchange', window.orientCheck);&amp;#10;window.orientCheck();&amp;#10;&amp;#10;// ===== Ekran tasarımı (HTML sayfaları) =====&amp;#10;window.ui_done = false;&amp;#10;window.ui_choice = null;&amp;#10;window.uiShow = function (html, opts) {&amp;#10;  opts = opts || {};&amp;#10;  var buttons = opts.buttons || [{ label: 'Devam', value: 'continue', primary: true }];&amp;#10;  var delay = (opts.delay === undefined) ? 2 : opts.delay;&amp;#10;  window.ui_done = false;&amp;#10;  window.ui_choice = null;&amp;#10;  if (!document.getElementById('ui-style')) {&amp;#10;    var st = document.createElement('style');&amp;#10;    st.id = 'ui-style';&amp;#10;    st.textContent = ''&amp;#10;      + '#ui-overlay{position:fixed;inset:0;z-index:99998;overflow-y:auto;background:#f4f5f7;cursor:auto;display:flex;align-items:flex-start;justify-content:center;'&amp;#10;      + 'font-family:&quot;Segoe UI&quot;,Roboto,&quot;Noto Sans&quot;,Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'&amp;#10;      + '#ui-overlay *{box-sizing:border-box}'&amp;#10;      + '#ui-card{background:#fff;border:1px solid #d8dee4;border-radius:12px;max-width:780px;width:100%;margin:6vh 16px;padding:clamp(20px,4vw,40px) clamp(18px,4vw,44px);'&amp;#10;      + 'font-size:clamp(15px,1.15vw + 8px,19px);line-height:1.6;text-align:left}'&amp;#10;      + '#ui-card h1{font-size:1.45em;line-height:1.3;margin:0 0 .7em;font-weight:700}'&amp;#10;      + '#ui-card p{margin:0 0 .85em}'&amp;#10;      + '#ui-card ul,#ui-card ol{margin:0 0 .85em;padding-left:1.3em}'&amp;#10;      + '#ui-card li{margin:0 0 .35em}'&amp;#10;      + '#ui-card .meta{color:#57606a;font-size:.92em;margin-top:-.3em}'&amp;#10;      + '#ui-card .box{background:#f6f8fa;border:1px solid #d8dee4;border-radius:8px;padding:.7em 1em;margin:0 0 .85em}'&amp;#10;      + '#ui-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.4em}'&amp;#10;      + '#ui-btns button{font:inherit;font-weight:600;font-size:1em;padding:.65em 2.2em;border-radius:8px;cursor:pointer;border:1px solid #d8dee4;background:#fff;color:#1f2328}'&amp;#10;      + '#ui-btns button.primary{background:#1a7f37;border-color:#1a7f37;color:#fff}'&amp;#10;      + '#ui-btns button:disabled{opacity:.45;cursor:default}'&amp;#10;      + '#ui-hint{text-align:center;color:#57606a;font-size:.85em;margin-top:.9em}';&amp;#10;    document.head.appendChild(st);&amp;#10;  }&amp;#10;  var old = document.getElementById('ui-overlay');&amp;#10;  if (old) { old.remove(); }&amp;#10;  var ov = document.createElement('div');&amp;#10;  ov.id = 'ui-overlay';&amp;#10;  var bhtml = '';&amp;#10;  buttons.forEach(function (b, i) {&amp;#10;    bhtml += '&lt;button type=&quot;button&quot; data-v=&quot;' + b.value + '&quot;' + (b.primary ? ' class=&quot;primary&quot;' : '') + (delay &gt; 0 ? ' disabled' : '') + '&gt;' + b.label + '&lt;/button&gt;';&amp;#10;  });&amp;#10;  var hint = (opts.space === false || opts.autoEnd) ? '' : '&lt;div id=&quot;ui-hint&quot;&gt;Bilgisayarda BOŞLUK tuşunu da kullanabilirsiniz.&lt;/div&gt;';&amp;#10;  ov.innerHTML = '&lt;div id=&quot;ui-card&quot;&gt;' + html + (opts.autoEnd ? '' : '&lt;div id=&quot;ui-btns&quot;&gt;' + bhtml + '&lt;/div&gt;' + hint) + '&lt;/div&gt;';&amp;#10;  document.body.appendChild(ov);&amp;#10;  var finish = function (v) { if (window.ui_done) { return; } window.ui_choice = v; window.ui_done = true; };&amp;#10;  ov.querySelectorAll('#ui-btns button').forEach(function (btn) {&amp;#10;    btn.addEventListener('click', function () { if (!btn.disabled) { finish(btn.getAttribute('data-v')); } });&amp;#10;  });&amp;#10;  var ready = (delay &lt;= 0);&amp;#10;  if (!ready) {&amp;#10;    window.setTimeout(function () {&amp;#10;      ready = true;&amp;#10;      ov.querySelectorAll('#ui-btns button').forEach(function (btn) { btn.disabled = false; });&amp;#10;    }, delay * 1000);&amp;#10;  }&amp;#10;  window.ui_keyHandler = function (e) {&amp;#10;    if (opts.space === false || !ready) { return; }&amp;#10;    if (e.key === ' ' || e.code === 'Space') {&amp;#10;      e.preventDefault();&amp;#10;      var p = buttons.filter(function (b) { return b.primary; })[0] || buttons[0];&amp;#10;      finish(p.value);&amp;#10;    }&amp;#10;  };&amp;#10;  document.addEventListener('keydown', window.ui_keyHandler, true);&amp;#10;  if (opts.autoEnd) { window.setTimeout(function () { finish('auto'); }, opts.autoEnd * 1000); }&amp;#10;};&amp;#10;window.uiHide = function () {&amp;#10;  var ov = document.getElementById('ui-overlay');&amp;#10;  if (ov) { ov.remove(); }&amp;#10;  if (window.ui_keyHandler) { document.removeEventListener('keydown', window.ui_keyHandler, true); window.ui_keyHandler = null; }&amp;#10;};&amp;#10;&amp;#10;// ===== Ekran metinleri (değiştirmek için yalnızca burayı düzenleyin) =====&amp;#10;window.PAGES = {&amp;#10;welcome: [&quot;&lt;h1&gt;İkinci Dil Olarak İngilizcede Sözlü Cümle Anlama&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p class='meta'&gt;Araştırmacı: &lt;b&gt;Mert ÇETİNOK&lt;/b&gt;, Doktora Öğrencisi&lt;br&gt;Yıldız Teknik Üniversitesi, İngiliz Dili Eğitimi Anabilim Dalı&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Bu çalışmaya gösterdiğiniz ilgi için teşekkür ederiz. Çalışma &lt;b&gt;yaklaşık 30-35 dakika&lt;/b&gt; sürmektedir.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Lütfen çalışmayı &lt;b&gt;sessiz bir ortamda&lt;/b&gt;, &lt;b&gt;kulaklık kullanarak&lt;/b&gt; ve &lt;b&gt;tek oturumda&lt;/b&gt; tamamlayınız.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Telefon ya da tablet kullanıyorsanız cihazınızı &lt;b&gt;yatay&lt;/b&gt; tutunuz.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Devam', value: 'continue', primary: true}], delay: 2}],&amp;#10;consent: [&quot;&lt;h1&gt;Bilgilendirilmiş Onam&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Bu çalışma, İngilizce cümlelerin dinlenerek nasıl anlaşıldığını incelemektedir. Çalışmada:&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;ul&gt;&lt;li&gt;kişisel bilgileriniz ve dil geçmişinizle ilgili kısa soruları yanıtlayacak,&lt;/li&gt;&lt;li&gt;İngilizce cümleler dinleyecek,&lt;/li&gt;&lt;li&gt;kısa bir kelime testi ve bir çeviri görevi yapacaksınız.&lt;/li&gt;&lt;/ul&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Katılım &lt;b&gt;tamamen gönüllüdür&lt;/b&gt;. İstediğiniz an, hiçbir gerekçe göstermeden tarayıcı penceresini kapatarak çalışmayı bırakabilirsiniz.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;&lt;b&gt;Adınız sorulmayacaktır.&lt;/b&gt; Yanıtlarınız yalnızca bir katılımcı koduyla kaydedilecek ve yalnızca bilimsel amaçlarla kullanılacaktır.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Aşağıdaki düğmeye basarak bu araştırmaya gönüllü olarak katılmayı kabul ettiğimi beyan ederim. Katılmak istemiyorsanız bu pencereyi kapatabilirsiniz.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Kabul ediyorum', value: 'continue', primary: true}], delay: 3, space: false}],&amp;#10;audio: [&quot;&lt;h1&gt;Ses Kontrolü&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Lütfen şimdi &lt;b&gt;kulaklığınızı takınız&lt;/b&gt;.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Birazdan İngilizce bir cümle duyacaksınız. Cihazınızın ses düzeyini &lt;b&gt;rahatça duyabileceğiniz&lt;/b&gt; bir seviyeye getiriniz.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;ul&gt;&lt;li&gt;Cümleyi net duyamadıysanız &lt;b&gt;TEKRAR DİNLE&lt;/b&gt; düğmesini seçiniz.&lt;/li&gt;&lt;li&gt;Ses net ve rahat olduğunda &lt;b&gt;DEVAM&lt;/b&gt; düğmesini seçiniz.&lt;/li&gt;&lt;/ul&gt;&quot;,&amp;#10; {buttons: [{label: 'Tekrar dinle', value: 'again'}, {label: 'Devam', value: 'continue', primary: true}], delay: 3, space: false}],&amp;#10;instructions: [&quot;&lt;h1&gt;Bölüm 2: Cümle–Resim Eşleştirme Görevi&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Bu görevde ekranda &lt;b&gt;dört resim&lt;/b&gt; göreceksiniz. Birkaç saniye sonra, &lt;b&gt;son kelimesinden önce biten&lt;/b&gt; İngilizce bir cümle duyacaksınız.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Göreviniz, &lt;b&gt;cümleyi en iyi tamamlayan resme&lt;/b&gt; tıklamak ya da dokunmaktır.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;ul&gt;&lt;li&gt;Yalnızca &lt;b&gt;cümle bittikten sonra&lt;/b&gt; yanıt verebilirsiniz.&lt;/li&gt;&quot;&amp;#10; + &quot;&lt;li&gt;Lütfen &lt;b&gt;olabildiğince hızlı ve doğru&lt;/b&gt; yanıt veriniz.&lt;/li&gt;&quot;&amp;#10; + &quot;&lt;li&gt;Her deneme, ekranın ortasında beliren bir &lt;b&gt;artı işaretiyle (+)&lt;/b&gt; başlar. Artı işareti göründüğünde lütfen ona bakınız.&lt;/li&gt;&lt;/ul&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Önce &lt;b&gt;4 alıştırma denemesi&lt;/b&gt; yapacaksınız.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Alıştırmayı başlat', value: 'continue', primary: true}], delay: 3}],&amp;#10;practice_end: [&quot;&lt;h1&gt;Alıştırma bitti&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Şimdi asıl görev başlayacak. Görev alıştırmayla aynıdır ve &lt;b&gt;yaklaşık 10 dakika&lt;/b&gt; sürer.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Unutmayın: Cümleyi en iyi tamamlayan resme &lt;b&gt;olabildiğince hızlı ve doğru&lt;/b&gt; biçimde tıklayınız ya da dokununuz.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 2}],&amp;#10;main_end: [&quot;&lt;h1&gt;Bu bölümü tamamladınız&lt;/h1&gt;&lt;p&gt;Teşekkür ederiz! Bir sonraki bölüm birkaç saniye içinde başlayacak.&lt;/p&gt;&quot;,&amp;#10; {autoEnd: 4}],&amp;#10;lex_instr: [&quot;&lt;h1&gt;Bölüm 3: Kelime Testi&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Şimdi ekranda tek tek &lt;b&gt;harf dizileri&lt;/b&gt; göreceksiniz. Her biri için bunun İngilizcede &lt;b&gt;var olan bir kelime&lt;/b&gt; olup olmadığına karar veriniz.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;ul&gt;&lt;li&gt;Var olan bir İngilizce kelime olduğunu düşünüyorsanız &lt;b&gt;EVET&lt;/b&gt; düğmesini,&lt;/li&gt;&lt;li&gt;olmadığını düşünüyorsanız &lt;b&gt;HAYIR&lt;/b&gt; düğmesini seçiniz.&lt;/li&gt;&lt;/ul&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Kelimenin tam anlamını bilmeseniz bile var olduğundan eminseniz EVET düğmesini seçebilirsiniz. Gerçek bir kelime olup olmadığından &lt;b&gt;emin değilseniz HAYIR&lt;/b&gt; düğmesini seçiniz.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Kelimeler İngiliz İngilizcesi yazımıyla verilmiştir (örneğin &lt;i&gt;color&lt;/i&gt; yerine &lt;i&gt;colour&lt;/i&gt;). &lt;b&gt;Süre sınırı yoktur.&lt;/b&gt; Bu bölüm yaklaşık 5 dakika sürer.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 3}],&amp;#10;tr_instr: [&quot;&lt;h1&gt;Bölüm 4: Çeviri Görevi&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Şimdi ekranda tek tek &lt;b&gt;İngilizce kelimeler&lt;/b&gt; göreceksiniz. Her kelimenin &lt;b&gt;Türkçe anlamını&lt;/b&gt; kutuya yazıp &lt;b&gt;İLERİ&lt;/b&gt; düğmesini seçiniz.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Kelimenin anlamını bilmiyorsanız &lt;b&gt;BİLMİYORUM&lt;/b&gt; düğmesini seçiniz. Lütfen &lt;b&gt;tahminde bulunmayınız&lt;/b&gt;.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;p&gt;&lt;b&gt;Süre sınırı yoktur.&lt;/b&gt; Bu bölüm yaklaşık 5 dakika sürer.&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Başla', value: 'continue', primary: true}], delay: 3}],&amp;#10;debrief: [&quot;&lt;h1&gt;Katılımınız için çok teşekkür ederiz!&lt;/h1&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Bu çalışmanın amacı, İngilizce cümleleri dinlerken &lt;b&gt;Türkçe kelimelere ses bakımından benzeyen İngilizce kelimelerin&lt;/b&gt;, cümlenin devamını tahmin etmeyi nasıl etkilediğini incelemektir.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;ul&gt;&lt;li&gt;Kelimelerin bir kısmı Türkçe karşılığıyla &lt;b&gt;hem sesçe hem anlamca&lt;/b&gt; benzerdi (örneğin &lt;i&gt;taxi&lt;/i&gt; ve &lt;i&gt;taksi&lt;/i&gt;).&lt;/li&gt;&quot;&amp;#10; + &quot;&lt;li&gt;Bir kısmı ise &lt;b&gt;sesçe benzediği hâlde farklı bir anlama&lt;/b&gt; geliyordu (örneğin İngilizcede &lt;i&gt;pasta&lt;/i&gt; makarna anlamına gelir, Türkçede ise tatlı anlamına gelir).&lt;/li&gt;&lt;/ul&gt;&quot;&amp;#10; + &quot;&lt;p&gt;Yanıtlarınızı etkilememesi için bu amacı çalışmanın başında ayrıntılı olarak açıklamadık.&lt;/p&gt;&quot;&amp;#10; + &quot;&lt;div class='box'&gt;Katılımcı kodunuz: &lt;b&gt;&quot; + '{CODE}' + &quot;&lt;/b&gt;&lt;/div&gt;&quot;&amp;#10; + &quot;&lt;p class='meta'&gt;Sorularınız için: Mert ÇETİNOK – mertcetinokk@gmail.com&lt;/p&gt;&quot;,&amp;#10; {buttons: [{label: 'Çalışmayı bitir', value: 'continue', primary: true}], delay: 5}]&amp;#10;};&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="// ===== device_code: Begin Routine (JS) =====&amp;#10;// Cihaz bilgisini otomatik kaydeder.&amp;#10;var ua = navigator.userAgent;&amp;#10;var isTablet = /iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(ua)&amp;#10;  || (navigator.platform === 'MacIntel' &amp;&amp; navigator.maxTouchPoints &gt; 1);&amp;#10;var isPhone = !isTablet &amp;&amp; /Mobi|iPhone|iPod|Android.*Mobile/i.test(ua);&amp;#10;var deviceType = isPhone ? 'phone' : (isTablet ? 'tablet' : 'computer');&amp;#10;psychoJS.experiment.addData('device_type', deviceType);&amp;#10;psychoJS.experiment.addData('touch_screen', window.isTouchDevice ? 1 : 0);&amp;#10;psychoJS.experiment.addData('screen_w', window.screen.width);&amp;#10;psychoJS.experiment.addData('screen_h', window.screen.height);&amp;#10;psychoJS.experiment.addData('window_w', window.innerWidth);&amp;#10;psychoJS.experiment.addData('window_h', window.innerHeight);&amp;#10;psychoJS.experiment.addData('user_agent', ua);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="device_code" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <CodeComponent name="ui_welcome" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.welcome[0], PAGES.welcome[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_welcome" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="consent">
       <RoutineSettingsComponent name="consent" plugin="None">
@@ -527,7 +655,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Bilgilendirilmiş Onam&amp;#10;&amp;#10;Bu çalışmaya katılım tamamen gönüllüdür. İstediğiniz an, hiçbir gerekçe göstermeden tarayıcı penceresini kapatarak çalışmayı bırakabilirsiniz.&amp;#10;&amp;#10;Aşağıdaki düğmeye tıklayarak bu araştırmaya gönüllü olarak katılmayı kabul ettiğimi beyan ederim.&amp;#10;&amp;#10;Katılmak istemiyorsanız bu pencereyi kapatabilirsiniz." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.2" valType="num" updates="constant" name="wrapWidth"/>
@@ -541,7 +669,7 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
         <Param val="Arvo" valType="str" updates="constant" name="font"/>
@@ -568,6 +696,23 @@
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ButtonComponent>
+      <CodeComponent name="ui_consen" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.consent[0], PAGES.consent[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_consen" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="demographics">
       <RoutineSettingsComponent name="demographics" plugin="None">
@@ -597,7 +742,7 @@
         <Param val="" valType="color" updates="constant" name="borderColor"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="" valType="color" updates="constant" name="fillColor"/>
         <Param val="white" valType="color" updates="constant" name="itemColor"/>
@@ -625,10 +770,10 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
+        <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
@@ -647,11 +792,55 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Continue" valType="str" updates="constant" name="text"/>
+        <Param val="Devam" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
       </ButtonComponent>
+      <CodeComponent name="demo_html" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="// ===== demographics: Begin Routine (JS) =====&amp;#10;window.demo_done = false;&amp;#10;&amp;#10;(function () {&amp;#10;  var QUESTIONS = [&amp;#10;    { id: 'demo_age', text: 'Yaşınız', type: 'number', min: 15, max: 90 },&amp;#10;    { id: 'demo_gender', text: 'Cinsiyetiniz', type: 'radio', options: ['Kadın', 'Erkek'] },&amp;#10;    { id: 'demo_l1_turkish', text: 'Anadiliniz Türkçe mi?', type: 'radio', options: ['Evet', 'Hayır'] },&amp;#10;    { id: 'demo_education', text: 'Eğitim durumunuz (şu an almakta olduğunuz eğitim)', type: 'radio', options: ['Lise', 'Önlisans', 'Lisans', 'Yüksek lisans', 'Doktora'] },&amp;#10;    { id: 'demo_hearing', text: 'Bilinen bir işitme sorununuz var mı?', type: 'radio', options: ['Evet', 'Hayır'] },&amp;#10;    { id: 'demo_vision', text: 'Gözlük ya da lensle düzeltilemeyen bir görme sorununuz var mı?', type: 'radio', options: ['Evet', 'Hayır'] },&amp;#10;    { id: 'demo_learning', text: 'Tanı konmuş bir okuma ya da öğrenme güçlüğünüz (örneğin disleksi) var mı?', type: 'radio', options: ['Evet', 'Hayır'] }&amp;#10;  ];&amp;#10;&amp;#10;  var css = ''&amp;#10;    + '#demo-overlay{position:fixed;inset:0;z-index:99999;overflow-y:auto;background:#f4f5f7;cursor:auto;'&amp;#10;    + 'font-family:&quot;Segoe UI&quot;,Roboto,&quot;Noto Sans&quot;,Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'&amp;#10;    + '#demo-overlay *{box-sizing:border-box}'&amp;#10;    + '#demo-wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}'&amp;#10;    + '#demo-wrap h1{font-size:26px;font-weight:600;margin:0 0 6px}'&amp;#10;    + '#demo-wrap .lead{font-size:16px;color:#57606a;margin:0 0 24px;line-height:1.5}'&amp;#10;    + '.dq{background:#fff;border:1px solid #d8dee4;border-radius:10px;padding:18px 20px;margin:0 0 14px}'&amp;#10;    + '.dq.err{border-color:#cf222e;box-shadow:0 0 0 2px rgba(207,34,46,.15)}'&amp;#10;    + '.dq .qt{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.4}'&amp;#10;    + '.dq .qn{color:#57606a;font-weight:500;margin-right:6px}'&amp;#10;    + '.dq label.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0 0 6px;border:1px solid #d8dee4;border-radius:8px;cursor:pointer;font-size:16px;background:#fff}'&amp;#10;    + '.dq label.opt:hover{background:#f6f8fa}'&amp;#10;    + '.dq label.opt.sel{border-color:#0969da;background:#eef5ff}'&amp;#10;    + '.dq input[type=radio]{width:18px;height:18px;margin:0;accent-color:#0969da}'&amp;#10;    + '.dq input[type=text]{font-size:17px;padding:9px 12px;width:140px;border:1px solid #d8dee4;border-radius:8px}'&amp;#10;    + '.dq input[type=text]:focus{outline:2px solid #0969da;border-color:#0969da}'&amp;#10;    + '.dq .em{color:#cf222e;font-size:14px;margin-top:8px;display:none}'&amp;#10;    + '.dq.err .em{display:block}'&amp;#10;    + '#demo-submit{display:block;margin:24px auto 0;font-size:18px;font-weight:600;padding:12px 48px;border:0;border-radius:8px;background:#1a7f37;color:#fff;cursor:pointer}'&amp;#10;    + '#demo-submit:hover{background:#176b2f}'&amp;#10;    + '#demo-summary{text-align:center;color:#cf222e;font-size:15px;margin-top:12px;min-height:20px}';&amp;#10;&amp;#10;  var style = document.createElement('style');&amp;#10;  style.id = 'demo-style';&amp;#10;  style.textContent = css;&amp;#10;  document.head.appendChild(style);&amp;#10;&amp;#10;  var overlay = document.createElement('div');&amp;#10;  overlay.id = 'demo-overlay';&amp;#10;  var html = '&lt;div id=&quot;demo-wrap&quot;&gt;&lt;h1&gt;Bölüm 1: Kişisel Bilgiler&lt;/h1&gt;'&amp;#10;    + '&lt;p class=&quot;lead&quot;&gt;Lütfen aşağıdaki soruların tümünü yanıtlayınız. Yanıtlarınız yalnızca bilimsel amaçlarla kullanılacaktır.&lt;/p&gt;';&amp;#10;  QUESTIONS.forEach(function (q, i) {&amp;#10;    html += '&lt;div class=&quot;dq&quot; id=&quot;box_' + q.id + '&quot;&gt;&lt;div class=&quot;qt&quot;&gt;&lt;span class=&quot;qn&quot;&gt;' + (i + 1) + '.&lt;/span&gt;' + q.text + '&lt;/div&gt;';&amp;#10;    if (q.type === 'number') {&amp;#10;      html += '&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;2&quot; id=&quot;in_' + q.id + '&quot; autocomplete=&quot;off&quot;&gt;';&amp;#10;      html += '&lt;div class=&quot;em&quot;&gt;Lütfen yaşınızı rakamla yazınız (' + q.min + '–' + q.max + ').&lt;/div&gt;';&amp;#10;    } else {&amp;#10;      q.options.forEach(function (o, j) {&amp;#10;        html += '&lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;' + q.id + '&quot; value=&quot;' + o + '&quot;&gt; &lt;span&gt;' + o + '&lt;/span&gt;&lt;/label&gt;';&amp;#10;      });&amp;#10;      html += '&lt;div class=&quot;em&quot;&gt;Lütfen bir seçenek işaretleyiniz.&lt;/div&gt;';&amp;#10;    }&amp;#10;    html += '&lt;/div&gt;';&amp;#10;  });&amp;#10;  html += '&lt;button type=&quot;button&quot; id=&quot;demo-submit&quot;&gt;Devam&lt;/button&gt;&lt;div id=&quot;demo-summary&quot;&gt;&lt;/div&gt;&lt;/div&gt;';&amp;#10;  overlay.innerHTML = html;&amp;#10;  document.body.appendChild(overlay);&amp;#10;&amp;#10;  // keep key presses inside the form (so they do not reach the experiment)&amp;#10;  overlay.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') e.preventDefault(); });&amp;#10;  overlay.addEventListener('keyup', function (e) { e.stopPropagation(); });&amp;#10;&amp;#10;  // highlight the selected option and clear the error&amp;#10;  overlay.addEventListener('change', function (e) {&amp;#10;    if (e.target.type === 'radio') {&amp;#10;      var name = e.target.name;&amp;#10;      overlay.querySelectorAll('input[name=&quot;' + name + '&quot;]').forEach(function (r) {&amp;#10;        r.parentNode.classList.toggle('sel', r.checked);&amp;#10;      });&amp;#10;      document.getElementById('box_' + name).classList.remove('err');&amp;#10;    }&amp;#10;  });&amp;#10;  overlay.addEventListener('input', function (e) {&amp;#10;    if (e.target.type === 'text') {&amp;#10;      e.target.value = e.target.value.replace(/[^0-9]/g, '');&amp;#10;      e.target.parentNode.classList.remove('err');&amp;#10;    }&amp;#10;  });&amp;#10;&amp;#10;  document.getElementById('demo-submit').addEventListener('click', function () {&amp;#10;    var answers = {};&amp;#10;    var firstErr = null;&amp;#10;    QUESTIONS.forEach(function (q) {&amp;#10;      var box = document.getElementById('box_' + q.id);&amp;#10;      var val = null;&amp;#10;      if (q.type === 'number') {&amp;#10;        var v = document.getElementById('in_' + q.id).value.trim();&amp;#10;        var n = parseInt(v, 10);&amp;#10;        if (v !== '' &amp;&amp; !isNaN(n) &amp;&amp; n &gt;= q.min &amp;&amp; n &lt;= q.max) val = n;&amp;#10;      } else {&amp;#10;        var c = overlay.querySelector('input[name=&quot;' + q.id + '&quot;]:checked');&amp;#10;        if (c) val = c.value;&amp;#10;      }&amp;#10;      if (val === null) {&amp;#10;        box.classList.add('err');&amp;#10;        if (!firstErr) firstErr = box;&amp;#10;      } else {&amp;#10;        box.classList.remove('err');&amp;#10;        answers[q.id] = val;&amp;#10;      }&amp;#10;    });&amp;#10;    if (firstErr) {&amp;#10;      document.getElementById('demo-summary').textContent = 'Lütfen işaretli soruları yanıtlayınız.';&amp;#10;      firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });&amp;#10;      return;&amp;#10;    }&amp;#10;    Object.keys(answers).forEach(function (k) { psychoJS.experiment.addData(k, answers[k]); });&amp;#10;    window.demo_done = true;&amp;#10;  });&amp;#10;&amp;#10;  overlay.scrollTop = 0;&amp;#10;})();" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.demo_done) {&amp;#10;    continueRoutine = false;&amp;#10;}" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="var demoOverlay = document.getElementById('demo-overlay');&amp;#10;if (demoOverlay) { demoOverlay.remove(); }&amp;#10;var demoStyle = document.getElementById('demo-style');&amp;#10;if (demoStyle) { demoStyle.remove(); }" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="demo_html" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <TextComponent name="demo_keepalive" plugin="None">
+        <Param val="white" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="demo_keepalive" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
     </Routine>
     <Routine name="audio_check">
       <RoutineSettingsComponent name="audio_check" plugin="None">
@@ -692,7 +881,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Audio Check&amp;#10;&amp;#10;Please put on your headphones now.&amp;#10;&amp;#10;You will hear an English sentence. Please adjust the volume of your computer to a comfortable level.&amp;#10;&amp;#10;If you could not hear the sentence clearly, click PLAY AGAIN. When the sound is clear and comfortable, click CONTINUE." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.2" valType="num" updates="constant" name="wrapWidth"/>
@@ -725,10 +914,10 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="grey" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
+        <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
@@ -747,7 +936,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Play again" valType="str" updates="constant" name="text"/>
+        <Param val="TEKRAR DİNLE" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -761,10 +950,10 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
+        <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
@@ -783,7 +972,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Continue" valType="str" updates="constant" name="text"/>
+        <Param val="DEVAM" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -802,8 +991,25 @@
         <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
         <Param val="if ((btn_continue.numClicks &gt; 0)) {&amp;#10;    audio_loop.finished = true;&amp;#10;}&amp;#10;" valType="extendedCode" updates="constant" name="End JS Routine"/>
         <Param val="if btn_continue.numClicks &gt; 0:&amp;#10;    audio_loop.finished = True" valType="extendedCode" updates="constant" name="End Routine"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="check_code" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <CodeComponent name="ui_audio" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.audio[0], PAGES.audio[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="if (window.ui_choice === 'continue') { audio_loop.finished = true; }&amp;#10;uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_audio" valType="code" updates="None" name="name"/>
       </CodeComponent>
     </Routine>
     <Routine name="lex_instr">
@@ -845,7 +1051,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Part 5: Vocabulary Test&amp;#10;&amp;#10;You will now see a series of letter strings, one at a time. For each one, decide whether it is an existing English word or not.&amp;#10;&amp;#10;Click YES if you think it is an existing English word. Click NO if you think it is not.&amp;#10;&amp;#10;If you are sure that the word exists, even if you do not know its exact meaning, you may click YES. If you are not sure whether it is a real word, click NO.&amp;#10;&amp;#10;British English spelling is used (for example, colour instead of color). There is no time limit. This part takes about 5 minutes.&amp;#10;&amp;#10;Press the SPACE bar to begin." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.3" valType="num" updates="constant" name="wrapWidth"/>
@@ -853,7 +1059,7 @@
       <KeyboardComponent name="key_lex_instr" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -869,6 +1075,43 @@
         <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
         <Param val="True" valType="bool" updates="constant" name="syncScreenRefresh"/>
       </KeyboardComponent>
+      <MouseComponent name="mouse_lex_instr" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_lex_instr" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="3" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="ui_lex_instr" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.lex_instr[0], PAGES.lex_instr[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_lex_instr" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="lex_trial">
       <RoutineSettingsComponent name="lex_trial" plugin="None">
@@ -945,7 +1188,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="YES" valType="str" updates="constant" name="text"/>
+        <Param val="EVET" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -981,7 +1224,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="NO" valType="str" updates="constant" name="text"/>
+        <Param val="HAYIR" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -1043,11 +1286,28 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="4" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="You have completed this part of the study. Thank you!&amp;#10;&amp;#10;The next part will begin in a few seconds." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.2" valType="num" updates="constant" name="wrapWidth"/>
       </TextComponent>
+      <CodeComponent name="ui_main_end" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.main_end[0], PAGES.main_end[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_main_end" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="tr_instr">
       <RoutineSettingsComponent name="tr_instr" plugin="None">
@@ -1088,7 +1348,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Part 6: Translation Task&amp;#10;&amp;#10;You will now see English words, one at a time. Type the Turkish meaning of each word in the box and click NEXT.&amp;#10;&amp;#10;If you do not know the meaning of the word, click I DO NOT KNOW. Please do not guess.&amp;#10;&amp;#10;There is no time limit. This part takes about 10 minutes.&amp;#10;&amp;#10;Press the SPACE bar to begin." valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.2" valType="num" updates="constant" name="wrapWidth"/>
@@ -1096,7 +1356,7 @@
       <KeyboardComponent name="key_tr_inst5" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -1112,6 +1372,43 @@
         <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
         <Param val="True" valType="bool" updates="constant" name="syncScreenRefresh"/>
       </KeyboardComponent>
+      <MouseComponent name="mouse_tr_instr" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_tr_instr" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="3" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="ui_tr_instr" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.tr_instr[0], PAGES.tr_instr[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_tr_instr" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
     <Routine name="tr_trial">
       <RoutineSettingsComponent name="tr_trial" plugin="None">
@@ -1212,7 +1509,7 @@
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
+        <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
@@ -1231,7 +1528,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="NEXT" valType="str" updates="constant" name="text"/>
+        <Param val="İLERİ" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -1248,7 +1545,7 @@
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="grey" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
+        <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
         <Param val="False" valType="bool" updates="constant" name="italic"/>
         <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
@@ -1267,7 +1564,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="I DO NOT KNOW" valType="str" updates="constant" name="text"/>
+        <Param val="BİLMİYORUM" valType="str" updates="constant" name="text"/>
         <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
@@ -1289,174 +1586,6 @@
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="tr_code" valType="code" updates="None" name="name"/>
       </CodeComponent>
-    </Routine>
-    <Routine name="leapq_gen">
-      <RoutineSettingsComponent name="leapq_gen" plugin="None">
-        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
-        <Param val="" valType="str" updates="None" name="backgroundImg"/>
-        <Param val="$[0,0,0]" valType="color" updates="None" name="color"/>
-        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
-        <Param val="" valType="str" updates="constant" name="desc"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
-        <Param val="leapq_gen" valType="code" updates="None" name="name"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="" valType="code" updates="constant" name="skipIf"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="" valType="code" updates="constant" name="stopVal"/>
-        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
-      </RoutineSettingsComponent>
-      <FormComponent name="leapq_gen_form" plugin="None">
-        <Param val="rows" valType="str" updates="constant" name="Data Format"/>
-        <Param val="Noto Sans" valType="str" updates="constant" name="Font"/>
-        <Param val="0.05" valType="num" updates="constant" name="Item Padding"/>
-        <Param val="leapq_general.xlsx" valType="file" updates="constant" name="Items"/>
-        <Param val="False" valType="bool" updates="constant" name="Randomize"/>
-        <Param val="light" valType="str" updates="constant" name="Style"/>
-        <Param val="0.022" valType="num" updates="constant" name="Text Height"/>
-        <Param val="" valType="color" updates="constant" name="borderColor"/>
-        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
-        <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="" valType="color" updates="constant" name="fillColor"/>
-        <Param val="white" valType="color" updates="constant" name="itemColor"/>
-        <Param val="red" valType="color" updates="constant" name="markerColor"/>
-        <Param val="leapq_gen_form" valType="code" updates="None" name="name"/>
-        <Param val="" valType="num" updates="constant" name="opacity"/>
-        <Param val="(0, 0.05)" valType="list" updates="constant" name="pos"/>
-        <Param val="white" valType="color" updates="constant" name="responseColor"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(1.3, 0.8)" valType="list" updates="constant" name="size"/>
-        <Param val="" valType="code" updates="None" name="startEstim"/>
-        <Param val="time (s)" valType="str" updates="None" name="startType"/>
-        <Param val="0.0" valType="code" updates="None" name="startVal"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="" valType="code" updates="constant" name="stopVal"/>
-        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="" valType="code" updates="None" name="validator"/>
-      </FormComponent>
-      <ButtonComponent name="btn_leapq_gen" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="anchor"/>
-        <Param val="True" valType="bool" updates="constant" name="bold"/>
-        <Param val="None" valType="color" updates="constant" name="borderColor"/>
-        <Param val="0" valType="num" updates="constant" name="borderWidth"/>
-        <Param val="" valType="extendedCode" updates="constant" name="callback"/>
-        <Param val="white" valType="color" updates="constant" name="color"/>
-        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
-        <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
-        <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
-        <Param val="False" valType="bool" updates="constant" name="italic"/>
-        <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
-        <Param val="btn_leapq_gen" valType="code" updates="None" name="name"/>
-        <Param val="True" valType="bool" updates="constant" name="oncePerClick"/>
-        <Param val="" valType="num" updates="constant" name="opacity"/>
-        <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="" valType="num" updates="constant" name="padding"/>
-        <Param val="(0, -0.44)" valType="list" updates="constant" name="pos"/>
-        <Param val="every click" valType="str" updates="None" name="save"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.25, 0.06)" valType="list" updates="constant" name="size"/>
-        <Param val="" valType="code" updates="None" name="startEstim"/>
-        <Param val="condition" valType="str" updates="None" name="startType"/>
-        <Param val="leapq_gen_form.formComplete()" valType="code" updates="None" name="startVal"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="" valType="code" updates="constant" name="stopVal"/>
-        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Devam" valType="str" updates="constant" name="text"/>
-        <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
-        <Param val="" valType="code" updates="None" name="validator"/>
-      </ButtonComponent>
-    </Routine>
-    <Routine name="leapq_en">
-      <RoutineSettingsComponent name="leapq_en" plugin="None">
-        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
-        <Param val="" valType="str" updates="None" name="backgroundImg"/>
-        <Param val="$[0,0,0]" valType="color" updates="None" name="color"/>
-        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
-        <Param val="" valType="str" updates="constant" name="desc"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
-        <Param val="leapq_en" valType="code" updates="None" name="name"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="" valType="code" updates="constant" name="skipIf"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="" valType="code" updates="constant" name="stopVal"/>
-        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
-      </RoutineSettingsComponent>
-      <FormComponent name="leapq_en_form" plugin="None">
-        <Param val="rows" valType="str" updates="constant" name="Data Format"/>
-        <Param val="Noto Sans" valType="str" updates="constant" name="Font"/>
-        <Param val="0.05" valType="num" updates="constant" name="Item Padding"/>
-        <Param val="leapq_english.xlsx" valType="file" updates="constant" name="Items"/>
-        <Param val="False" valType="bool" updates="constant" name="Randomize"/>
-        <Param val="light" valType="str" updates="constant" name="Style"/>
-        <Param val="0.022" valType="num" updates="constant" name="Text Height"/>
-        <Param val="" valType="color" updates="constant" name="borderColor"/>
-        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
-        <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="" valType="color" updates="constant" name="fillColor"/>
-        <Param val="white" valType="color" updates="constant" name="itemColor"/>
-        <Param val="red" valType="color" updates="constant" name="markerColor"/>
-        <Param val="leapq_en_form" valType="code" updates="None" name="name"/>
-        <Param val="" valType="num" updates="constant" name="opacity"/>
-        <Param val="(0, 0.05)" valType="list" updates="constant" name="pos"/>
-        <Param val="white" valType="color" updates="constant" name="responseColor"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(1.3, 0.8)" valType="list" updates="constant" name="size"/>
-        <Param val="" valType="code" updates="None" name="startEstim"/>
-        <Param val="time (s)" valType="str" updates="None" name="startType"/>
-        <Param val="0.0" valType="code" updates="None" name="startVal"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="" valType="code" updates="constant" name="stopVal"/>
-        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="" valType="code" updates="None" name="validator"/>
-      </FormComponent>
-      <ButtonComponent name="btn_leapq_en" plugin="None">
-        <Param val="center" valType="str" updates="constant" name="anchor"/>
-        <Param val="True" valType="bool" updates="constant" name="bold"/>
-        <Param val="None" valType="color" updates="constant" name="borderColor"/>
-        <Param val="0" valType="num" updates="constant" name="borderWidth"/>
-        <Param val="" valType="extendedCode" updates="constant" name="callback"/>
-        <Param val="white" valType="color" updates="constant" name="color"/>
-        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
-        <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
-        <Param val="" valType="code" updates="None" name="durationEstim"/>
-        <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
-        <Param val="Arvo" valType="str" updates="constant" name="font"/>
-        <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
-        <Param val="False" valType="bool" updates="constant" name="italic"/>
-        <Param val="0.03" valType="num" updates="constant" name="letterHeight"/>
-        <Param val="btn_leapq_en" valType="code" updates="None" name="name"/>
-        <Param val="True" valType="bool" updates="constant" name="oncePerClick"/>
-        <Param val="" valType="num" updates="constant" name="opacity"/>
-        <Param val="0" valType="num" updates="constant" name="ori"/>
-        <Param val="" valType="num" updates="constant" name="padding"/>
-        <Param val="(0, -0.44)" valType="list" updates="constant" name="pos"/>
-        <Param val="every click" valType="str" updates="None" name="save"/>
-        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
-        <Param val="(0.25, 0.06)" valType="list" updates="constant" name="size"/>
-        <Param val="" valType="code" updates="None" name="startEstim"/>
-        <Param val="condition" valType="str" updates="None" name="startType"/>
-        <Param val="leapq_en_form.formComplete()" valType="code" updates="None" name="startVal"/>
-        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
-        <Param val="1.0" valType="code" updates="constant" name="stopVal"/>
-        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Devam" valType="str" updates="constant" name="text"/>
-        <Param val="button onset" valType="str" updates="constant" name="timeRelativeTo"/>
-        <Param val="from exp settings" valType="str" updates="None" name="units"/>
-        <Param val="" valType="code" updates="None" name="validator"/>
-      </ButtonComponent>
     </Routine>
     <Routine name="debrief">
       <RoutineSettingsComponent name="debrief" plugin="None">
@@ -1497,7 +1626,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Katılımınız için çok teşekkür ederiz!&amp;#10;&amp;#10;Bu çalışmanın amacı, İngilizce cümleleri dinlerken Türkçe kelimelere ses bakımından benzeyen İngilizce kelimelerin, cümlenin devamını tahmin etmeyi nasıl etkilediğini incelemektir. Kelimelerin bir kısmı Türkçe karşılığıyla hem sesçe hem anlamca benzerdi (örneğin taxi – taksi). Bir kısmı ise sesçe benzediği hâlde farklı bir anlama geliyordu (örneğin İngilizce pasta = makarna, Türkçe pasta = cake). Yanıtlarınızı etkilememesi için bu amacı çalışmanın başında ayrıntılı olarak açıklamadık.&amp;#10;&amp;#10;&amp;#10;Sorularınız için: Mert ÇETİNOK – mertcetinokk@gmail.com" valType="str" updates="constant" name="text"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="1.3" valType="num" updates="constant" name="wrapWidth"/>
@@ -1506,7 +1635,7 @@
         <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="False" valType="code" updates="constant" name="draggable"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="None" valType="str" updates="constant" name="flip"/>
@@ -1533,7 +1662,7 @@
         <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="False" valType="code" updates="constant" name="draggable"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="None" valType="str" updates="constant" name="flip"/>
@@ -1551,7 +1680,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Çalışmayı bitirmek için BOŞLUK tuşuna basın." valType="str" updates="constant" name="text"/>
+        <Param val="Çalışmayı bitirmek için BOŞLUK tuşuna basınız ya da ekrana dokununuz." valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -1559,7 +1688,7 @@
       <KeyboardComponent name="key_debrief" plugin="None">
         <Param val="'space'" valType="list" updates="constant" name="allowedKeys"/>
         <Param val="" valType="str" updates="constant" name="correctAns"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="True" valType="bool" updates="constant" name="discard previous"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="forceEndRoutine"/>
@@ -1568,7 +1697,7 @@
         <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
         <Param val="" valType="code" updates="None" name="startEstim"/>
         <Param val="time (s)" valType="str" updates="None" name="startType"/>
-        <Param val="3" valType="code" updates="None" name="startVal"/>
+        <Param val="5" valType="code" updates="None" name="startVal"/>
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="last key" valType="str" updates="constant" name="store"/>
@@ -1592,11 +1721,111 @@
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="datapipe_code" valType="code" updates="None" name="name"/>
       </CodeComponent>
+      <MouseComponent name="mouse_debrief" plugin="None">
+        <Param val="" valType="list" updates="constant" name="clickable"/>
+        <Param val="" valType="list" updates="constant" name="correctAns"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="any click" valType="str" updates="constant" name="forceEndRoutineOnPress"/>
+        <Param val="mouse_debrief" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="constant" name="newClicksOnly"/>
+        <Param val="never" valType="str" updates="None" name="saveMouseState"/>
+        <Param val="name," valType="list" updates="set every repeat" name="saveParamsClickable"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="5" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="constant" name="storeCorrect"/>
+        <Param val="False" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="mouse onset" valType="str" updates="constant" name="timeRelativeTo"/>
+      </MouseComponent>
+      <CodeComponent name="ui_debrief" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="uiShow(PAGES.debrief[0].replace('{CODE}', expInfo['participant']), PAGES.debrief[1]);" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="ui_debrief" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+    </Routine>
+    <Routine name="leapq">
+      <RoutineSettingsComponent name="leapq" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[0,0,0]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="leapq" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <TextComponent name="leapq_keepalive" plugin="None">
+        <Param val="white" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="leapq_keepalive" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val=" " valType="str" updates="constant" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
+      <CodeComponent name="leapq_code" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="// ===== leapq: Begin Routine (JS) =====&amp;#10;// Türkçe LEAP-Q (DBVY-A, 2023 kağıt-kalem uyarlaması): genel bölüm + İngilizce dil bölümü&amp;#10;window.leapq_done = false;&amp;#10;&amp;#10;(function () {&amp;#10;  var LAB_CULT = { 0: 'Hiç', 1: 'Çok az', 5: 'orta derece', 10: 'tamamen' };&amp;#10;  var LAB_PROF = { 0: 'hiç', 1: 'çok az', 2: 'az', 3: 'idare eder', 4: 'biraz', 5: 'yeterli', 6: 'yeterliden iyi', 7: 'iyi', 8: 'çok iyi', 9: 'fevkalade', 10: 'kusursuz' };&amp;#10;  var LAB_FACT = { 0: 'Etken değil', 1: 'Düşük etken', 5: 'Orta seviye etken', 10: 'En önemli etken' };&amp;#10;  var LAB_FREQ = { 0: 'hiç', 1: 'neredeyse hiç', 5: 'arada sırada', 10: 'her zaman' };&amp;#10;  var LAB_ACC = { 0: 'hiç', 1: 'neredeyse hiç', 2: 'çok hafif', 3: 'hafif', 4: 'biraz', 5: 'orta', 6: 'anlaşılır', 7: 'ağır', 8: 'çok ağır', 9: 'fazlasıyla ağır', 10: 'yaygın' };&amp;#10;&amp;#10;  var css = ''&amp;#10;    + '#lq-overlay{position:fixed;inset:0;z-index:99999;overflow-y:auto;background:#f4f5f7;cursor:auto;'&amp;#10;    + 'font-family:&quot;Segoe UI&quot;,Roboto,&quot;Noto Sans&quot;,Arial,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased}'&amp;#10;    + '#lq-overlay *{box-sizing:border-box}'&amp;#10;    + '#lq-wrap{max-width:820px;margin:0 auto;padding:36px 16px 60px}'&amp;#10;    + '#lq-wrap h1{font-size:25px;font-weight:700;margin:0 0 4px}'&amp;#10;    + '#lq-wrap .lead{font-size:15px;color:#57606a;margin:0 0 22px;line-height:1.5}'&amp;#10;    + '.lq{background:#fff;border:1px solid #d8dee4;border-radius:10px;padding:18px 20px;margin:0 0 14px}'&amp;#10;    + '.lq.err{border-color:#cf222e;box-shadow:0 0 0 2px rgba(207,34,46,.15)}'&amp;#10;    + '.lq .qt{font-size:16.5px;font-weight:600;margin:0 0 12px;line-height:1.45}'&amp;#10;    + '.lq .qn{color:#57606a;font-weight:600;margin-right:6px}'&amp;#10;    + '.lq .note{color:#bc4c00;font-weight:500}'&amp;#10;    + '.lq .sub{font-size:15px;font-weight:600;margin:14px 0 6px}'&amp;#10;    + '.lq .em{color:#cf222e;font-size:14px;margin-top:8px;display:none}'&amp;#10;    + '.lq.err .em{display:block}'&amp;#10;    + '.lq input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #d8dee4;border-radius:8px;width:100%}'&amp;#10;    + '.lq input[type=text]:focus{outline:2px solid #0969da;border-color:#0969da}'&amp;#10;    + '.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}'&amp;#10;    + '.row5 label,.grid4 label{font-size:13px;color:#57606a;display:block;margin-bottom:3px}'&amp;#10;    + '.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'&amp;#10;    + '.pct{width:100%;border-collapse:collapse}'&amp;#10;    + '.pct td{padding:5px 6px;border-bottom:1px solid #eef1f4;font-size:16px}'&amp;#10;    + '.pct td.n{width:110px}'&amp;#10;    + '.pct input{text-align:right}'&amp;#10;    + '.sum{font-size:14px;margin-top:6px;color:#57606a}.sum b.ok{color:#1a7f37}.sum b.bad{color:#cf222e}'&amp;#10;    + '.ym{width:100%;border-collapse:collapse}.ym td,.ym th{padding:5px 6px;border-bottom:1px solid #eef1f4;font-size:15px;text-align:left}.ym th{font-weight:600;color:#57606a;font-size:13px}.ym td.n{width:90px}'&amp;#10;    + '.scale{margin:6px 0 4px}'&amp;#10;    + '.scale .sl{font-size:15px;font-weight:600;margin:12px 0 6px}'&amp;#10;    + '.scale .btns{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}'&amp;#10;    + '.scale button{font:inherit;font-size:15px;font-weight:600;padding:8px 0;border:1px solid #d0d7de;border-radius:7px;background:#fff;color:#1f2328;cursor:pointer;min-height:38px}'&amp;#10;    + '.scale button:hover{background:#f6f8fa}'&amp;#10;    + '.scale button.sel{background:#0969da;border-color:#0969da;color:#fff}'&amp;#10;    + '.scale .labs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:3px}'&amp;#10;    + '.scale .labs span{font-size:11px;line-height:1.2;color:#57606a;text-align:center;word-break:break-word}'&amp;#10;    + '.scale.err .btns button{border-color:#cf222e}'&amp;#10;    + '.scale .cur{font-weight:500;color:#0969da;margin-left:6px}'&amp;#10;    + '.leg{display:none;font-size:13.5px;color:#57606a;background:#f6f8fa;border-radius:7px;padding:7px 10px;margin:0 0 4px;line-height:1.5}'&amp;#10;    + '@media (max-width:640px){.scale .labs{display:none}.leg{display:block}.scale button{font-size:14px;padding:7px 0}}'&amp;#10;    + '.opts label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;margin:0 8px 8px 0;border:1px solid #d8dee4;border-radius:8px;cursor:pointer;font-size:16px}'&amp;#10;    + '.opts label.sel{border-color:#0969da;background:#eef5ff}'&amp;#10;    + '.opts input{accent-color:#0969da;width:17px;height:17px;margin:0}'&amp;#10;    + '.cult{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:start;margin-bottom:10px}'&amp;#10;    + '@media (max-width:640px){.cult{grid-template-columns:1fr}.row5{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}'&amp;#10;    + '#lq-next{display:block;margin:22px auto 0;font-size:18px;font-weight:600;padding:12px 48px;border:0;border-radius:8px;background:#1a7f37;color:#fff;cursor:pointer}'&amp;#10;    + '#lq-summary{text-align:center;color:#cf222e;font-size:15px;margin-top:12px;min-height:20px}';&amp;#10;&amp;#10;  var style = document.createElement('style');&amp;#10;  style.id = 'lq-style';&amp;#10;  style.textContent = css;&amp;#10;  document.head.appendChild(style);&amp;#10;&amp;#10;  var overlay = document.createElement('div');&amp;#10;  overlay.id = 'lq-overlay';&amp;#10;  document.body.appendChild(overlay);&amp;#10;&amp;#10;  var answers = {};&amp;#10;  var page = 1;&amp;#10;&amp;#10;  function esc(s) { return String(s).replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;').replace(/&quot;/g, '&amp;quot;'); }&amp;#10;&amp;#10;  function scaleHTML(id, label, labels) {&amp;#10;    var h = '&lt;div class=&quot;scale&quot; id=&quot;sc_' + id + '&quot; data-id=&quot;' + id + '&quot; data-labs=&quot;' + esc(JSON.stringify(labels)) + '&quot;&gt;';&amp;#10;    h += '&lt;div class=&quot;sl&quot;&gt;' + (label || '') + '&lt;span class=&quot;cur&quot;&gt;&lt;/span&gt;&lt;/div&gt;';&amp;#10;    h += '&lt;div class=&quot;btns&quot;&gt;';&amp;#10;    for (var i = 0; i &lt;= 10; i++) { h += '&lt;button type=&quot;button&quot; data-v=&quot;' + i + '&quot;&gt;' + i + '&lt;/button&gt;'; }&amp;#10;    h += '&lt;/div&gt;&lt;div class=&quot;labs&quot;&gt;';&amp;#10;    for (var k = 0; k &lt;= 10; k++) { h += '&lt;span&gt;' + (labels[k] || '') + '&lt;/span&gt;'; }&amp;#10;    h += '&lt;/div&gt;&lt;/div&gt;';&amp;#10;    return h;&amp;#10;  }&amp;#10;  function legend(labels) {&amp;#10;    var parts = []; Object.keys(labels).forEach(function (k) { parts.push('&lt;b&gt;' + k + '&lt;/b&gt; = ' + labels[k]); });&amp;#10;    return '&lt;div class=&quot;leg&quot;&gt;' + parts.join(' · ') + '&lt;/div&gt;';&amp;#10;  }&amp;#10;  function box(id, num, text, inner, em) {&amp;#10;    return '&lt;div class=&quot;lq&quot; id=&quot;box_' + id + '&quot;&gt;&lt;div class=&quot;qt&quot;&gt;&lt;span class=&quot;qn&quot;&gt;(' + num + ')&lt;/span&gt;' + text + '&lt;/div&gt;'&amp;#10;      + inner + '&lt;div class=&quot;em&quot;&gt;' + (em || 'Lütfen bu soruyu yanıtlayınız.') + '&lt;/div&gt;&lt;/div&gt;';&amp;#10;  }&amp;#10;  function five(prefix) {&amp;#10;    var h = '&lt;div class=&quot;row5&quot;&gt;';&amp;#10;    for (var i = 1; i &lt;= 5; i++) { h += '&lt;div&gt;&lt;label&gt;' + i + '&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;' + prefix + i + '&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;'; }&amp;#10;    return h + '&lt;/div&gt;';&amp;#10;  }&amp;#10;&amp;#10;  // ---------- PAGE 1: general section ----------&amp;#10;  function renderPage1() {&amp;#10;    var h = '&lt;div id=&quot;lq-wrap&quot;&gt;&lt;h1&gt;Bölüm 5: Dil Geçmişi (1/2)&lt;/h1&gt;'&amp;#10;      + '&lt;p class=&quot;lead&quot;&gt;Dil Becerisi ve Yeterlilik Anketi (DBVY-A). Lütfen tüm soruları yanıtlayınız.&lt;/p&gt;';&amp;#10;    h += box('q1', 1, 'Lütfen, bildiğiniz dilleri &lt;b&gt;dil hakimiyetine göre&lt;/b&gt;, sıralı bir şekilde yazınız:', five('q1_'), 'Lütfen en az iki dil yazınız.');&amp;#10;    h += box('q2', 2, 'Lütfen, bildiğiniz tüm dilleri &lt;b&gt;öğrenme sıranıza göre&lt;/b&gt; (anadil başta olmak üzere) sıralı bir şekilde yazınız:', five('q2_'), 'Lütfen en az iki dil yazınız.');&amp;#10;    var pctQ = [&amp;#10;      ['q3', 3, 'Lütfen, &lt;i&gt;şu anda&lt;/i&gt; ve &lt;i&gt;ortalama olarak&lt;/i&gt; her bir dile maruz kalma sürenizi yüzdesel olarak belirtiniz. &lt;span class=&quot;note&quot;&gt;(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)&lt;/span&gt;'],&amp;#10;      ['q4', 4, 'Bildiğiniz tüm dillerde yazılmış olan bir metni istediğiniz dilde okumayı seçeceğinizde, dillerinizin her biri için yüzdesel olarak seçim tercihiniz ne olurdu? Lütfen her dil için, yüzdelik bir değer giriniz. Yazının orijinal dilini bilmediğinizi farz ediniz. &lt;span class=&quot;note&quot;&gt;(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)&lt;/span&gt;'],&amp;#10;      ['q5', 5, 'Bildiğiniz tüm dillerde eşit derecede akıcı olan bir kişiyle konuşmak için bir dili seçerken, her bir dili konuşmayı yüzde kaç seçerdiniz? &lt;span class=&quot;note&quot;&gt;(Vermiş olduğunuz yüzdeler toplamda %100 olmalı)&lt;/span&gt;']&amp;#10;    ];&amp;#10;    pctQ.forEach(function (q) {&amp;#10;      h += box(q[0], q[1], q[2], '&lt;div id=&quot;tbl_' + q[0] + '&quot;&gt;&lt;div class=&quot;sum&quot;&gt;Önce 2. soruda dillerinizi yazınız; diller burada otomatik olarak görünecektir.&lt;/div&gt;&lt;/div&gt;', 'Yüzdelerin toplamı 100 olmalıdır.');&amp;#10;    });&amp;#10;    var c = '';&amp;#10;    for (var i = 1; i &lt;= 4; i++) {&amp;#10;      c += '&lt;div class=&quot;cult&quot;&gt;&lt;div&gt;&lt;label style=&quot;font-size:13px;color:#57606a;display:block;margin-bottom:3px&quot;&gt;Kültür ' + i + (i === 1 ? '' : ' (isteğe bağlı)') + '&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;q6_name' + i + '&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;'&amp;#10;        + scaleHTML('q6_rate' + i, '', LAB_CULT) + '&lt;/div&gt;';&amp;#10;    }&amp;#10;    c = legend(LAB_CULT) + c;&amp;#10;    h += box('q6', 6, 'Lütfen, kendinizi ait hissettiğiniz kültürleri yazınız. Lütfen 0 ile 10 arasındaki bir ölçekte, her bir kültüre ne kadar ait hissettiğinizi derecelendirin. (Örnek kültürler; Türk, Laz, Kürt, Rum, Ermeni, Alman, Amerikan, vs.)', c, 'Lütfen en az bir kültür yazıp derecelendiriniz; yazdığınız her kültür için bir derece seçiniz.');&amp;#10;    h += box('q8', 8, 'Türkiye’ye göç ettiyseniz, göç tarihinizi yazınız. Eğer farklı bir ülkeye göç ettiyseniz, lütfen ülke adını ve göç tarihini yazınız.',&amp;#10;      '&lt;div class=&quot;grid4&quot; style=&quot;grid-template-columns:1fr 1fr&quot;&gt;&lt;div&gt;&lt;label&gt;Türkiye’ye göç tarihi&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;q8_tr&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Ülke adı ve göç tarihi&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;q8_other&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;/div&gt;'&amp;#10;      + '&lt;div class=&quot;sum&quot;&gt;Göç etmediyseniz boş bırakabilirsiniz.&lt;/div&gt;');&amp;#10;    h += '&lt;button type=&quot;button&quot; id=&quot;lq-next&quot;&gt;Devam&lt;/button&gt;&lt;div id=&quot;lq-summary&quot;&gt;&lt;/div&gt;&lt;/div&gt;';&amp;#10;    overlay.innerHTML = h;&amp;#10;    overlay.scrollTop = 0;&amp;#10;    overlay.querySelectorAll('[id^=&quot;q2_&quot;]').forEach(function (inp) { inp.addEventListener('input', buildPctTables); });&amp;#10;    bindScales();&amp;#10;    document.getElementById('lq-next').addEventListener('click', submitPage1);&amp;#10;  }&amp;#10;&amp;#10;  function langs() {&amp;#10;    var L = [];&amp;#10;    for (var i = 1; i &lt;= 5; i++) { var v = document.getElementById('q2_' + i).value.trim(); if (v) { L.push(v); } }&amp;#10;    return L;&amp;#10;  }&amp;#10;  function buildPctTables() {&amp;#10;    var L = langs();&amp;#10;    ['q3', 'q4', 'q5'].forEach(function (q) {&amp;#10;      var holder = document.getElementById('tbl_' + q);&amp;#10;      var old = {};&amp;#10;      holder.querySelectorAll('input').forEach(function (inp) { old[inp.getAttribute('data-lang')] = inp.value; });&amp;#10;      if (L.length === 0) { holder.innerHTML = '&lt;div class=&quot;sum&quot;&gt;Önce 2. soruda dillerinizi yazınız; diller burada otomatik olarak görünecektir.&lt;/div&gt;'; return; }&amp;#10;      var t = '&lt;table class=&quot;pct&quot;&gt;';&amp;#10;      L.forEach(function (lang) {&amp;#10;        t += '&lt;tr&gt;&lt;td&gt;' + esc(lang) + '&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;3&quot; data-lang=&quot;' + esc(lang) + '&quot; value=&quot;' + esc(old[lang] || '') + '&quot;&gt;&lt;/td&gt;&lt;td style=&quot;width:20px&quot;&gt;%&lt;/td&gt;&lt;/tr&gt;';&amp;#10;      });&amp;#10;      t += '&lt;/table&gt;&lt;div class=&quot;sum&quot;&gt;Toplam: &lt;b id=&quot;sum_' + q + '&quot;&gt;0&lt;/b&gt; / 100&lt;/div&gt;';&amp;#10;      holder.innerHTML = t;&amp;#10;      holder.querySelectorAll('input').forEach(function (inp) {&amp;#10;        inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^0-9]/g, ''); updSum(q); document.getElementById('box_' + q).classList.remove('err'); });&amp;#10;      });&amp;#10;      updSum(q);&amp;#10;    });&amp;#10;  }&amp;#10;  function pctValues(q) {&amp;#10;    var out = [];&amp;#10;    document.getElementById('tbl_' + q).querySelectorAll('input').forEach(function (inp) {&amp;#10;      out.push([inp.getAttribute('data-lang'), inp.value === '' ? null : parseInt(inp.value, 10)]);&amp;#10;    });&amp;#10;    return out;&amp;#10;  }&amp;#10;  function updSum(q) {&amp;#10;    var s = 0; pctValues(q).forEach(function (p) { s += (p[1] || 0); });&amp;#10;    var b = document.getElementById('sum_' + q);&amp;#10;    if (b) { b.textContent = s; b.className = (s === 100 ? 'ok' : 'bad'); }&amp;#10;  }&amp;#10;&amp;#10;  function bindScales() {&amp;#10;    overlay.querySelectorAll('.scale').forEach(function (sc) {&amp;#10;      sc.querySelectorAll('button').forEach(function (btn) {&amp;#10;        btn.addEventListener('click', function () {&amp;#10;          sc.querySelectorAll('button').forEach(function (b) { b.classList.remove('sel'); });&amp;#10;          btn.classList.add('sel');&amp;#10;          sc.setAttribute('data-val', btn.getAttribute('data-v'));&amp;#10;          var lb = JSON.parse(sc.getAttribute('data-labs'))[btn.getAttribute('data-v')];&amp;#10;          sc.querySelector('.cur').textContent = lb ? '(' + btn.getAttribute('data-v') + ' = ' + lb + ')' : '';&amp;#10;          sc.classList.remove('err');&amp;#10;          var bx = sc.closest('.lq'); if (bx) { bx.classList.remove('err'); }&amp;#10;        });&amp;#10;      });&amp;#10;    });&amp;#10;    overlay.querySelectorAll('.opts input').forEach(function (r) {&amp;#10;      r.addEventListener('change', function () {&amp;#10;        overlay.querySelectorAll('input[name=&quot;' + r.name + '&quot;]').forEach(function (x) { x.parentNode.classList.toggle('sel', x.checked); });&amp;#10;        var bx = r.closest('.lq'); if (bx) { bx.classList.remove('err'); }&amp;#10;      });&amp;#10;    });&amp;#10;    overlay.querySelectorAll('input[type=text]').forEach(function (inp) {&amp;#10;      inp.addEventListener('input', function () { var bx = inp.closest('.lq'); if (bx) { bx.classList.remove('err'); } });&amp;#10;    });&amp;#10;  }&amp;#10;  function scaleVal(id) { var sc = document.getElementById('sc_' + id); var v = sc ? sc.getAttribute('data-val') : null; return v === null ? null : parseInt(v, 10); }&amp;#10;  function val(id) { return document.getElementById(id).value.trim(); }&amp;#10;&amp;#10;  function fail(list) {&amp;#10;    list.forEach(function (id) { document.getElementById('box_' + id).classList.add('err'); });&amp;#10;    document.getElementById('lq-summary').textContent = 'Lütfen işaretli soruları yanıtlayınız.';&amp;#10;    document.getElementById('box_' + list[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });&amp;#10;  }&amp;#10;&amp;#10;  function submitPage1() {&amp;#10;    var bad = [];&amp;#10;    var q1 = [], q2 = [];&amp;#10;    for (var i = 1; i &lt;= 5; i++) { if (val('q1_' + i)) { q1.push(val('q1_' + i)); } if (val('q2_' + i)) { q2.push(val('q2_' + i)); } }&amp;#10;    if (q1.length &lt; 2) { bad.push('q1'); }&amp;#10;    if (q2.length &lt; 2) { bad.push('q2'); }&amp;#10;    var pcts = {};&amp;#10;    ['q3', 'q4', 'q5'].forEach(function (q) {&amp;#10;      var v = pctValues(q); var s = 0; var miss = false;&amp;#10;      v.forEach(function (p) { if (p[1] === null || p[1] &gt; 100) { miss = true; } else { s += p[1]; } });&amp;#10;      if (v.length === 0 || miss || s !== 100) { bad.push(q); } else { pcts[q] = v; }&amp;#10;    });&amp;#10;    var cult = []; var cultBad = false;&amp;#10;    for (var c = 1; c &lt;= 4; c++) {&amp;#10;      var nm = val('q6_name' + c); var r = scaleVal('q6_rate' + c);&amp;#10;      if (nm &amp;&amp; r === null) { cultBad = true; }&amp;#10;      if (!nm &amp;&amp; r !== null) { cultBad = true; }&amp;#10;      if (nm &amp;&amp; r !== null) { cult.push([nm, r]); }&amp;#10;    }&amp;#10;    if (cult.length === 0 || cultBad) { bad.push('q6'); }&amp;#10;    if (bad.length) { fail(bad); return; }&amp;#10;&amp;#10;    answers.leapq_q1_dominance = q1.join('; ');&amp;#10;    answers.leapq_q2_order = q2.join('; ');&amp;#10;    ['q3', 'q4', 'q5'].forEach(function (q) {&amp;#10;      answers['leapq_' + q] = pcts[q].map(function (p) { return p[0] + ': ' + p[1]; }).join('; ');&amp;#10;    });&amp;#10;    var en = pcts.q3.filter(function (p) { return /ngiliz|english/i.test(p[0]); })[0];&amp;#10;    answers.leapq_q3_english_pct = en ? en[1] : '';&amp;#10;    var tr = pcts.q3.filter(function (p) { return /ürk|turk/i.test(p[0]); })[0];&amp;#10;    answers.leapq_q3_turkish_pct = tr ? tr[1] : '';&amp;#10;    answers.leapq_q6_cultures = cult.map(function (p) { return p[0] + ': ' + p[1]; }).join('; ');&amp;#10;    answers.leapq_q8_migration_tr = val('q8_tr');&amp;#10;    answers.leapq_q8_migration_other = val('q8_other');&amp;#10;    page = 2;&amp;#10;    renderPage2();&amp;#10;  }&amp;#10;&amp;#10;  // ---------- PAGE 2: English section ----------&amp;#10;  var LEARN = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['reading', 'Okumak'], ['selfstudy', 'Dil edinim uygulamaları/Kendi kendine eğitim'], ['tv', 'TV izlemek'], ['radio', 'Radyo dinlemek']];&amp;#10;  var EXPO = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['tv', 'TV izlemek'], ['radio', 'Radyo/müzik dinlemek'], ['reading', 'Okumak'], ['course', 'Dil kursu/Kendi kendine eğitim']];&amp;#10;&amp;#10;  function renderPage2() {&amp;#10;    var h = '&lt;div id=&quot;lq-wrap&quot;&gt;&lt;h1&gt;Bölüm 5: Dil Geçmişi (2/2)&lt;/h1&gt;'&amp;#10;      + '&lt;p class=&quot;lead&quot;&gt;&lt;b&gt;Dil: İngilizce.&lt;/b&gt; Bu sayfadaki tüm sorular İngilizce ile ilgilidir.&lt;/p&gt;';&amp;#10;    var opts = ['Ana', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci'];&amp;#10;    var o = '&lt;div class=&quot;opts&quot;&gt;';&amp;#10;    opts.forEach(function (x) { o += '&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;en_rank&quot; value=&quot;' + x + '&quot;&gt; ' + x + '&lt;/label&gt;'; });&amp;#10;    o += '&lt;/div&gt;';&amp;#10;    h += '&lt;div class=&quot;lq&quot; id=&quot;box_en0&quot;&gt;&lt;div class=&quot;qt&quot;&gt;Bu dil benim (Ana / İkinci / Üçüncü / Dördüncü / Beşinci) dilim.&lt;/div&gt;' + o + '&lt;div class=&quot;em&quot;&gt;Lütfen bir seçenek işaretleyiniz.&lt;/div&gt;&lt;/div&gt;';&amp;#10;    var ages = [['start', 'Öğrenmeye başladığınız yaş'], ['fluent_speak', 'Akıcı konuşmaya başladığınız yaş'], ['read', 'Okumaya başladığınız yaş'], ['fluent_read', 'Akıcı olarak okumaya başladığınız yaş']];&amp;#10;    var a = '&lt;div class=&quot;grid4&quot;&gt;';&amp;#10;    ages.forEach(function (x) { a += '&lt;div&gt;&lt;label&gt;' + x[1] + ':&lt;/label&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;2&quot; id=&quot;en_age_' + x[0] + '&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;'; });&amp;#10;    a += '&lt;/div&gt;';&amp;#10;    h += box('en1', 1, 'Dil gelişim dönemlerinizi yaş olarak giriniz:', a, 'Lütfen yaşları rakamla yazınız (öğrenmeye ve okumaya başladığınız yaş gereklidir).');&amp;#10;    var env = [['country', 'Bu dilin konuşulduğu ülkede'], ['family', 'Bu dilin konuşulduğu ailede'], ['school', 'Bu dilin konuşulduğu okul ve/veya iş yerinde']];&amp;#10;    var t = '&lt;table class=&quot;ym&quot;&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Yıl&lt;/th&gt;&lt;th&gt;Ay&lt;/th&gt;&lt;/tr&gt;';&amp;#10;    env.forEach(function (x) { t += '&lt;tr&gt;&lt;td&gt;' + x[1] + '&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;2&quot; id=&quot;en_env_' + x[0] + '_y&quot; autocomplete=&quot;off&quot;&gt;&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;2&quot; id=&quot;en_env_' + x[0] + '_m&quot; autocomplete=&quot;off&quot;&gt;&lt;/td&gt;&lt;/tr&gt;'; });&amp;#10;    t += '&lt;/table&gt;';&amp;#10;    h += box('en2', 2, 'Lütfen, bu dili öğrendiğiniz çevrelerde geçen süreyi yıl ve ay olarak yazınız.', t, 'Lütfen her satır için yıl ve ay yazınız (hiç bulunmadıysanız 0 yazınız).');&amp;#10;    h += box('en3', 3, 'Sıfırdan 10’a kadar bir ölçekte, lütfen bu dildeki konuşma, anlama ve okumadaki yeterlilik seviyenizi değerlendiriniz.',&amp;#10;      legend(LAB_PROF) + scaleHTML('en_prof_speak', 'Konuşma', LAB_PROF) + scaleHTML('en_prof_comp', 'Anlama', LAB_PROF) + scaleHTML('en_prof_read', 'Okuma', LAB_PROF));&amp;#10;    var l = legend(LAB_FACT); LEARN.forEach(function (x) { l += scaleHTML('en_learn_' + x[0], x[1], LAB_FACT); });&amp;#10;    h += box('en4', 4, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen aşağıdaki faktörlerin her birinin bu dili öğrenmenize ne kadar katkıda bulunduğunu değerlendiriniz.', l);&amp;#10;    var e = legend(LAB_FREQ); EXPO.forEach(function (x) { e += scaleHTML('en_expo_' + x[0], x[1], LAB_FREQ); });&amp;#10;    h += box('en5', 5, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen bu dile şu anda aşağıdaki bağlamlarda ne ölçüde maruz kaldığınızı değerlendiriniz:', e);&amp;#10;    h += box('en6', 6, 'Sizce, bu dildeki yabancı aksanınız ne düzeyde? (Lütfen seçiniz)', legend(LAB_ACC) + scaleHTML('en_accent', '', LAB_ACC));&amp;#10;    h += box('en7', 7, 'Bu dilinizdeki aksanınızdan dolayı, çevrenizdeki kişiler anadilinizde konuşmadığınızı ne sıklıkla anlar?', legend(LAB_FREQ) + scaleHTML('en_accent_id', '', LAB_FREQ));&amp;#10;    h += '&lt;button type=&quot;button&quot; id=&quot;lq-next&quot;&gt;Bitir&lt;/button&gt;&lt;div id=&quot;lq-summary&quot;&gt;&lt;/div&gt;&lt;/div&gt;';&amp;#10;    overlay.innerHTML = h;&amp;#10;    overlay.scrollTop = 0;&amp;#10;    overlay.querySelectorAll('input[inputmode=numeric]').forEach(function (inp) { inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^0-9]/g, ''); }); });&amp;#10;    bindScales();&amp;#10;    document.getElementById('lq-next').addEventListener('click', submitPage2);&amp;#10;  }&amp;#10;&amp;#10;  function submitPage2() {&amp;#10;    var bad = [];&amp;#10;    var rk = overlay.querySelector('input[name=&quot;en_rank&quot;]:checked');&amp;#10;    if (!rk) { bad.push('en0'); }&amp;#10;    if (!val('en_age_start') || !val('en_age_read')) { bad.push('en1'); }&amp;#10;    var envOk = true;&amp;#10;    ['country', 'family', 'school'].forEach(function (k) { if (val('en_env_' + k + '_y') === '' || val('en_env_' + k + '_m') === '') { envOk = false; } });&amp;#10;    if (!envOk) { bad.push('en2'); }&amp;#10;    var groups = { en3: ['en_prof_speak', 'en_prof_comp', 'en_prof_read'], en4: LEARN.map(function (x) { return 'en_learn_' + x[0]; }), en5: EXPO.map(function (x) { return 'en_expo_' + x[0]; }), en6: ['en_accent'], en7: ['en_accent_id'] };&amp;#10;    Object.keys(groups).forEach(function (g) {&amp;#10;      var miss = false;&amp;#10;      groups[g].forEach(function (id) { if (scaleVal(id) === null) { miss = true; document.getElementById('sc_' + id).classList.add('err'); } });&amp;#10;      if (miss) { bad.push(g); }&amp;#10;    });&amp;#10;    if (bad.length) { fail(bad); return; }&amp;#10;&amp;#10;    answers.leapq_en_rank = rk.value;&amp;#10;    ['start', 'fluent_speak', 'read', 'fluent_read'].forEach(function (k) { answers['leapq_en_age_' + k] = val('en_age_' + k); });&amp;#10;    ['country', 'family', 'school'].forEach(function (k) {&amp;#10;      answers['leapq_en_' + k + '_years'] = parseInt(val('en_env_' + k + '_y'), 10);&amp;#10;      answers['leapq_en_' + k + '_months'] = parseInt(val('en_env_' + k + '_m'), 10);&amp;#10;    });&amp;#10;    Object.keys(groups).forEach(function (g) { groups[g].forEach(function (id) { answers['leapq_' + id] = scaleVal(id); }); });&amp;#10;    Object.keys(answers).forEach(function (k) { psychoJS.experiment.addData(k, answers[k]); });&amp;#10;    window.leapq_done = true;&amp;#10;  }&amp;#10;&amp;#10;  overlay.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); } });&amp;#10;  overlay.addEventListener('keyup', function (e) { e.stopPropagation(); });&amp;#10;  renderPage1();&amp;#10;})();&amp;#10;" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.leapq_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="var o = document.getElementById('lq-overlay'); if (o) { o.remove(); }&amp;#10;var s = document.getElementById('lq-style'); if (s) { s.remove(); }" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="leapq_code" valType="code" updates="None" name="name"/>
+      </CodeComponent>
     </Routine>
   </Routines>
   <Flow>
     <Routine name="welcome"/>
     <Routine name="consent"/>
+    <Routine name="demographics"/>
     <LoopInitiator loopType="TrialHandler" name="audio_loop">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
       <Param name="conditions" updates="None" val="None" valType="str"/>
@@ -1627,7 +1856,7 @@
     <Routine name="practice_end"/>
     <LoopInitiator loopType="TrialHandler" name="main_loop">
       <Param name="Selected rows" updates="None" val="$order" valType="str"/>
-      <Param name="conditions" updates="None" val="[OrderedDict([('item', 'TC01'), ('condition', 'TC'), ('critical', 'Taxi'), ('sentence', 'She looked at the taxi and its'), ('audio', 'audio/tc_taxi.wav'), ('target', 'images/driver.png'), ('d1', 'images/sewing_machine.png'), ('d2', 'images/cement_mixer.png'), ('d3', 'images/puzzle.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.63))]), OrderedDict([('item', 'TC02'), ('condition', 'TC'), ('critical', 'Train'), ('sentence', 'She waited for the train on the'), ('audio', 'audio/tc_train.wav'), ('target', 'images/train_station.png'), ('d1', 'images/necklace.png'), ('d2', 'images/squirrel.png'), ('d3', 'images/tea.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.98))]), OrderedDict([('item', 'TC03'), ('condition', 'TC'), ('critical', 'Hotel'), ('sentence', 'He went into the hotel and walked to the'), ('audio', 'audio/tc_hotel.wav'), ('target', 'images/reception.png'), ('d1', 'images/oyster.png'), ('d2', 'images/shark.png'), ('d3', 'images/kindergarten.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.84))]), OrderedDict([('item', 'TC04'), ('condition', 'TC'), ('critical', 'Uniform'), ('sentence', 'She washed the uniform in a'), ('audio', 'audio/tc_uniform.wav'), ('target', 'images/washing_machine.png'), ('d1', 'images/dartboard.png'), ('d2', 'images/ice_bag.png'), ('d3', 'images/stapler.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.11))]), OrderedDict([('item', 'TC05'), ('condition', 'TC'), ('critical', 'Coffee'), ('sentence', 'She put the coffee into a'), ('audio', 'audio/tc_coffee.wav'), ('target', 'images/mug.png'), ('d1', 'images/lamp.png'), ('d2', 'images/ladybug.png'), ('d3', 'images/bicycle.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.04))]), OrderedDict([('item', 'TC06'), ('condition', 'TC'), ('critical', 'Tomato'), ('sentence', 'She put the tomato on her'), ('audio', 'audio/tc_tomato.wav'), ('target', 'images/pizza.png'), ('d1', 'images/cactus.png'), ('d2', 'images/croissant.png'), ('d3', 'images/sunglasses.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'TC07'), ('condition', 'TC'), ('critical', 'Potato'), ('sentence', 'He put the potato into the'), ('audio', 'audio/tc_potato.wav'), ('target', 'images/electric_fryer.png'), ('d1', 'images/binoculars.png'), ('d2', 'images/turtle.png'), ('d3', 'images/sunflower.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'TC08'), ('condition', 'TC'), ('critical', 'Police'), ('sentence', 'He heard the police and their'), ('audio', 'audio/tc_police.wav'), ('target', 'images/siren.png'), ('d1', 'images/butterfly.png'), ('d2', 'images/vacuum_cleaner.png'), ('d3', 'images/camera.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.23))]), OrderedDict([('item', 'TC09'), ('condition', 'TC'), ('critical', 'Champion'), ('sentence', 'He saw the champion with his'), ('audio', 'audio/tc_champion.wav'), ('target', 'images/medal.png'), ('d1', 'images/padlock.png'), ('d2', 'images/pear.png'), ('d3', 'images/shield.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.75))]), OrderedDict([('item', 'TC10'), ('condition', 'TC'), ('critical', 'Professor'), ('sentence', 'He saw the professor in front of the'), ('audio', 'audio/tc_professor.wav'), ('target', 'images/blackboard.png'), ('d1', 'images/umbrella.png'), ('d2', 'images/oven.png'), ('d3', 'images/alarm_clock.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.59))]), OrderedDict([('item', 'TC11'), ('condition', 'TC'), ('critical', 'Pilot'), ('sentence', 'He met the pilot in the'), ('audio', 'audio/tc_pilot.wav'), ('target', 'images/jet_plane.png'), ('d1', 'images/unicorn.png'), ('d2', 'images/post_office.png'), ('d3', 'images/kiosk.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.59))]), OrderedDict([('item', 'TC12'), ('condition', 'TC'), ('critical', 'Doctor'), ('sentence', 'He saw the doctor holding a'), ('audio', 'audio/tc_doctor.wav'), ('target', 'images/stethoscope.png'), ('d1', 'images/magnet.png'), ('d2', 'images/abacus.png'), ('d3', 'images/hairdryer.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.97))]), OrderedDict([('item', 'TC13'), ('condition', 'TC'), ('critical', 'Corridor'), ('sentence', 'She stood in the corridor next to the'), ('audio', 'audio/tc_corridor.wav'), ('target', 'images/door.png'), ('d1', 'images/kangaroo.png'), ('d2', 'images/airport.png'), ('d3', 'images/toaster.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.13))]), OrderedDict([('item', 'TC14'), ('condition', 'TC'), ('critical', 'Restaurant'), ('sentence', 'She sat in the restaurant and called the'), ('audio', 'audio/tc_restaurant.wav'), ('target', 'images/waiter.png'), ('d1', 'images/peacock.png'), ('d2', 'images/snowman.png'), ('d3', 'images/elephant.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.58))]), OrderedDict([('item', 'TC15'), ('condition', 'TC'), ('critical', 'Captain'), ('sentence', 'She walked across the deck to greet the captain of the'), ('audio', 'audio/tc_captain.wav'), ('target', 'images/ship.png'), ('d1', 'images/house.png'), ('d2', 'images/motorcycle.png'), ('d3', 'images/horse.png'), ('competitor_slot', None), ('audio_dur', np.float64(3.15))]), OrderedDict([('item', 'TC16'), ('condition', 'TC'), ('critical', 'Television'), ('sentence', 'He turned on the television with the'), ('audio', 'audio/tc_television.wav'), ('target', 'images/remote_control.png'), ('d1', 'images/bridge.png'), ('d2', 'images/grapes.png'), ('d3', 'images/flag.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.37))]), OrderedDict([('item', 'TC17'), ('condition', 'TC'), ('critical', 'Ambulance'), ('sentence', 'She followed the ambulance to the'), ('audio', 'audio/tc_ambulance.wav'), ('target', 'images/hospital.png'), ('d1', 'images/crab.png'), ('d2', 'images/plum.png'), ('d3', 'images/rose.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.86))]), OrderedDict([('item', 'TC18'), ('condition', 'TC'), ('critical', 'Museum'), ('sentence', 'They visited the museum to see the old'), ('audio', 'audio/tc_museum.wav'), ('target', 'images/statue.png'), ('d1', 'images/shovel.png'), ('d2', 'images/donkey.png'), ('d3', 'images/button.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.66))]), OrderedDict([('item', 'TC19'), ('condition', 'TC'), ('critical', 'Football'), ('sentence', 'He kicked the football into the'), ('audio', 'audio/tc_football.wav'), ('target', 'images/goal.png'), ('d1', 'images/mailbox.png'), ('d2', 'images/teapot.png'), ('d3', 'images/hedgehog.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.66))]), OrderedDict([('item', 'TC20'), ('condition', 'TC'), ('critical', 'Shampoo'), ('sentence', 'She put the shampoo on her'), ('audio', 'audio/tc_shampoo.wav'), ('target', 'images/hair.png'), ('d1', 'images/kettle.png'), ('d2', 'images/deer.png'), ('d3', 'images/saddle.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.88))]), OrderedDict([('item', 'TC21'), ('condition', 'TC'), ('critical', 'Pyjamas'), ('sentence', 'He wore the pyjamas in his'), ('audio', 'audio/tc_pyjamas.wav'), ('target', 'images/bedroom.png'), ('d1', 'images/goose.png'), ('d2', 'images/map.png'), ('d3', 'images/cloud.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.81))]), OrderedDict([('item', 'TC22'), ('condition', 'TC'), ('critical', 'Panda'), ('sentence', 'She saw the panda eating some'), ('audio', 'audio/tc_panda.wav'), ('target', 'images/bamboo.png'), ('d1', 'images/harmonica.png'), ('d2', 'images/yo_yo.png'), ('d3', 'images/screwdriver.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'TC23'), ('condition', 'TC'), ('critical', 'Ketchup'), ('sentence', 'He put the ketchup on his'), ('audio', 'audio/tc_ketchup.wav'), ('target', 'images/hot_dog.png'), ('d1', 'images/lightning.png'), ('d2', 'images/spider.png'), ('d3', 'images/wheelbarrow.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.55))]), OrderedDict([('item', 'TC24'), ('condition', 'TC'), ('critical', 'Basketball'), ('sentence', 'He threw the basketball into the'), ('audio', 'audio/tc_basketball.wav'), ('target', 'images/hoop.png'), ('d1', 'images/rooster.png'), ('d2', 'images/parachute.png'), ('d3', 'images/daisy.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.37))]), OrderedDict([('item', 'NC01'), ('condition', 'NC'), ('critical', 'Bottle'), ('sentence', 'She put the bottle in the'), ('audio', 'audio/nc_bottle.wav'), ('target', 'images/refrigerator.png'), ('d1', 'images/helicopter.png'), ('d2', 'images/globe.png'), ('d3', 'images/socks.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.51))]), OrderedDict([('item', 'NC02'), ('condition', 'NC'), ('critical', 'Umbrella'), ('sentence', 'She opened the umbrella because of the'), ('audio', 'audio/nc_umbrella.wav'), ('target', 'images/rain.png'), ('d1', 'images/bagel.png'), ('d2', 'images/starfish.png'), ('d3', 'images/coconut.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.29))]), OrderedDict([('item', 'NC03'), ('condition', 'NC'), ('critical', 'Apple'), ('sentence', 'She picked the apple from the'), ('audio', 'audio/nc_apple.wav'), ('target', 'images/tree.png'), ('d1', 'images/lollipop.png'), ('d2', 'images/raincoat.png'), ('d3', 'images/igloo.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.71))]), OrderedDict([('item', 'NC04'), ('condition', 'NC'), ('critical', 'Farmer'), ('sentence', 'She talked to the farmer about his'), ('audio', 'audio/nc_farmer.wav'), ('target', 'images/cow.png'), ('d1', 'images/frisbee.png'), ('d2', 'images/sneakers.png'), ('d3', 'images/trap.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.18))]), OrderedDict([('item', 'NC05'), ('condition', 'NC'), ('critical', 'Ladder'), ('sentence', 'He climbed the ladder to change the'), ('audio', 'audio/nc_ladder.wav'), ('target', 'images/light_bulb.png'), ('d1', 'images/cello.png'), ('d2', 'images/camel.png'), ('d3', 'images/volcano.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'NC06'), ('condition', 'NC'), ('critical', 'Gloves'), ('sentence', 'He wore the gloves to make a'), ('audio', 'audio/nc_gloves.wav'), ('target', 'images/snowball.png'), ('d1', 'images/tent.png'), ('d2', 'images/flashlight.png'), ('d3', 'images/cat.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.09))]), OrderedDict([('item', 'NC07'), ('condition', 'NC'), ('critical', 'Soup'), ('sentence', 'She poured the soup into a'), ('audio', 'audio/nc_soup.wav'), ('target', 'images/bowl.png'), ('d1', 'images/pyramid.png'), ('d2', 'images/helmet.png'), ('d3', 'images/microphone.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.35))]), OrderedDict([('item', 'NC08'), ('condition', 'NC'), ('critical', 'Onion'), ('sentence', 'He chopped the onion for the'), ('audio', 'audio/nc_onion.wav'), ('target', 'images/kebab.png'), ('d1', 'images/bus_stop.png'), ('d2', 'images/hand_dryer.png'), ('d3', 'images/donut.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.66))]), OrderedDict([('item', 'NC09'), ('condition', 'NC'), ('critical', 'Rabbit'), ('sentence', 'She gave the rabbit a fresh'), ('audio', 'audio/nc_rabbit.wav'), ('target', 'images/carrot.png'), ('d1', 'images/balloon.png'), ('d2', 'images/blender.png'), ('d3', 'images/crayons.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.47))]), OrderedDict([('item', 'NC10'), ('condition', 'NC'), ('critical', 'Flower'), ('sentence', 'She placed the flower inside a'), ('audio', 'audio/nc_flower.wav'), ('target', 'images/vase.png'), ('d1', 'images/ukulele.png'), ('d2', 'images/mouse.png'), ('d3', 'images/sofa.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'NC11'), ('condition', 'NC'), ('critical', 'Milk'), ('sentence', 'She drank the milk with some'), ('audio', 'audio/nc_milk.wav'), ('target', 'images/cookies.png'), ('d1', 'images/ruler.png'), ('d2', 'images/usb_flash_drive.png'), ('d3', 'images/swimsuit.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.21))]), OrderedDict([('item', 'NC12'), ('condition', 'NC'), ('critical', 'Book'), ('sentence', 'She put the book on a'), ('audio', 'audio/nc_book.wav'), ('target', 'images/shelf.png'), ('d1', 'images/jellyfish.png'), ('d2', 'images/comb.png'), ('d3', 'images/soap.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'NC13'), ('condition', 'NC'), ('critical', 'Nurse'), ('sentence', 'She saw the nurse holding a'), ('audio', 'audio/nc_nurse.wav'), ('target', 'images/syringe.png'), ('d1', 'images/walrus.png'), ('d2', 'images/banjo.png'), ('d3', 'images/cabbage.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.79))]), OrderedDict([('item', 'NC14'), ('condition', 'NC'), ('critical', 'Firefighter'), ('sentence', 'He saw the firefighter with his'), ('audio', 'audio/nc_firefighter.wav'), ('target', 'images/hose.png'), ('d1', 'images/monkey.png'), ('d2', 'images/zipper.png'), ('d3', 'images/popcorn.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.34))]), OrderedDict([('item', 'NC15'), ('condition', 'NC'), ('critical', 'Squirrel'), ('sentence', 'She saw the squirrel eating some'), ('audio', 'audio/nc_squirrel.wav'), ('target', 'images/nuts.png'), ('d1', 'images/dustbin.png'), ('d2', 'images/fan.png'), ('d3', 'images/pine_tree.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.1))]), OrderedDict([('item', 'NC16'), ('condition', 'NC'), ('critical', 'Plane'), ('sentence', 'She looked at the plane and its'), ('audio', 'audio/nc_plane.wav'), ('target', 'images/wings.png'), ('d1', 'images/cucumber.png'), ('d2', 'images/mask.png'), ('d3', 'images/raccoon.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.35))]), OrderedDict([('item', 'NC17'), ('condition', 'NC'), ('critical', 'Garden'), ('sentence', 'She worked in the garden with a'), ('audio', 'audio/nc_garden.wav'), ('target', 'images/rake.png'), ('d1', 'images/llama.png'), ('d2', 'images/whistle.png'), ('d3', 'images/rhino.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.01))]), OrderedDict([('item', 'NC18'), ('condition', 'NC'), ('critical', 'Egg'), ('sentence', 'She broke the egg into a'), ('audio', 'audio/nc_egg.wav'), ('target', 'images/pan.png'), ('d1', 'images/ant.png'), ('d2', 'images/flute.png'), ('d3', 'images/skunk.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.13))]), OrderedDict([('item', 'NC19'), ('condition', 'NC'), ('critical', 'Bird'), ('sentence', 'She saw the bird sitting in its'), ('audio', 'audio/nc_bird.wav'), ('target', 'images/nest.png'), ('d1', 'images/covered_wagon.png'), ('d2', 'images/radish.png'), ('d3', 'images/muffin.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.08))]), OrderedDict([('item', 'NC20'), ('condition', 'NC'), ('critical', 'Forest'), ('sentence', 'They walked through the forest and saw a'), ('audio', 'audio/nc_forest.wav'), ('target', 'images/wolf.png'), ('d1', 'images/sled.png'), ('d2', 'images/jar.png'), ('d3', 'images/surfboard.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.8))]), OrderedDict([('item', 'NC21'), ('condition', 'NC'), ('critical', 'Butcher'), ('sentence', 'She saw the butcher cutting the'), ('audio', 'audio/nc_butcher.wav'), ('target', 'images/shank.png'), ('d1', 'images/caterpillar.png'), ('d2', 'images/crown.png'), ('d3', 'images/hippo.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.48))]), OrderedDict([('item', 'NC22'), ('condition', 'NC'), ('critical', 'Cave'), ('sentence', 'He looked inside the cave and found a'), ('audio', 'audio/nc_cave.wav'), ('target', 'images/bat.png'), ('d1', 'images/tricycle.png'), ('d2', 'images/doghouse.png'), ('d3', 'images/paperclip.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.81))]), OrderedDict([('item', 'NC23'), ('condition', 'NC'), ('critical', 'Mirror'), ('sentence', 'She looked into the mirror and put on her'), ('audio', 'audio/nc_mirror.wav'), ('target', 'images/lipstick.png'), ('d1', 'images/whale.png'), ('d2', 'images/gorilla.png'), ('d3', 'images/stillson_wrench.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.74))]), OrderedDict([('item', 'NC24'), ('condition', 'NC'), ('critical', 'Towel'), ('sentence', 'She hung the towel next to the'), ('audio', 'audio/nc_towel.wav'), ('target', 'images/shower.png'), ('d1', 'images/gong.png'), ('d2', 'images/dominos.png'), ('d3', 'images/marbles.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.0))]), OrderedDict([('item', 'FC01'), ('condition', 'FC'), ('critical', 'Pasta'), ('sentence', 'The waiter served the pasta with some'), ('audio', 'audio/fc_pasta.wav'), ('target', 'images/sauce.png'), ('d1', 'images/candles.png'), ('d2', 'images/teddy_bear.png'), ('d3', 'images/skateboard.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.56))]), OrderedDict([('item', 'FC02'), ('condition', 'FC'), ('critical', 'Fabric'), ('sentence', 'The fabric was made of'), ('audio', 'audio/fc_fabric.wav'), ('target', 'images/cotton.png'), ('d1', 'images/brick.png'), ('d2', 'images/corn.png'), ('d3', 'images/pineapple.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.57))]), OrderedDict([('item', 'FC03'), ('condition', 'FC'), ('critical', 'Closet'), ('sentence', 'He cleaned the closet with a'), ('audio', 'audio/fc_closet.wav'), ('target', 'images/cleaning_cloth.png'), ('d1', 'images/toilet_brush.png'), ('d2', 'images/door_handle.png'), ('d3', 'images/shoe.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.74))]), OrderedDict([('item', 'FC04'), ('condition', 'FC'), ('critical', 'Axe'), ('sentence', 'He put the axe next to the'), ('audio', 'audio/fc_axe.wav'), ('target', 'images/logs.png'), ('d1', 'images/wheel.png'), ('d2', 'images/beach.png'), ('d3', 'images/microwave.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.73))]), OrderedDict([('item', 'FC05'), ('condition', 'FC'), ('critical', 'Box'), ('sentence', 'The worker sealed the box with a'), ('audio', 'audio/fc_box.wav'), ('target', 'images/tape.png'), ('d1', 'images/gloves.png'), ('d2', 'images/hourglass.png'), ('d3', 'images/parrot.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.34))]), OrderedDict([('item', 'FC06'), ('condition', 'FC'), ('critical', 'Sandal'), ('sentence', 'He secured the sandal with its'), ('audio', 'audio/fc_sandal.wav'), ('target', 'images/strap.png'), ('d1', 'images/anchor.png'), ('d2', 'images/flamingo.png'), ('d3', 'images/heater.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.14))]), OrderedDict([('item', 'FC07'), ('condition', 'FC'), ('critical', 'Dish'), ('sentence', 'She cleaned the dish with a soft'), ('audio', 'audio/fc_dish.wav'), ('target', 'images/sponge.png'), ('d1', 'images/toothbrush.png'), ('d2', 'images/eraser.png'), ('d3', 'images/paintbrush.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.06))]), OrderedDict([('item', 'FC08'), ('condition', 'FC'), ('critical', 'Pill'), ('sentence', 'She put the pill into her'), ('audio', 'audio/fc_pill.wav'), ('target', 'images/mouth.png'), ('d1', 'images/robot.png'), ('d2', 'images/flower.png'), ('d3', 'images/brush.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.6))]), OrderedDict([('item', 'FC09'), ('condition', 'FC'), ('critical', 'Fish'), ('sentence', 'She put the fish into the'), ('audio', 'audio/fc_fish.wav'), ('target', 'images/aquarium.png'), ('d1', 'images/socket.png'), ('d2', 'images/coffee_grinder.png'), ('d3', 'images/iron.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.86))]), OrderedDict([('item', 'FC10'), ('condition', 'FC'), ('critical', 'Leaf'), ('sentence', 'The leaf floated in the'), ('audio', 'audio/fc_leaf.wav'), ('target', 'images/pond.png'), ('d1', 'images/bathtub.png'), ('d2', 'images/pillow.png'), ('d3', 'images/owl.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.29))]), OrderedDict([('item', 'FC11'), ('condition', 'FC'), ('critical', 'Bay'), ('sentence', 'The bay protected the small'), ('audio', 'audio/fc_bay.wav'), ('target', 'images/sailboat.png'), ('d1', 'images/child.png'), ('d2', 'images/hammer.png'), ('d3', 'images/compass.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.1))]), OrderedDict([('item', 'FC12'), ('condition', 'FC'), ('critical', 'Bell'), ('sentence', 'She wrapped the bell with a'), ('audio', 'audio/fc_bell.wav'), ('target', 'images/ribbon.png'), ('d1', 'images/belt.png'), ('d2', 'images/book.png'), ('d3', 'images/pencil_sharpener.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.96))]), OrderedDict([('item', 'FC13'), ('condition', 'FC'), ('critical', 'Band'), ('sentence', 'The band was on the'), ('audio', 'audio/fc_band.wav'), ('target', 'images/stage.png'), ('d1', 'images/package.png'), ('d2', 'images/tractor.png'), ('d3', 'images/snail.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.32))]), OrderedDict([('item', 'FC14'), ('condition', 'FC'), ('critical', 'Car'), ('sentence', 'The car caused an'), ('audio', 'audio/fc_car.wav'), ('target', 'images/accident.png'), ('d1', 'images/avalanche.png'), ('d2', 'images/cherry.png'), ('d3', 'images/saxophone.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.54))]), OrderedDict([('item', 'FC15'), ('condition', 'FC'), ('critical', 'Dam'), ('sentence', 'They looked at the dam and the big'), ('audio', 'audio/fc_dam.wav'), ('target', 'images/lake.png'), ('d1', 'images/chimney.png'), ('d2', 'images/strawberry.png'), ('d3', 'images/hamburger.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.9))]), OrderedDict([('item', 'FC16'), ('condition', 'FC'), ('critical', 'Eye'), ('sentence', 'She looked at the eye through a'), ('audio', 'audio/fc_eye.wav'), ('target', 'images/magnifying_glass.png'), ('d1', 'images/telescope.png'), ('d2', 'images/pepper.png'), ('d3', 'images/banana.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.15))]), OrderedDict([('item', 'FC17'), ('condition', 'FC'), ('critical', 'Kayak'), ('sentence', 'He carried the kayak down to the'), ('audio', 'audio/fc_kayak.wav'), ('target', 'images/river.png'), ('d1', 'images/ski_run.png'), ('d2', 'images/sandwich.png'), ('d3', 'images/bee.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.26))]), OrderedDict([('item', 'FC18'), ('condition', 'FC'), ('critical', 'Lamb'), ('sentence', 'She saw the lamb next to the'), ('audio', 'audio/fc_lamb.wav'), ('target', 'images/sheep.png'), ('d1', 'images/desk.png'), ('d2', 'images/calculator.png'), ('d3', 'images/rocket.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'FC19'), ('condition', 'FC'), ('critical', 'Harp'), ('sentence', 'He read about the history of the harp and the'), ('audio', 'audio/fc_harp.wav'), ('target', 'images/piano.png'), ('d1', 'images/tank.png'), ('d2', 'images/spinach.png'), ('d3', 'images/smartwatch.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.33))]), OrderedDict([('item', 'FC20'), ('condition', 'FC'), ('critical', 'Apartment'), ('sentence', 'She looked at the apartment with its'), ('audio', 'audio/fc_apartment.wav'), ('target', 'images/kitchen.png'), ('d1', 'images/roof.png'), ('d2', 'images/christmas_tree.png'), ('d3', 'images/lighthouse.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.98))]), OrderedDict([('item', 'FC21'), ('condition', 'FC'), ('critical', 'College'), ('sentence', 'She saw the college students on the'), ('audio', 'audio/fc_college.wav'), ('target', 'images/lawn.png'), ('d1', 'images/seesaw.png'), ('d2', 'images/feather.png'), ('d3', 'images/broom.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.47))]), OrderedDict([('item', 'FC22'), ('condition', 'FC'), ('critical', 'Laugh'), ('sentence', 'She drew the laugh with a big'), ('audio', 'audio/fc_laugh.wav'), ('target', 'images/smile.png'), ('d1', 'images/speech_bubble.png'), ('d2', 'images/dustpan.png'), ('d3', 'images/pinecone.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.83))]), OrderedDict([('item', 'FC23'), ('condition', 'FC'), ('critical', 'Mama'), ('sentence', 'The baby looked for her mama and her'), ('audio', 'audio/fc_mama.wav'), ('target', 'images/father.png'), ('d1', 'images/spoon.png'), ('d2', 'images/pirate.png'), ('d3', 'images/tulip.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.82))]), OrderedDict([('item', 'FC24'), ('condition', 'FC'), ('critical', 'Hay'), ('sentence', 'He looked at the hay in the'), ('audio', 'audio/fc_hay.wav'), ('target', 'images/barn.png'), ('d1', 'images/raise_a_hand.png'), ('d2', 'images/cupcake.png'), ('d3', 'images/lobster.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.97))])]" valType="str"/>
+      <Param name="conditions" updates="None" val="[OrderedDict([('item', 'TC01'), ('condition', 'TC'), ('critical', 'Taxi'), ('sentence', 'She looked at the taxi and its'), ('audio', 'audio/tc_taxi.wav'), ('target', 'images/driver.png'), ('d1', 'images/sewing_machine.png'), ('d2', 'images/cement_mixer.png'), ('d3', 'images/puzzle.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.63))]), OrderedDict([('item', 'TC02'), ('condition', 'TC'), ('critical', 'Train'), ('sentence', 'She waited for the train on the'), ('audio', 'audio/tc_train.wav'), ('target', 'images/train_station.png'), ('d1', 'images/necklace.png'), ('d2', 'images/squirrel.png'), ('d3', 'images/tea.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.98))]), OrderedDict([('item', 'TC03'), ('condition', 'TC'), ('critical', 'Hotel'), ('sentence', 'He went into the hotel and walked to the'), ('audio', 'audio/tc_hotel.wav'), ('target', 'images/reception.png'), ('d1', 'images/oyster.png'), ('d2', 'images/shark.png'), ('d3', 'images/kindergarten.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.84))]), OrderedDict([('item', 'TC04'), ('condition', 'TC'), ('critical', 'Uniform'), ('sentence', 'She washed the uniform in a'), ('audio', 'audio/tc_uniform.wav'), ('target', 'images/washing_machine.png'), ('d1', 'images/dartboard.png'), ('d2', 'images/ice_bag.png'), ('d3', 'images/stapler.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.11))]), OrderedDict([('item', 'TC05'), ('condition', 'TC'), ('critical', 'Coffee'), ('sentence', 'She put the coffee into a'), ('audio', 'audio/tc_coffee.wav'), ('target', 'images/mug.png'), ('d1', 'images/lamp.png'), ('d2', 'images/ladybug.png'), ('d3', 'images/bicycle.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.04))]), OrderedDict([('item', 'TC06'), ('condition', 'TC'), ('critical', 'Tomato'), ('sentence', 'She put the tomato on her'), ('audio', 'audio/tc_tomato.wav'), ('target', 'images/pizza.png'), ('d1', 'images/cactus.png'), ('d2', 'images/croissant.png'), ('d3', 'images/sunglasses.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'TC07'), ('condition', 'TC'), ('critical', 'Potato'), ('sentence', 'He put the potato into the'), ('audio', 'audio/tc_potato.wav'), ('target', 'images/electric_fryer.png'), ('d1', 'images/binoculars.png'), ('d2', 'images/turtle.png'), ('d3', 'images/sunflower.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'TC08'), ('condition', 'TC'), ('critical', 'Police'), ('sentence', 'He heard the police and their'), ('audio', 'audio/tc_police.wav'), ('target', 'images/siren.png'), ('d1', 'images/butterfly.png'), ('d2', 'images/vacuum_cleaner.png'), ('d3', 'images/camera.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.23))]), OrderedDict([('item', 'TC10'), ('condition', 'TC'), ('critical', 'Professor'), ('sentence', 'He saw the professor in front of the'), ('audio', 'audio/tc_professor.wav'), ('target', 'images/blackboard.png'), ('d1', 'images/umbrella.png'), ('d2', 'images/oven.png'), ('d3', 'images/alarm_clock.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.59))]), OrderedDict([('item', 'TC11'), ('condition', 'TC'), ('critical', 'Pilot'), ('sentence', 'He met the pilot in the'), ('audio', 'audio/tc_pilot.wav'), ('target', 'images/jet_plane.png'), ('d1', 'images/unicorn.png'), ('d2', 'images/post_office.png'), ('d3', 'images/kiosk.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.59))]), OrderedDict([('item', 'TC12'), ('condition', 'TC'), ('critical', 'Doctor'), ('sentence', 'He saw the doctor holding a'), ('audio', 'audio/tc_doctor.wav'), ('target', 'images/stethoscope.png'), ('d1', 'images/magnet.png'), ('d2', 'images/abacus.png'), ('d3', 'images/hairdryer.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.97))]), OrderedDict([('item', 'TC13'), ('condition', 'TC'), ('critical', 'Corridor'), ('sentence', 'She stood in the corridor next to the'), ('audio', 'audio/tc_corridor.wav'), ('target', 'images/door.png'), ('d1', 'images/kangaroo.png'), ('d2', 'images/airport.png'), ('d3', 'images/toaster.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.13))]), OrderedDict([('item', 'TC15'), ('condition', 'TC'), ('critical', 'Captain'), ('sentence', 'She walked across the deck to greet the captain of the'), ('audio', 'audio/tc_captain.wav'), ('target', 'images/ship.png'), ('d1', 'images/house.png'), ('d2', 'images/motorcycle.png'), ('d3', 'images/horse.png'), ('competitor_slot', None), ('audio_dur', np.float64(3.15))]), OrderedDict([('item', 'TC17'), ('condition', 'TC'), ('critical', 'Ambulance'), ('sentence', 'She followed the ambulance to the'), ('audio', 'audio/tc_ambulance.wav'), ('target', 'images/hospital.png'), ('d1', 'images/crab.png'), ('d2', 'images/plum.png'), ('d3', 'images/rose.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.86))]), OrderedDict([('item', 'TC19'), ('condition', 'TC'), ('critical', 'Football'), ('sentence', 'He kicked the football into the'), ('audio', 'audio/tc_football.wav'), ('target', 'images/goal.png'), ('d1', 'images/mailbox.png'), ('d2', 'images/teapot.png'), ('d3', 'images/hedgehog.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.66))]), OrderedDict([('item', 'TC20'), ('condition', 'TC'), ('critical', 'Shampoo'), ('sentence', 'She put the shampoo on her'), ('audio', 'audio/tc_shampoo.wav'), ('target', 'images/hair.png'), ('d1', 'images/kettle.png'), ('d2', 'images/deer.png'), ('d3', 'images/saddle.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.88))]), OrderedDict([('item', 'TC22'), ('condition', 'TC'), ('critical', 'Panda'), ('sentence', 'She saw the panda eating some'), ('audio', 'audio/tc_panda.wav'), ('target', 'images/bamboo.png'), ('d1', 'images/harmonica.png'), ('d2', 'images/yo_yo.png'), ('d3', 'images/screwdriver.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'TC23'), ('condition', 'TC'), ('critical', 'Ketchup'), ('sentence', 'He put the ketchup on his'), ('audio', 'audio/tc_ketchup.wav'), ('target', 'images/hot_dog.png'), ('d1', 'images/lightning.png'), ('d2', 'images/spider.png'), ('d3', 'images/wheelbarrow.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.55))]), OrderedDict([('item', 'TC24'), ('condition', 'TC'), ('critical', 'Basketball'), ('sentence', 'He threw the basketball into the'), ('audio', 'audio/tc_basketball.wav'), ('target', 'images/hoop.png'), ('d1', 'images/rooster.png'), ('d2', 'images/parachute.png'), ('d3', 'images/daisy.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.37))]), OrderedDict([('item', 'NC01'), ('condition', 'NC'), ('critical', 'Bottle'), ('sentence', 'She put the bottle in the'), ('audio', 'audio/nc_bottle.wav'), ('target', 'images/refrigerator.png'), ('d1', 'images/helicopter.png'), ('d2', 'images/globe.png'), ('d3', 'images/socks.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.51))]), OrderedDict([('item', 'NC03'), ('condition', 'NC'), ('critical', 'Apple'), ('sentence', 'She picked the apple from the'), ('audio', 'audio/nc_apple.wav'), ('target', 'images/tree.png'), ('d1', 'images/lollipop.png'), ('d2', 'images/raincoat.png'), ('d3', 'images/igloo.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.71))]), OrderedDict([('item', 'NC04'), ('condition', 'NC'), ('critical', 'Farmer'), ('sentence', 'She talked to the farmer about his'), ('audio', 'audio/nc_farmer.wav'), ('target', 'images/cow.png'), ('d1', 'images/frisbee.png'), ('d2', 'images/sneakers.png'), ('d3', 'images/trap.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.18))]), OrderedDict([('item', 'NC05'), ('condition', 'NC'), ('critical', 'Ladder'), ('sentence', 'He climbed the ladder to change the'), ('audio', 'audio/nc_ladder.wav'), ('target', 'images/light_bulb.png'), ('d1', 'images/cello.png'), ('d2', 'images/camel.png'), ('d3', 'images/volcano.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'NC06'), ('condition', 'NC'), ('critical', 'Gloves'), ('sentence', 'He wore the gloves to make a'), ('audio', 'audio/nc_gloves.wav'), ('target', 'images/snowball.png'), ('d1', 'images/tent.png'), ('d2', 'images/flashlight.png'), ('d3', 'images/cat.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.09))]), OrderedDict([('item', 'NC07'), ('condition', 'NC'), ('critical', 'Soup'), ('sentence', 'She poured the soup into a'), ('audio', 'audio/nc_soup.wav'), ('target', 'images/bowl.png'), ('d1', 'images/pyramid.png'), ('d2', 'images/helmet.png'), ('d3', 'images/microphone.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.35))]), OrderedDict([('item', 'NC09'), ('condition', 'NC'), ('critical', 'Rabbit'), ('sentence', 'She gave the rabbit a fresh'), ('audio', 'audio/nc_rabbit.wav'), ('target', 'images/carrot.png'), ('d1', 'images/balloon.png'), ('d2', 'images/blender.png'), ('d3', 'images/crayons.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.47))]), OrderedDict([('item', 'NC10'), ('condition', 'NC'), ('critical', 'Flower'), ('sentence', 'She placed the flower inside a'), ('audio', 'audio/nc_flower.wav'), ('target', 'images/vase.png'), ('d1', 'images/ukulele.png'), ('d2', 'images/mouse.png'), ('d3', 'images/sofa.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.43))]), OrderedDict([('item', 'NC11'), ('condition', 'NC'), ('critical', 'Milk'), ('sentence', 'She drank the milk with some'), ('audio', 'audio/nc_milk.wav'), ('target', 'images/cookies.png'), ('d1', 'images/ruler.png'), ('d2', 'images/usb_flash_drive.png'), ('d3', 'images/swimsuit.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.21))]), OrderedDict([('item', 'NC12'), ('condition', 'NC'), ('critical', 'Book'), ('sentence', 'She put the book on a'), ('audio', 'audio/nc_book.wav'), ('target', 'images/shelf.png'), ('d1', 'images/jellyfish.png'), ('d2', 'images/comb.png'), ('d3', 'images/soap.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'NC13'), ('condition', 'NC'), ('critical', 'Nurse'), ('sentence', 'She saw the nurse holding a'), ('audio', 'audio/nc_nurse.wav'), ('target', 'images/syringe.png'), ('d1', 'images/walrus.png'), ('d2', 'images/banjo.png'), ('d3', 'images/cabbage.png'), ('competitor_slot', None), ('audio_dur', np.float64(1.79))]), OrderedDict([('item', 'NC16'), ('condition', 'NC'), ('critical', 'Plane'), ('sentence', 'She looked at the plane and its'), ('audio', 'audio/nc_plane.wav'), ('target', 'images/wings.png'), ('d1', 'images/cucumber.png'), ('d2', 'images/mask.png'), ('d3', 'images/raccoon.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.35))]), OrderedDict([('item', 'NC17'), ('condition', 'NC'), ('critical', 'Garden'), ('sentence', 'She worked in the garden with a'), ('audio', 'audio/nc_garden.wav'), ('target', 'images/rake.png'), ('d1', 'images/llama.png'), ('d2', 'images/whistle.png'), ('d3', 'images/rhino.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.01))]), OrderedDict([('item', 'NC18'), ('condition', 'NC'), ('critical', 'Egg'), ('sentence', 'She broke the egg into a'), ('audio', 'audio/nc_egg.wav'), ('target', 'images/pan.png'), ('d1', 'images/ant.png'), ('d2', 'images/flute.png'), ('d3', 'images/skunk.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.13))]), OrderedDict([('item', 'NC19'), ('condition', 'NC'), ('critical', 'Bird'), ('sentence', 'She saw the bird sitting in its'), ('audio', 'audio/nc_bird.wav'), ('target', 'images/nest.png'), ('d1', 'images/covered_wagon.png'), ('d2', 'images/radish.png'), ('d3', 'images/muffin.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.08))]), OrderedDict([('item', 'NC20'), ('condition', 'NC'), ('critical', 'Forest'), ('sentence', 'They walked through the forest and saw a'), ('audio', 'audio/nc_forest.wav'), ('target', 'images/wolf.png'), ('d1', 'images/sled.png'), ('d2', 'images/jar.png'), ('d3', 'images/surfboard.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.8))]), OrderedDict([('item', 'NC22'), ('condition', 'NC'), ('critical', 'Cave'), ('sentence', 'He looked inside the cave and found a'), ('audio', 'audio/nc_cave.wav'), ('target', 'images/bat.png'), ('d1', 'images/tricycle.png'), ('d2', 'images/doghouse.png'), ('d3', 'images/paperclip.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.81))]), OrderedDict([('item', 'NC23'), ('condition', 'NC'), ('critical', 'Mirror'), ('sentence', 'She looked into the mirror and put on her'), ('audio', 'audio/nc_mirror.wav'), ('target', 'images/lipstick.png'), ('d1', 'images/whale.png'), ('d2', 'images/gorilla.png'), ('d3', 'images/stillson_wrench.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.74))]), OrderedDict([('item', 'NC24'), ('condition', 'NC'), ('critical', 'Towel'), ('sentence', 'She hung the towel next to the'), ('audio', 'audio/nc_towel.wav'), ('target', 'images/shower.png'), ('d1', 'images/gong.png'), ('d2', 'images/dominos.png'), ('d3', 'images/marbles.png'), ('competitor_slot', None), ('audio_dur', np.float64(2.0))]), OrderedDict([('item', 'FC01'), ('condition', 'FC'), ('critical', 'Pasta'), ('sentence', 'The waiter served the pasta with some'), ('audio', 'audio/fc_pasta.wav'), ('target', 'images/sauce.png'), ('d1', 'images/candles.png'), ('d2', 'images/teddy_bear.png'), ('d3', 'images/skateboard.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.56))]), OrderedDict([('item', 'FC02'), ('condition', 'FC'), ('critical', 'Fabric'), ('sentence', 'The fabric was made of'), ('audio', 'audio/fc_fabric.wav'), ('target', 'images/cotton.png'), ('d1', 'images/brick.png'), ('d2', 'images/corn.png'), ('d3', 'images/pineapple.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.57))]), OrderedDict([('item', 'FC03'), ('condition', 'FC'), ('critical', 'Closet'), ('sentence', 'He cleaned the closet with a'), ('audio', 'audio/fc_closet.wav'), ('target', 'images/cleaning_cloth.png'), ('d1', 'images/toilet_brush.png'), ('d2', 'images/door_handle.png'), ('d3', 'images/shoe.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.74))]), OrderedDict([('item', 'FC04'), ('condition', 'FC'), ('critical', 'Axe'), ('sentence', 'He put the axe next to the'), ('audio', 'audio/fc_axe.wav'), ('target', 'images/logs.png'), ('d1', 'images/wheel.png'), ('d2', 'images/beach.png'), ('d3', 'images/microwave.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.73))]), OrderedDict([('item', 'FC05'), ('condition', 'FC'), ('critical', 'Box'), ('sentence', 'The worker sealed the box with a'), ('audio', 'audio/fc_box.wav'), ('target', 'images/tape.png'), ('d1', 'images/gloves.png'), ('d2', 'images/hourglass.png'), ('d3', 'images/parrot.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.34))]), OrderedDict([('item', 'FC07'), ('condition', 'FC'), ('critical', 'Dish'), ('sentence', 'She cleaned the dish with a soft'), ('audio', 'audio/fc_dish.wav'), ('target', 'images/sponge.png'), ('d1', 'images/toothbrush.png'), ('d2', 'images/eraser.png'), ('d3', 'images/paintbrush.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.06))]), OrderedDict([('item', 'FC08'), ('condition', 'FC'), ('critical', 'Pill'), ('sentence', 'She put the pill into her'), ('audio', 'audio/fc_pill.wav'), ('target', 'images/mouth.png'), ('d1', 'images/robot.png'), ('d2', 'images/flower.png'), ('d3', 'images/brush.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.6))]), OrderedDict([('item', 'FC09'), ('condition', 'FC'), ('critical', 'Fish'), ('sentence', 'She put the fish into the'), ('audio', 'audio/fc_fish.wav'), ('target', 'images/aquarium.png'), ('d1', 'images/socket.png'), ('d2', 'images/coffee_grinder.png'), ('d3', 'images/iron.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.86))]), OrderedDict([('item', 'FC10'), ('condition', 'FC'), ('critical', 'Leaf'), ('sentence', 'The leaf floated in the'), ('audio', 'audio/fc_leaf.wav'), ('target', 'images/pond.png'), ('d1', 'images/bathtub.png'), ('d2', 'images/pillow.png'), ('d3', 'images/owl.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.29))]), OrderedDict([('item', 'FC11'), ('condition', 'FC'), ('critical', 'Bay'), ('sentence', 'The bay protected the small'), ('audio', 'audio/fc_bay.wav'), ('target', 'images/sailboat.png'), ('d1', 'images/child.png'), ('d2', 'images/hammer.png'), ('d3', 'images/compass.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.1))]), OrderedDict([('item', 'FC12'), ('condition', 'FC'), ('critical', 'Bell'), ('sentence', 'She wrapped the bell with a'), ('audio', 'audio/fc_bell.wav'), ('target', 'images/ribbon.png'), ('d1', 'images/belt.png'), ('d2', 'images/book.png'), ('d3', 'images/pencil_sharpener.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.96))]), OrderedDict([('item', 'FC13'), ('condition', 'FC'), ('critical', 'Band'), ('sentence', 'The band was on the'), ('audio', 'audio/fc_band.wav'), ('target', 'images/stage.png'), ('d1', 'images/package.png'), ('d2', 'images/tractor.png'), ('d3', 'images/snail.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.32))]), OrderedDict([('item', 'FC14'), ('condition', 'FC'), ('critical', 'Car'), ('sentence', 'The car caused an'), ('audio', 'audio/fc_car.wav'), ('target', 'images/accident.png'), ('d1', 'images/avalanche.png'), ('d2', 'images/cherry.png'), ('d3', 'images/saxophone.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.54))]), OrderedDict([('item', 'FC15'), ('condition', 'FC'), ('critical', 'Dam'), ('sentence', 'They looked at the dam and the big'), ('audio', 'audio/fc_dam.wav'), ('target', 'images/lake.png'), ('d1', 'images/chimney.png'), ('d2', 'images/strawberry.png'), ('d3', 'images/hamburger.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.9))]), OrderedDict([('item', 'FC16'), ('condition', 'FC'), ('critical', 'Eye'), ('sentence', 'She looked at the eye through a'), ('audio', 'audio/fc_eye.wav'), ('target', 'images/magnifying_glass.png'), ('d1', 'images/telescope.png'), ('d2', 'images/pepper.png'), ('d3', 'images/banana.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.15))]), OrderedDict([('item', 'FC17'), ('condition', 'FC'), ('critical', 'Kayak'), ('sentence', 'He carried the kayak down to the'), ('audio', 'audio/fc_kayak.wav'), ('target', 'images/river.png'), ('d1', 'images/ski_run.png'), ('d2', 'images/sandwich.png'), ('d3', 'images/bee.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.26))]), OrderedDict([('item', 'FC18'), ('condition', 'FC'), ('critical', 'Lamb'), ('sentence', 'She saw the lamb next to the'), ('audio', 'audio/fc_lamb.wav'), ('target', 'images/sheep.png'), ('d1', 'images/desk.png'), ('d2', 'images/calculator.png'), ('d3', 'images/rocket.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(1.68))]), OrderedDict([('item', 'FC19'), ('condition', 'FC'), ('critical', 'Harp'), ('sentence', 'He read about the history of the harp and the'), ('audio', 'audio/fc_harp.wav'), ('target', 'images/piano.png'), ('d1', 'images/tank.png'), ('d2', 'images/spinach.png'), ('d3', 'images/smartwatch.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.33))]), OrderedDict([('item', 'FC23'), ('condition', 'FC'), ('critical', 'Mama'), ('sentence', 'The baby looked for her mama and her'), ('audio', 'audio/fc_mama.wav'), ('target', 'images/father.png'), ('d1', 'images/spoon.png'), ('d2', 'images/pirate.png'), ('d3', 'images/tulip.png'), ('competitor_slot', 'd1'), ('audio_dur', np.float64(2.82))])]" valType="str"/>
       <Param name="conditionsFile" updates="None" val="main.csv" valType="file"/>
       <Param name="endPoints" updates="None" val="[0, 1]" valType="code"/>
       <Param name="isTrials" updates="None" val="True" valType="bool"/>
@@ -1656,7 +1885,7 @@
     <Routine name="tr_instr"/>
     <LoopInitiator loopType="TrialHandler" name="tr_loop">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
-      <Param name="conditions" updates="None" val="[OrderedDict([('item', 'TC01'), ('condition', 'TC'), ('word', 'taxi')]), OrderedDict([('item', 'TC02'), ('condition', 'TC'), ('word', 'train')]), OrderedDict([('item', 'TC03'), ('condition', 'TC'), ('word', 'hotel')]), OrderedDict([('item', 'TC04'), ('condition', 'TC'), ('word', 'uniform')]), OrderedDict([('item', 'TC05'), ('condition', 'TC'), ('word', 'coffee')]), OrderedDict([('item', 'TC06'), ('condition', 'TC'), ('word', 'tomato')]), OrderedDict([('item', 'TC07'), ('condition', 'TC'), ('word', 'potato')]), OrderedDict([('item', 'TC08'), ('condition', 'TC'), ('word', 'police')]), OrderedDict([('item', 'TC09'), ('condition', 'TC'), ('word', 'champion')]), OrderedDict([('item', 'TC10'), ('condition', 'TC'), ('word', 'professor')]), OrderedDict([('item', 'TC11'), ('condition', 'TC'), ('word', 'pilot')]), OrderedDict([('item', 'TC12'), ('condition', 'TC'), ('word', 'doctor')]), OrderedDict([('item', 'TC13'), ('condition', 'TC'), ('word', 'corridor')]), OrderedDict([('item', 'TC14'), ('condition', 'TC'), ('word', 'restaurant')]), OrderedDict([('item', 'TC15'), ('condition', 'TC'), ('word', 'captain')]), OrderedDict([('item', 'TC16'), ('condition', 'TC'), ('word', 'television')]), OrderedDict([('item', 'TC17'), ('condition', 'TC'), ('word', 'ambulance')]), OrderedDict([('item', 'TC18'), ('condition', 'TC'), ('word', 'museum')]), OrderedDict([('item', 'TC19'), ('condition', 'TC'), ('word', 'football')]), OrderedDict([('item', 'TC20'), ('condition', 'TC'), ('word', 'shampoo')]), OrderedDict([('item', 'TC21'), ('condition', 'TC'), ('word', 'pyjamas')]), OrderedDict([('item', 'TC22'), ('condition', 'TC'), ('word', 'panda')]), OrderedDict([('item', 'TC23'), ('condition', 'TC'), ('word', 'ketchup')]), OrderedDict([('item', 'TC24'), ('condition', 'TC'), ('word', 'basketball')]), OrderedDict([('item', 'NC01'), ('condition', 'NC'), ('word', 'bottle')]), OrderedDict([('item', 'NC02'), ('condition', 'NC'), ('word', 'umbrella')]), OrderedDict([('item', 'NC03'), ('condition', 'NC'), ('word', 'apple')]), OrderedDict([('item', 'NC04'), ('condition', 'NC'), ('word', 'farmer')]), OrderedDict([('item', 'NC05'), ('condition', 'NC'), ('word', 'ladder')]), OrderedDict([('item', 'NC06'), ('condition', 'NC'), ('word', 'gloves')]), OrderedDict([('item', 'NC07'), ('condition', 'NC'), ('word', 'soup')]), OrderedDict([('item', 'NC08'), ('condition', 'NC'), ('word', 'onion')]), OrderedDict([('item', 'NC09'), ('condition', 'NC'), ('word', 'rabbit')]), OrderedDict([('item', 'NC10'), ('condition', 'NC'), ('word', 'flower')]), OrderedDict([('item', 'NC11'), ('condition', 'NC'), ('word', 'milk')]), OrderedDict([('item', 'NC12'), ('condition', 'NC'), ('word', 'book')]), OrderedDict([('item', 'NC13'), ('condition', 'NC'), ('word', 'nurse')]), OrderedDict([('item', 'NC14'), ('condition', 'NC'), ('word', 'firefighter')]), OrderedDict([('item', 'NC15'), ('condition', 'NC'), ('word', 'squirrel')]), OrderedDict([('item', 'NC16'), ('condition', 'NC'), ('word', 'plane')]), OrderedDict([('item', 'NC17'), ('condition', 'NC'), ('word', 'garden')]), OrderedDict([('item', 'NC18'), ('condition', 'NC'), ('word', 'egg')]), OrderedDict([('item', 'NC19'), ('condition', 'NC'), ('word', 'bird')]), OrderedDict([('item', 'NC20'), ('condition', 'NC'), ('word', 'forest')]), OrderedDict([('item', 'NC21'), ('condition', 'NC'), ('word', 'butcher')]), OrderedDict([('item', 'NC22'), ('condition', 'NC'), ('word', 'cave')]), OrderedDict([('item', 'NC23'), ('condition', 'NC'), ('word', 'mirror')]), OrderedDict([('item', 'NC24'), ('condition', 'NC'), ('word', 'towel')]), OrderedDict([('item', 'FC01'), ('condition', 'FC'), ('word', 'pasta')]), OrderedDict([('item', 'FC02'), ('condition', 'FC'), ('word', 'fabric')]), OrderedDict([('item', 'FC03'), ('condition', 'FC'), ('word', 'closet')]), OrderedDict([('item', 'FC04'), ('condition', 'FC'), ('word', 'axe')]), OrderedDict([('item', 'FC05'), ('condition', 'FC'), ('word', 'box')]), OrderedDict([('item', 'FC06'), ('condition', 'FC'), ('word', 'sandal')]), OrderedDict([('item', 'FC07'), ('condition', 'FC'), ('word', 'dish')]), OrderedDict([('item', 'FC08'), ('condition', 'FC'), ('word', 'pill')]), OrderedDict([('item', 'FC09'), ('condition', 'FC'), ('word', 'fish')]), OrderedDict([('item', 'FC10'), ('condition', 'FC'), ('word', 'leaf')]), OrderedDict([('item', 'FC11'), ('condition', 'FC'), ('word', 'bay')]), OrderedDict([('item', 'FC12'), ('condition', 'FC'), ('word', 'bell')]), OrderedDict([('item', 'FC13'), ('condition', 'FC'), ('word', 'band')]), OrderedDict([('item', 'FC14'), ('condition', 'FC'), ('word', 'car')]), OrderedDict([('item', 'FC15'), ('condition', 'FC'), ('word', 'dam')]), OrderedDict([('item', 'FC16'), ('condition', 'FC'), ('word', 'eye')]), OrderedDict([('item', 'FC17'), ('condition', 'FC'), ('word', 'kayak')]), OrderedDict([('item', 'FC18'), ('condition', 'FC'), ('word', 'lamb')]), OrderedDict([('item', 'FC19'), ('condition', 'FC'), ('word', 'harp')]), OrderedDict([('item', 'FC20'), ('condition', 'FC'), ('word', 'apartment')]), OrderedDict([('item', 'FC21'), ('condition', 'FC'), ('word', 'college')]), OrderedDict([('item', 'FC22'), ('condition', 'FC'), ('word', 'laugh')]), OrderedDict([('item', 'FC23'), ('condition', 'FC'), ('word', 'mama')]), OrderedDict([('item', 'FC24'), ('condition', 'FC'), ('word', 'hay')])]" valType="str"/>
+      <Param name="conditions" updates="None" val="[OrderedDict([('item', 'TC01'), ('condition', 'TC'), ('word', 'taxi')]), OrderedDict([('item', 'TC02'), ('condition', 'TC'), ('word', 'train')]), OrderedDict([('item', 'TC03'), ('condition', 'TC'), ('word', 'hotel')]), OrderedDict([('item', 'TC04'), ('condition', 'TC'), ('word', 'uniform')]), OrderedDict([('item', 'TC05'), ('condition', 'TC'), ('word', 'coffee')]), OrderedDict([('item', 'TC06'), ('condition', 'TC'), ('word', 'tomato')]), OrderedDict([('item', 'TC07'), ('condition', 'TC'), ('word', 'potato')]), OrderedDict([('item', 'TC08'), ('condition', 'TC'), ('word', 'police')]), OrderedDict([('item', 'TC10'), ('condition', 'TC'), ('word', 'professor')]), OrderedDict([('item', 'TC11'), ('condition', 'TC'), ('word', 'pilot')]), OrderedDict([('item', 'TC12'), ('condition', 'TC'), ('word', 'doctor')]), OrderedDict([('item', 'TC13'), ('condition', 'TC'), ('word', 'corridor')]), OrderedDict([('item', 'TC15'), ('condition', 'TC'), ('word', 'captain')]), OrderedDict([('item', 'TC17'), ('condition', 'TC'), ('word', 'ambulance')]), OrderedDict([('item', 'TC19'), ('condition', 'TC'), ('word', 'football')]), OrderedDict([('item', 'TC20'), ('condition', 'TC'), ('word', 'shampoo')]), OrderedDict([('item', 'TC22'), ('condition', 'TC'), ('word', 'panda')]), OrderedDict([('item', 'TC23'), ('condition', 'TC'), ('word', 'ketchup')]), OrderedDict([('item', 'TC24'), ('condition', 'TC'), ('word', 'basketball')]), OrderedDict([('item', 'NC01'), ('condition', 'NC'), ('word', 'bottle')]), OrderedDict([('item', 'NC03'), ('condition', 'NC'), ('word', 'apple')]), OrderedDict([('item', 'NC04'), ('condition', 'NC'), ('word', 'farmer')]), OrderedDict([('item', 'NC05'), ('condition', 'NC'), ('word', 'ladder')]), OrderedDict([('item', 'NC06'), ('condition', 'NC'), ('word', 'gloves')]), OrderedDict([('item', 'NC07'), ('condition', 'NC'), ('word', 'soup')]), OrderedDict([('item', 'NC09'), ('condition', 'NC'), ('word', 'rabbit')]), OrderedDict([('item', 'NC10'), ('condition', 'NC'), ('word', 'flower')]), OrderedDict([('item', 'NC11'), ('condition', 'NC'), ('word', 'milk')]), OrderedDict([('item', 'NC12'), ('condition', 'NC'), ('word', 'book')]), OrderedDict([('item', 'NC13'), ('condition', 'NC'), ('word', 'nurse')]), OrderedDict([('item', 'NC16'), ('condition', 'NC'), ('word', 'plane')]), OrderedDict([('item', 'NC17'), ('condition', 'NC'), ('word', 'garden')]), OrderedDict([('item', 'NC18'), ('condition', 'NC'), ('word', 'egg')]), OrderedDict([('item', 'NC19'), ('condition', 'NC'), ('word', 'bird')]), OrderedDict([('item', 'NC20'), ('condition', 'NC'), ('word', 'forest')]), OrderedDict([('item', 'NC22'), ('condition', 'NC'), ('word', 'cave')]), OrderedDict([('item', 'NC23'), ('condition', 'NC'), ('word', 'mirror')]), OrderedDict([('item', 'NC24'), ('condition', 'NC'), ('word', 'towel')]), OrderedDict([('item', 'FC01'), ('condition', 'FC'), ('word', 'pasta')]), OrderedDict([('item', 'FC02'), ('condition', 'FC'), ('word', 'fabric')]), OrderedDict([('item', 'FC03'), ('condition', 'FC'), ('word', 'closet')]), OrderedDict([('item', 'FC04'), ('condition', 'FC'), ('word', 'axe')]), OrderedDict([('item', 'FC05'), ('condition', 'FC'), ('word', 'box')]), OrderedDict([('item', 'FC07'), ('condition', 'FC'), ('word', 'dish')]), OrderedDict([('item', 'FC08'), ('condition', 'FC'), ('word', 'pill')]), OrderedDict([('item', 'FC09'), ('condition', 'FC'), ('word', 'fish')]), OrderedDict([('item', 'FC10'), ('condition', 'FC'), ('word', 'leaf')]), OrderedDict([('item', 'FC11'), ('condition', 'FC'), ('word', 'bay')]), OrderedDict([('item', 'FC12'), ('condition', 'FC'), ('word', 'bell')]), OrderedDict([('item', 'FC13'), ('condition', 'FC'), ('word', 'band')]), OrderedDict([('item', 'FC14'), ('condition', 'FC'), ('word', 'car')]), OrderedDict([('item', 'FC15'), ('condition', 'FC'), ('word', 'dam')]), OrderedDict([('item', 'FC16'), ('condition', 'FC'), ('word', 'eye')]), OrderedDict([('item', 'FC17'), ('condition', 'FC'), ('word', 'kayak')]), OrderedDict([('item', 'FC18'), ('condition', 'FC'), ('word', 'lamb')]), OrderedDict([('item', 'FC19'), ('condition', 'FC'), ('word', 'harp')]), OrderedDict([('item', 'FC23'), ('condition', 'FC'), ('word', 'mama')])]" valType="str"/>
       <Param name="conditionsFile" updates="None" val="translation.csv" valType="file"/>
       <Param name="endPoints" updates="None" val="[0, 1]" valType="code"/>
       <Param name="isTrials" updates="None" val="True" valType="bool"/>
@@ -1667,6 +1896,7 @@
     </LoopInitiator>
     <Routine name="tr_trial"/>
     <LoopTerminator name="tr_loop"/>
+    <Routine name="leapq"/>
     <Routine name="debrief"/>
   </Flow>
 </PsychoPy2experiment>
