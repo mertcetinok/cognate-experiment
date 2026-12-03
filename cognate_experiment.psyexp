@@ -465,8 +465,8 @@
         <Param val="if (window.ui_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
         <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
         <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
-        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
-        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
         <Param val="False" valType="bool" updates="None" name="disabled"/>
         <Param val="ui_prac_end" valType="code" updates="None" name="name"/>
       </CodeComponent>

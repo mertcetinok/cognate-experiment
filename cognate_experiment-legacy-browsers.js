@@ -2526,6 +2526,7 @@ function practice_endRoutineEnd(snapshot) {
       }
     });
     psychoJS.experiment.addData('practice_end.stopped', globalClock.getTime());
+    uiHide();
     // the Routine "practice_end" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
