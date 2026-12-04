@@ -3596,35 +3596,35 @@ function leapqRoutineBegin(snapshot) {
       }
     
       // ---------- PAGE 2: English section ----------
-      var LEARN = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['reading', 'Okumak'], ['selfstudy', 'Dil edinim uygulamaları/Kendi kendine eğitim'], ['tv', 'TV izlemek'], ['radio', 'Radyo dinlemek']];
+      var LEARN = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['reading', 'Okumak'], ['selfstudy', 'Dil edinim uygulamaları/Kendi kendine eğitim'], ['tv', 'TV izlemek'], ['radio', 'Radyo/müzik dinlemek']];
       var EXPO = [['friends', 'Arkadaşlarla iletişim'], ['family', 'Aile ile iletişim'], ['tv', 'TV izlemek'], ['radio', 'Radyo/müzik dinlemek'], ['reading', 'Okumak'], ['course', 'Dil kursu/Kendi kendine eğitim']];
     
       function renderPage2() {
         var h = '<div id="lq-wrap"><h1>Bölüm 5: Dil Geçmişi (2/2)</h1>'
-          + '<p class="lead"><b>Dil: İngilizce.</b> Bu sayfadaki tüm sorular İngilizce ile ilgilidir.</p>';
+          + '<p class="lead">Bu sayfadaki tüm sorular <b>İngilizce</b> ile ilgilidir.</p>';
         var opts = ['Ana', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci'];
         var o = '<div class="opts">';
         opts.forEach(function (x) { o += '<label><input type="radio" name="en_rank" value="' + x + '"> ' + x + '</label>'; });
         o += '</div>';
-        h += '<div class="lq" id="box_en0"><div class="qt">Bu dil benim (Ana / İkinci / Üçüncü / Dördüncü / Beşinci) dilim.</div>' + o + '<div class="em">Lütfen bir seçenek işaretleyiniz.</div></div>';
+        h += '<div class="lq" id="box_en0"><div class="qt">İngilizce benim (Ana / İkinci / Üçüncü / Dördüncü / Beşinci) dilim.</div>' + o + '<div class="em">Lütfen bir seçenek işaretleyiniz.</div></div>';
         var ages = [['start', 'Öğrenmeye başladığınız yaş'], ['fluent_speak', 'Akıcı konuşmaya başladığınız yaş'], ['read', 'Okumaya başladığınız yaş'], ['fluent_read', 'Akıcı olarak okumaya başladığınız yaş']];
         var a = '<div class="grid4">';
         ages.forEach(function (x) { a += '<div><label>' + x[1] + ':</label><input type="text" inputmode="numeric" maxlength="2" id="en_age_' + x[0] + '" autocomplete="off"></div>'; });
         a += '</div>';
         h += box('en1', 1, 'Dil gelişim dönemlerinizi yaş olarak giriniz:', a, 'Lütfen yaşları rakamla yazınız (öğrenmeye ve okumaya başladığınız yaş gereklidir).');
-        var env = [['country', 'Bu dilin konuşulduğu ülkede'], ['family', 'Bu dilin konuşulduğu ailede'], ['school', 'Bu dilin konuşulduğu okul ve/veya iş yerinde']];
+        var env = [['country', 'İngilizce dilinin konuşulduğu ülkede'], ['family', 'İngilizce dilinin konuşulduğu ailede'], ['school', 'İngilizce dilinin konuşulduğu okul ve/veya iş yerinde']];
         var t = '<table class="ym"><tr><th></th><th>Yıl</th><th>Ay</th></tr>';
         env.forEach(function (x) { t += '<tr><td>' + x[1] + '</td><td class="n"><input type="text" inputmode="numeric" maxlength="2" id="en_env_' + x[0] + '_y" autocomplete="off"></td><td class="n"><input type="text" inputmode="numeric" maxlength="2" id="en_env_' + x[0] + '_m" autocomplete="off"></td></tr>'; });
         t += '</table>';
-        h += box('en2', 2, 'Lütfen, bu dili öğrendiğiniz çevrelerde geçen süreyi yıl ve ay olarak yazınız.', t, 'Lütfen her satır için yıl ve ay yazınız (hiç bulunmadıysanız 0 yazınız).');
-        h += box('en3', 3, 'Sıfırdan 10’a kadar bir ölçekte, lütfen bu dildeki konuşma, anlama ve okumadaki yeterlilik seviyenizi değerlendiriniz.',
+        h += box('en2', 2, 'Lütfen, İngilizce dilini öğrendiğiniz çevrelerde geçen süreyi yıl ve ay olarak yazınız.', t, 'Lütfen her satır için yıl ve ay yazınız (hiç bulunmadıysanız 0 yazınız).');
+        h += box('en3', 3, 'Sıfırdan 10’a kadar bir ölçekte, lütfen İngilizce dilindeki konuşma, anlama ve okumadaki yeterlilik seviyenizi değerlendiriniz.',
           legend(LAB_PROF) + scaleHTML('en_prof_speak', 'Konuşma', LAB_PROF) + scaleHTML('en_prof_comp', 'Anlama', LAB_PROF) + scaleHTML('en_prof_read', 'Okuma', LAB_PROF));
         var l = legend(LAB_FACT); LEARN.forEach(function (x) { l += scaleHTML('en_learn_' + x[0], x[1], LAB_FACT); });
-        h += box('en4', 4, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen aşağıdaki faktörlerin her birinin bu dili öğrenmenize ne kadar katkıda bulunduğunu değerlendiriniz.', l);
+        h += box('en4', 4, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen aşağıdaki faktörlerin her birinin İngilizce dilini öğrenmenize ne kadar katkıda bulunduğunu değerlendiriniz.', l);
         var e = legend(LAB_FREQ); EXPO.forEach(function (x) { e += scaleHTML('en_expo_' + x[0], x[1], LAB_FREQ); });
-        h += box('en5', 5, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen bu dile şu anda aşağıdaki bağlamlarda ne ölçüde maruz kaldığınızı değerlendiriniz:', e);
-        h += box('en6', 6, 'Sizce, bu dildeki yabancı aksanınız ne düzeyde? (Lütfen seçiniz)', legend(LAB_ACC) + scaleHTML('en_accent', '', LAB_ACC));
-        h += box('en7', 7, 'Bu dilinizdeki aksanınızdan dolayı, çevrenizdeki kişiler anadilinizde konuşmadığınızı ne sıklıkla anlar?', legend(LAB_FREQ) + scaleHTML('en_accent_id', '', LAB_FREQ));
+        h += box('en5', 5, 'Sıfırdan 10’a kadar olan bir ölçekte, lütfen İngilizce diline şu anda aşağıdaki bağlamlarda ne ölçüde maruz kaldığınızı değerlendiriniz:', e);
+        h += box('en6', 6, 'Sizce, İngilizce dilindeki yabancı aksanınız ne düzeyde? (Lütfen seçiniz)', legend(LAB_ACC) + scaleHTML('en_accent', '', LAB_ACC));
+        h += box('en7', 7, 'İngilizce dilindeki aksanınızdan dolayı, çevrenizdeki kişiler anadilinizde konuşmadığınızı ne sıklıkla anlar?', legend(LAB_FREQ) + scaleHTML('en_accent_id', '', LAB_FREQ));
         h += '<button type="button" id="lq-next">Bitir</button><div id="lq-summary"></div></div>';
         overlay.innerHTML = h;
         overlay.scrollTop = 0;
@@ -3664,7 +3664,6 @@ function leapqRoutineBegin(snapshot) {
       overlay.addEventListener('keyup', function (e) { e.stopPropagation(); });
       renderPage1();
     })();
-    
     psychoJS.experiment.addData('leapq.started', globalClock.getTime());
     leapqMaxDuration = null
     // keep track of which components have finished
