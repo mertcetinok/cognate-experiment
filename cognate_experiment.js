@@ -553,6 +553,23 @@ async function experimentInit() {
   window.addEventListener('orientationchange', window.orientCheck);
   window.orientCheck();
   
+  // ===== Ses kilidini açma (tablet/telefon) =====
+  // iPad/iPhone ve bazı Android tarayıcılar sesi ancak bir dokunuştan sonra açar.
+  window.audioUnlock = function () {
+    try {
+      var H = window.Howler;
+      if (H && H.ctx) {
+        if (H.ctx.state !== 'running') { H.ctx.resume(); }
+        var buf = H.ctx.createBuffer(1, 1, 22050);
+        var src = H.ctx.createBufferSource();
+        src.buffer = buf; src.connect(H.ctx.destination); src.start(0);
+      }
+    } catch (e) {}
+  };
+  ['touchend', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, window.audioUnlock, true);
+  });
+  
   // ===== Ekran tasarımı (HTML sayfaları) =====
   window.ui_done = false;
   window.ui_choice = null;
@@ -627,9 +644,9 @@ async function experimentInit() {
   window.PAGES = {
   welcome: ["<h1>İkinci Dil Olarak İngilizcede Sözlü Cümle Anlama</h1>"
    + "<p class='meta'>Araştırmacı: <b>Mert ÇETİNOK</b>, Doktora Öğrencisi<br>Yıldız Teknik Üniversitesi, İngiliz Dili Eğitimi Anabilim Dalı</p>"
-   + "<p>Bu çalışmaya gösterdiğiniz ilgi için teşekkür ederiz. Çalışma <b>yaklaşık 30-35 dakika</b> sürmektedir.</p>"
+   + "<p>Bu çalışmaya gösterdiğiniz ilgi için teşekkür ederiz. Çalışma <b>yaklaşık 20-25 dakika</b> sürmektedir.</p>"
    + "<p>Lütfen çalışmayı <b>sessiz bir ortamda</b>, <b>kulaklık kullanarak</b> ve <b>tek oturumda</b> tamamlayınız.</p>"
-   + "<p>Telefon ya da tablet kullanıyorsanız cihazınızı <b>yatay</b> tutunuz.</p>",
+   + "<p>Telefon ya da tablet kullanıyorsanız cihazınızı <b>yatay</b> tutunuz ve <b>sessiz modu kapatınız</b>.</p>",
    {buttons: [{label: 'Devam', value: 'continue', primary: true}], delay: 2}],
   consent: ["<h1>Bilgilendirilmiş Onam</h1>"
    + "<p>Bu çalışma, İngilizce cümlelerin dinlenerek nasıl anlaşıldığını incelemektedir. Çalışmada:</p>"
@@ -641,7 +658,7 @@ async function experimentInit() {
   audio: ["<h1>Ses Kontrolü</h1>"
    + "<p>Lütfen şimdi <b>kulaklığınızı takınız</b>.</p>"
    + "<p>Birazdan İngilizce bir cümle duyacaksınız. Cihazınızın ses düzeyini <b>rahatça duyabileceğiniz</b> bir seviyeye getiriniz.</p>"
-   + "<ul><li>Cümleyi net duyamadıysanız <b>TEKRAR DİNLE</b> düğmesini seçiniz.</li><li>Ses net ve rahat olduğunda <b>DEVAM</b> düğmesini seçiniz.</li></ul>",
+   + "<ul><li>Telefon ya da tablet kullanıyorsanız cihazınızın <b>sessiz modda olmadığından</b> ve ses düzeyinin açık olduğundan emin olunuz.</li><li>Cümleyi net duyamadıysanız <b>TEKRAR DİNLE</b> düğmesini seçiniz.</li><li>Ses net ve rahat olduğunda <b>DEVAM</b> düğmesini seçiniz.</li></ul>",
    {buttons: [{label: 'Tekrar dinle', value: 'again'}, {label: 'Devam', value: 'continue', primary: true}], delay: 3, space: false}],
   instructions: ["<h1>Bölüm 2: Cümle–Resim Eşleştirme Görevi</h1>"
    + "<p>Bu görevde ekranda <b>dört resim</b> göreceksiniz. Birkaç saniye sonra, <b>son kelimesinden önce biten</b> İngilizce bir cümle duyacaksınız.</p>"
@@ -677,7 +694,6 @@ async function experimentInit() {
    + "<p class='meta'>Sorularınız için: Mert ÇETİNOK – mertcetinokk@gmail.com</p>",
    {buttons: [{label: 'Çalışmayı bitir', value: 'continue', primary: true}], delay: 5}]
   };
-  
   // Initialize components for Routine "consent"
   consentClock = new util.Clock();
   consent_text = new visual.TextStim({
