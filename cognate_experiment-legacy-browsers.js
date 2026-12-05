@@ -417,7 +417,6 @@ psychoJS.start({
     {'name': 'images/tulip.png', 'path': 'images/tulip.png'},
     {'name': 'lextale.csv', 'path': 'lextale.csv'},
     {'name': 'translation.csv', 'path': 'translation.csv'},
-    {'name': 'audio/sound_check.wav', 'path': 'audio/sound_check.wav'},
     {'name': 'default.png', 'path': 'https://pavlovia.org/assets/default/default.png'},
   ]
 });
@@ -463,7 +462,6 @@ var demographicsClock;
 var demo_keepalive;
 var audio_checkClock;
 var check_text;
-var snd_check;
 var instructionsClock;
 var instr_text;
 var trialClock;
@@ -476,7 +474,6 @@ var img_target;
 var img_d1;
 var img_d2;
 var img_d3;
-var snd;
 var mouse;
 var practice_endClock;
 var end_prac_text;
@@ -545,22 +542,57 @@ async function experimentInit() {
   window.addEventListener('orientationchange', window.orientCheck);
   window.orientCheck();
   
-  // ===== Ses kilidini açma (tablet/telefon) =====
-  // iPad/iPhone ve bazı Android tarayıcılar sesi ancak bir dokunuştan sonra açar.
+  // ===== Ses sistemi (bilgisayar, tablet ve telefonda aynı şekilde çalışır) =====
+  // Sesler tarayıcının kendi ses sistemiyle (Web Audio) çalınır.
+  // Tablet ve telefonlar sesi ancak bir dokunuştan sonra açtığı için her dokunuşta ses kilidi açılır.
+  window.AC = null;
+  window.getAC = function () {
+    if (!window.AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      window.AC = new C();
+    }
+    return window.AC;
+  };
+  try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; } } catch (e) {}
   window.audioUnlock = function () {
     try {
+      var ctx = window.getAC();
+      if (ctx.state !== 'running') { ctx.resume(); }
+      var b = ctx.createBuffer(1, 1, 22050);
+      var s = ctx.createBufferSource();
+      s.buffer = b; s.connect(ctx.destination); s.start(0);
       var H = window.Howler;
-      if (H && H.ctx) {
-        if (H.ctx.state !== 'running') { H.ctx.resume(); }
-        var buf = H.ctx.createBuffer(1, 1, 22050);
-        var src = H.ctx.createBufferSource();
-        src.buffer = buf; src.connect(H.ctx.destination); src.start(0);
-      }
+      if (H && H.ctx && H.ctx.state !== 'running') { H.ctx.resume(); }
     } catch (e) {}
   };
-  ['touchend', 'click', 'keydown'].forEach(function (ev) {
+  ['touchstart', 'touchend', 'click', 'keydown'].forEach(function (ev) {
     document.addEventListener(ev, window.audioUnlock, true);
   });
+  window.bufCache = {};
+  window.loadSound = function (path) {
+    if (window.bufCache[path]) { return window.bufCache[path]; }
+    var ctx = window.getAC();
+    var pr = fetch(path)
+      .then(function (r) { return r.arrayBuffer(); })
+      .then(function (ab) { return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); }); });
+    pr.catch(function (e) { console.error('Ses yüklenemedi: ' + path, e); delete window.bufCache[path]; });
+    window.bufCache[path] = pr;
+    return pr;
+  };
+  window.curSrc = null;
+  window.stopSound = function () {
+    if (window.curSrc) { try { window.curSrc.stop(); } catch (e) {} window.curSrc = null; }
+  };
+  window.playSound = function (path) {
+    var ctx = window.getAC();
+    if (ctx.state !== 'running') { ctx.resume(); }
+    window.loadSound(path).then(function (buf) {
+      window.stopSound();
+      var s = ctx.createBufferSource();
+      s.buffer = buf; s.connect(ctx.destination); s.start(0);
+      window.curSrc = s;
+    }).catch(function (e) { console.error('Ses çalınamadı: ' + path, e); });
+  };
   
   // ===== Ekran tasarımı (HTML sayfaları) =====
   window.ui_done = false;
@@ -728,14 +760,6 @@ async function experimentInit() {
     depth: 0.0 
   });
   
-  snd_check = new sound.Sound({
-      win: psychoJS.window,
-      value: 'A',
-      secs: (- 1),
-      });
-  snd_check.setVolume(1.0);
-  snd_check.isPlaying = false;
-  snd_check.isFinished = false;
   // Initialize components for Routine "instructions"
   instructionsClock = new util.Clock();
   instr_text = new visual.TextStim({
@@ -835,14 +859,6 @@ async function experimentInit() {
     flipHoriz : false, flipVert : false,
     texRes : 128.0, interpolate : true, depth : -5.0 
   });
-  snd = new sound.Sound({
-      win: psychoJS.window,
-      value: 'A',
-      secs: (- 1),
-      });
-  snd.setVolume(1.0);
-  snd.isPlaying = false;
-  snd.isFinished = false;
   mouse = new core.Mouse({
     win: psychoJS.window,
   });
@@ -1350,7 +1366,7 @@ function demographicsRoutineBegin(snapshot) {
     
     (function () {
       var QUESTIONS = [
-        { id: 'demo_age', text: 'Yaşınız', type: 'number', min: 15, max: 90 },
+        { id: 'demo_age', text: 'Yaşınız', type: 'number', min: 18 },
         { id: 'demo_gender', text: 'Cinsiyetiniz', type: 'radio', options: ['Kadın', 'Erkek'] },
         { id: 'demo_l1_turkish', text: 'Anadiliniz Türkçe mi?', type: 'radio', options: ['Evet', 'Hayır'] },
         { id: 'demo_education', text: 'Eğitim durumunuz (şu an almakta olduğunuz eğitim)', type: 'radio', options: ['Lise', 'Önlisans', 'Lisans', 'Yüksek lisans', 'Doktora'] },
@@ -1395,7 +1411,7 @@ function demographicsRoutineBegin(snapshot) {
         html += '<div class="dq" id="box_' + q.id + '"><div class="qt"><span class="qn">' + (i + 1) + '.</span>' + q.text + '</div>';
         if (q.type === 'number') {
           html += '<input type="text" inputmode="numeric" maxlength="2" id="in_' + q.id + '" autocomplete="off">';
-          html += '<div class="em">Lütfen yaşınızı rakamla yazınız (' + q.min + '–' + q.max + ').</div>';
+          html += '<div class="em">Lütfen yaşınızı rakamla yazınız.</div>';
         } else {
           q.options.forEach(function (o, j) {
             html += '<label class="opt"><input type="radio" name="' + q.id + '" value="' + o + '"> <span>' + o + '</span></label>';
@@ -1438,7 +1454,7 @@ function demographicsRoutineBegin(snapshot) {
           if (q.type === 'number') {
             var v = document.getElementById('in_' + q.id).value.trim();
             var n = parseInt(v, 10);
-            if (v !== '' && !isNaN(n) && n >= q.min && n <= q.max) val = n;
+            if (v !== '' && !isNaN(n) && n >= q.min) val = n;
           } else {
             var c = overlay.querySelector('input[name="' + q.id + '"]:checked');
             if (c) val = c.value;
@@ -1892,17 +1908,14 @@ function audio_checkRoutineBegin(snapshot) {
     routineTimer.reset();
     audio_checkMaxDurationReached = false;
     // update component parameters for each repeat
-    snd_check.isFinished = false;
-    snd_check.setValue('audio/sound_check.wav');
-    snd_check.setVolume(1.0);
     // Run 'Begin Routine' code from ui_audio
     uiShow(PAGES.audio[0], PAGES.audio[1]);
+    window.playSound('audio/sound_check.wav');
     psychoJS.experiment.addData('audio_check.started', globalClock.getTime());
     audio_checkMaxDuration = null
     // keep track of which components have finished
     audio_checkComponents = [];
     audio_checkComponents.push(check_text);
-    audio_checkComponents.push(snd_check);
     
     audio_checkComponents.forEach( function(thisComponent) {
       if ('status' in thisComponent)
@@ -1935,30 +1948,6 @@ function audio_checkRoutineEachFrame() {
     if (check_text.status === PsychoJS.Status.STARTED) {
     }
     
-    if (snd_check.status === STARTED) {
-        snd_check.isPlaying = true;
-        if (t >= (snd_check.getDuration() + snd_check.tStart)) {
-            snd_check.isFinished = true;
-        }
-    }
-    // start/stop snd_check
-    if (t >= 0.5 && snd_check.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      snd_check.tStart = t;  // (not accounting for frame time here)
-      snd_check.frameNStart = frameN;  // exact frame index
-      
-      psychoJS.window.callOnFlip(function(){ snd_check.play(); });  // screen flip
-      snd_check.status = PsychoJS.Status.STARTED;
-    }
-    if (snd_check.status === PsychoJS.Status.STARTED && Boolean(false) || snd_check.isFinished) {
-      // keep track of stop time/frame for later
-      snd_check.tStop = t;  // not accounting for scr refresh
-      snd_check.frameNStop = frameN;  // exact frame index
-      // update status
-      snd_check.status = PsychoJS.Status.FINISHED;
-      // stop playback
-      snd_check.stop();
-    }
     if (window.ui_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
@@ -1997,7 +1986,7 @@ function audio_checkRoutineEnd(snapshot) {
       }
     });
     psychoJS.experiment.addData('audio_check.stopped', globalClock.getTime());
-    snd_check.stop();  // ensure sound has stopped at end of Routine
+    window.stopSound();
     if (window.ui_choice === 'continue') { audio_loop.finished = true; }
     uiHide();
     // the Routine "audio_check" was not non-slip safe, so reset the non-slip timer
@@ -2159,9 +2148,6 @@ function trialRoutineBegin(snapshot) {
     img_d2.setImage(d2);
     img_d3.setPos(pos_d3);
     img_d3.setImage(d3);
-    snd.isFinished = false;
-    snd.setValue(audio);
-    snd.setVolume(1.0);
     // setup some python lists for storing info about the mouse
     // current position of the mouse:
     mouse.x = [];
@@ -2172,6 +2158,8 @@ function trialRoutineBegin(snapshot) {
     mouse.time = [];
     mouse.clicked_name = [];
     gotValidClick = false; // until a click is received
+    window.sndStarted = false;
+    window.loadSound(audio);
     psychoJS.experiment.addData('trial.started', globalClock.getTime());
     trialMaxDuration = null
     // keep track of which components have finished
@@ -2181,7 +2169,6 @@ function trialRoutineBegin(snapshot) {
     trialComponents.push(img_d1);
     trialComponents.push(img_d2);
     trialComponents.push(img_d3);
-    trialComponents.push(snd);
     trialComponents.push(mouse);
     
     trialComponents.forEach( function(thisComponent) {
@@ -2294,30 +2281,6 @@ function trialRoutineEachFrame() {
     if (img_d3.status === PsychoJS.Status.STARTED) {
     }
     
-    if (snd.status === STARTED) {
-        snd.isPlaying = true;
-        if (t >= (snd.getDuration() + snd.tStart)) {
-            snd.isFinished = true;
-        }
-    }
-    // start/stop snd
-    if (t >= 4.5 && snd.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      snd.tStart = t;  // (not accounting for frame time here)
-      snd.frameNStart = frameN;  // exact frame index
-      
-      psychoJS.window.callOnFlip(function(){ snd.play(); });  // screen flip
-      snd.status = PsychoJS.Status.STARTED;
-    }
-    if (snd.status === PsychoJS.Status.STARTED && Boolean(false) || snd.isFinished) {
-      // keep track of stop time/frame for later
-      snd.tStop = t;  // not accounting for scr refresh
-      snd.frameNStop = frameN;  // exact frame index
-      // update status
-      snd.status = PsychoJS.Status.FINISHED;
-      // stop playback
-      snd.stop();
-    }
     // *mouse* updates
     if (t >= (4.5 + audio_dur) && mouse.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
@@ -2374,6 +2337,11 @@ function trialRoutineEachFrame() {
         }
       }
     }
+    if (!window.sndStarted && t >= 4.5) {
+        window.sndStarted = true;
+        window.playSound(audio);
+        psychoJS.experiment.addData('snd_onset', t);
+    }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -2426,7 +2394,6 @@ function trialRoutineEnd(snapshot) {
     }
     psychoJS.experiment.addData("response", resp);
     psychoJS.experiment.addData("correct", corr);
-    snd.stop();  // ensure sound has stopped at end of Routine
     // store data for psychoJS.experiment (ExperimentHandler)
     psychoJS.experiment.addData('mouse.x', mouse.x);
     psychoJS.experiment.addData('mouse.y', mouse.y);
@@ -2436,6 +2403,7 @@ function trialRoutineEnd(snapshot) {
     psychoJS.experiment.addData('mouse.time', mouse.time);
     psychoJS.experiment.addData('mouse.clicked_name', mouse.clicked_name);
     
+    window.stopSound();
     // the Routine "trial" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
@@ -3314,7 +3282,6 @@ function tr_trialRoutineEachFrame() {
 }
 
 
-var tr_answer;
 function tr_trialRoutineEnd(snapshot) {
   return async function () {
     //--- Ending Routine 'tr_trial' ---
@@ -3331,14 +3298,6 @@ function tr_trialRoutineEnd(snapshot) {
     psychoJS.experiment.addData('btn_idk.numClicks', btn_idk.numClicks);
     psychoJS.experiment.addData('btn_idk.timesOn', btn_idk.timesOn);
     psychoJS.experiment.addData('btn_idk.timesOff', btn_idk.timesOff);
-    // Run 'End Routine' code from tr_code
-    if ((btn_idk.numClicks > 0)) {
-        tr_answer = "IDK";
-    } else {
-        tr_answer = tr_box.text;
-    }
-    psychoJS.experiment.addData("tr_answer", tr_answer);
-    
     // the Routine "tr_trial" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
