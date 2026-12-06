@@ -1466,7 +1466,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="$word" valType="str" updates="set every repeat" name="text"/>
+        <Param val="  " valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -1481,7 +1481,7 @@
         <Param val="black" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="False" valType="code" updates="constant" name="draggable"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="True" valType="bool" updates="constant" name="editable"/>
@@ -1523,7 +1523,7 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="darkgreen" valType="color" updates="constant" name="fillColor"/>
         <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
@@ -1559,7 +1559,7 @@
         <Param val="white" valType="color" updates="constant" name="color"/>
         <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
         <Param val="1" valType="num" updates="constant" name="contrast"/>
-        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="" valType="code" updates="None" name="durationEstim"/>
         <Param val="grey" valType="color" updates="constant" name="fillColor"/>
         <Param val="Noto Sans" valType="str" updates="constant" name="font"/>
@@ -1602,6 +1602,23 @@
         <Param val="if btn_idk.numClicks &gt; 0:&amp;#10;    tr_answer = 'IDK'&amp;#10;else:&amp;#10;    tr_answer = tr_box.text&amp;#10;thisExp.addData('tr_answer', tr_answer)" valType="extendedCode" updates="constant" name="End Routine"/>
         <Param val="True" valType="bool" updates="None" name="disabled"/>
         <Param val="tr_code" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <CodeComponent name="tr_html" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="// ===== tr_trial: Begin Routine (JS) =====&amp;#10;// Çeviri ekranı (HTML): bilgisayar, tablet ve telefonda çalışır.&amp;#10;window.tr_done = false;&amp;#10;window.tr_count = (window.tr_count || 0) + 1;&amp;#10;(function () {&amp;#10;  var t0 = performance.now();&amp;#10;  if (!document.getElementById('ui-style')) { uiShow('', {buttons: [], space: false, delay: 0}); uiHide(); }&amp;#10;  var old = document.getElementById('ui-overlay');&amp;#10;  if (old) { old.remove(); }&amp;#10;  if (!document.getElementById('tr-style')) {&amp;#10;    var st = document.createElement('style');&amp;#10;    st.id = 'tr-style';&amp;#10;    st.textContent = ''&amp;#10;      + '#ui-overlay.tr #ui-card{margin:3vh 12px 40vh}'&amp;#10;      + '#tr-word{font-size:2em;font-weight:700;text-align:center;margin:.2em 0 .6em}'&amp;#10;      + '#tr-input{display:block;width:100%;max-width:420px;margin:0 auto;font:inherit;font-size:1.1em;padding:.55em .8em;border:1px solid #d0d7de;border-radius:8px}'&amp;#10;      + '#tr-input:focus{outline:2px solid #0969da;border-color:#0969da}'&amp;#10;      + '#tr-msg{text-align:center;color:#cf222e;font-size:.9em;min-height:1.2em;margin-top:.4em}'&amp;#10;      + '#ui-overlay.tr #ui-btns{margin-top:.6em}'&amp;#10;      + '@media (max-height:560px){'&amp;#10;      + '#ui-overlay.tr #ui-card{margin:6px 10px 60vh;padding:10px 16px;font-size:15px}'&amp;#10;      + '#ui-overlay.tr #tr-word{font-size:1.5em;margin:0 0 .3em}'&amp;#10;      + '#ui-overlay.tr #tr-input{font-size:16px;padding:.4em .7em}'&amp;#10;      + '#ui-overlay.tr #tr-msg{min-height:1em;margin-top:.2em;font-size:13px}'&amp;#10;      + '#ui-overlay.tr #ui-btns{margin-top:.3em}'&amp;#10;      + '#ui-overlay.tr #ui-btns button{padding:.45em 1.6em}'&amp;#10;      + '#ui-overlay.tr #ui-hint,#ui-overlay.tr .meta{display:none}'&amp;#10;      + '}';&amp;#10;    document.head.appendChild(st);&amp;#10;  }&amp;#10;  var ov = document.createElement('div');&amp;#10;  ov.id = 'ui-overlay';&amp;#10;  ov.className = 'tr';&amp;#10;  ov.innerHTML = '&lt;div id=&quot;ui-card&quot;&gt;'&amp;#10;    + '&lt;div class=&quot;meta&quot; style=&quot;text-align:center&quot;&gt;' + window.tr_count + ' / 57&lt;/div&gt;'&amp;#10;    + '&lt;div id=&quot;tr-word&quot;&gt;&lt;/div&gt;'&amp;#10;    + '&lt;input id=&quot;tr-input&quot; type=&quot;text&quot; enterkeyhint=&quot;next&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; autocapitalize=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;Türkçe anlamı&quot;&gt;'&amp;#10;    + '&lt;div id=&quot;tr-msg&quot;&gt;&lt;/div&gt;'&amp;#10;    + '&lt;div id=&quot;ui-btns&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;tr-idk&quot;&gt;BİLMİYORUM&lt;/button&gt;'&amp;#10;    + '&lt;button type=&quot;button&quot; id=&quot;tr-next&quot; class=&quot;primary&quot; disabled&gt;İLERİ&lt;/button&gt;&lt;/div&gt;'&amp;#10;    + '&lt;div id=&quot;ui-hint&quot;&gt;Bilgisayarda ENTER tuşuyla da ilerleyebilirsiniz.&lt;/div&gt;'&amp;#10;    + '&lt;/div&gt;';&amp;#10;  document.body.appendChild(ov);&amp;#10;  document.getElementById('tr-word').textContent = word;&amp;#10;  var inp = document.getElementById('tr-input');&amp;#10;  var next = document.getElementById('tr-next');&amp;#10;  var msg = document.getElementById('tr-msg');&amp;#10;  var btns = document.getElementById('ui-btns');&amp;#10;  var showButtons = function () { window.setTimeout(function () { try { btns.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (e) {} }, 300); };&amp;#10;  inp.addEventListener('focus', showButtons);&amp;#10;  if (window.visualViewport) { window.visualViewport.addEventListener('resize', showButtons); }&amp;#10;  function finish(resp, idk) {&amp;#10;    if (window.tr_done) { return; }&amp;#10;    try { inp.blur(); } catch (e) {}&amp;#10;    if (window.visualViewport) { window.visualViewport.removeEventListener('resize', showButtons); }&amp;#10;    psychoJS.experiment.addData('tr_answer', idk ? 'IDK' : resp);&amp;#10;    psychoJS.experiment.addData('tr_dont_know', idk);&amp;#10;    psychoJS.experiment.addData('tr_rt', Math.round(performance.now() - t0) / 1000);&amp;#10;    window.tr_done = true;&amp;#10;  }&amp;#10;  inp.addEventListener('input', function () { next.disabled = (inp.value.trim() === ''); msg.textContent = ''; });&amp;#10;  inp.addEventListener('keydown', function (e) {&amp;#10;    e.stopPropagation();&amp;#10;    if (e.key === 'Enter') {&amp;#10;      e.preventDefault();&amp;#10;      if (inp.value.trim() === '') { msg.textContent = 'Lütfen bir anlam yazınız ya da BİLMİYORUM düğmesini seçiniz.'; }&amp;#10;      else { finish(inp.value.trim(), 0); }&amp;#10;    }&amp;#10;  });&amp;#10;  inp.addEventListener('keyup', function (e) { e.stopPropagation(); });&amp;#10;  next.addEventListener('click', function () { if (inp.value.trim() !== '') { finish(inp.value.trim(), 0); } });&amp;#10;  document.getElementById('tr-idk').addEventListener('click', function () { finish('', 1); });&amp;#10;  if (!window.isTouchDevice) { window.setTimeout(function () { inp.focus(); }, 50); }&amp;#10;})();" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="continueRoutine = False" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Both" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="if (window.tr_done) { continueRoutine = false; }" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="uiHide();" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="tr_html" valType="code" updates="None" name="name"/>
       </CodeComponent>
     </Routine>
     <Routine name="debrief">

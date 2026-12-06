@@ -499,9 +499,6 @@ var tr_instrClock;
 var tr_instr_text;
 var tr_trialClock;
 var tr_word;
-var tr_box;
-var btn_next;
-var btn_idk;
 var leapqClock;
 var leapq_keepalive;
 var debriefClock;
@@ -998,7 +995,7 @@ async function experimentInit() {
   tr_word = new visual.TextStim({
     win: psychoJS.window,
     name: 'tr_word',
-    text: '',
+    text: '  ',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0.2], draggable: false, height: 0.07,  wrapWidth: undefined, ori: 0.0,
@@ -1006,81 +1003,6 @@ async function experimentInit() {
     color: new util.Color('black'),  opacity: undefined,
     depth: 0.0 
   });
-  
-  tr_box = new visual.TextBox({
-    win: psychoJS.window,
-    name: 'tr_box',
-    text: '',
-    placeholder: 'Type the Turkish meaning here',
-    font: 'Arial',
-    pos: [0, 0], 
-    draggable: false,
-    letterHeight: 0.04,
-    lineSpacing: 1.0,
-    size: [0.6, 0.1],  units: undefined, 
-    ori: 0.0,
-    color: 'black', colorSpace: 'rgb',
-    fillColor: 'white', borderColor: 'black',
-    languageStyle: 'LTR',
-    formattingSyntax: 'md',
-    bold: false, italic: false,
-    opacity: undefined,
-    padding: 0.0,
-    alignment: 'center',
-    overflow: 'visible',
-    editable: true,
-    multiline: true,
-    anchor: 'center',
-    depth: -1.0 
-  });
-  
-  btn_next = new visual.ButtonStim({
-    win: psychoJS.window,
-    name: 'btn_next',
-    text: 'İLERİ',
-    font: 'Noto Sans',
-    pos: [0.22, (- 0.2)],
-    size: [0.3, 0.08],
-    padding: null,
-    anchor: 'center',
-    ori: 0.0,
-    units: psychoJS.window.units,
-    color: 'white',
-    fillColor: 'darkgreen',
-    borderColor: null,
-    colorSpace: 'rgb',
-    borderWidth: 0.0,
-    opacity: null,
-    depth: -2,
-    letterHeight: 0.03,
-    bold: true,
-    italic: false,
-  });
-  btn_next.clock = new util.Clock();
-  
-  btn_idk = new visual.ButtonStim({
-    win: psychoJS.window,
-    name: 'btn_idk',
-    text: 'BİLMİYORUM',
-    font: 'Noto Sans',
-    pos: [(- 0.22), (- 0.2)],
-    size: [0.3, 0.08],
-    padding: null,
-    anchor: 'center',
-    ori: 0.0,
-    units: psychoJS.window.units,
-    color: 'white',
-    fillColor: 'grey',
-    borderColor: null,
-    colorSpace: 'rgb',
-    borderWidth: 0.0,
-    opacity: null,
-    depth: -3,
-    letterHeight: 0.03,
-    bold: true,
-    italic: false,
-  });
-  btn_idk.clock = new util.Clock();
   
   // Initialize components for Routine "leapq"
   leapqClock = new util.Clock();
@@ -3096,21 +3018,86 @@ function tr_trialRoutineBegin(snapshot) {
     routineTimer.reset();
     tr_trialMaxDurationReached = false;
     // update component parameters for each repeat
-    tr_word.setText(word);
-    tr_box.setText('');
-    tr_box.refresh();
-    // reset btn_next to account for continued clicks & clear times on/off
-    btn_next.reset()
-    // reset btn_idk to account for continued clicks & clear times on/off
-    btn_idk.reset()
+    // Run 'Begin Routine' code from tr_html
+    // ===== tr_trial: Begin Routine (JS) =====
+    // Çeviri ekranı (HTML): bilgisayar, tablet ve telefonda çalışır.
+    window.tr_done = false;
+    window.tr_count = (window.tr_count || 0) + 1;
+    (function () {
+      var t0 = performance.now();
+      if (!document.getElementById('ui-style')) { uiShow('', {buttons: [], space: false, delay: 0}); uiHide(); }
+      var old = document.getElementById('ui-overlay');
+      if (old) { old.remove(); }
+      if (!document.getElementById('tr-style')) {
+        var st = document.createElement('style');
+        st.id = 'tr-style';
+        st.textContent = ''
+          + '#ui-overlay.tr #ui-card{margin:3vh 12px 40vh}'
+          + '#tr-word{font-size:2em;font-weight:700;text-align:center;margin:.2em 0 .6em}'
+          + '#tr-input{display:block;width:100%;max-width:420px;margin:0 auto;font:inherit;font-size:1.1em;padding:.55em .8em;border:1px solid #d0d7de;border-radius:8px}'
+          + '#tr-input:focus{outline:2px solid #0969da;border-color:#0969da}'
+          + '#tr-msg{text-align:center;color:#cf222e;font-size:.9em;min-height:1.2em;margin-top:.4em}'
+          + '#ui-overlay.tr #ui-btns{margin-top:.6em}'
+          + '@media (max-height:560px){'
+          + '#ui-overlay.tr #ui-card{margin:6px 10px 60vh;padding:10px 16px;font-size:15px}'
+          + '#ui-overlay.tr #tr-word{font-size:1.5em;margin:0 0 .3em}'
+          + '#ui-overlay.tr #tr-input{font-size:16px;padding:.4em .7em}'
+          + '#ui-overlay.tr #tr-msg{min-height:1em;margin-top:.2em;font-size:13px}'
+          + '#ui-overlay.tr #ui-btns{margin-top:.3em}'
+          + '#ui-overlay.tr #ui-btns button{padding:.45em 1.6em}'
+          + '#ui-overlay.tr #ui-hint,#ui-overlay.tr .meta{display:none}'
+          + '}';
+        document.head.appendChild(st);
+      }
+      var ov = document.createElement('div');
+      ov.id = 'ui-overlay';
+      ov.className = 'tr';
+      ov.innerHTML = '<div id="ui-card">'
+        + '<div class="meta" style="text-align:center">' + window.tr_count + ' / 57</div>'
+        + '<div id="tr-word"></div>'
+        + '<input id="tr-input" type="text" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Türkçe anlamı">'
+        + '<div id="tr-msg"></div>'
+        + '<div id="ui-btns"><button type="button" id="tr-idk">BİLMİYORUM</button>'
+        + '<button type="button" id="tr-next" class="primary" disabled>İLERİ</button></div>'
+        + '<div id="ui-hint">Bilgisayarda ENTER tuşuyla da ilerleyebilirsiniz.</div>'
+        + '</div>';
+      document.body.appendChild(ov);
+      document.getElementById('tr-word').textContent = word;
+      var inp = document.getElementById('tr-input');
+      var next = document.getElementById('tr-next');
+      var msg = document.getElementById('tr-msg');
+      var btns = document.getElementById('ui-btns');
+      var showButtons = function () { window.setTimeout(function () { try { btns.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (e) {} }, 300); };
+      inp.addEventListener('focus', showButtons);
+      if (window.visualViewport) { window.visualViewport.addEventListener('resize', showButtons); }
+      function finish(resp, idk) {
+        if (window.tr_done) { return; }
+        try { inp.blur(); } catch (e) {}
+        if (window.visualViewport) { window.visualViewport.removeEventListener('resize', showButtons); }
+        psychoJS.experiment.addData('tr_answer', idk ? 'IDK' : resp);
+        psychoJS.experiment.addData('tr_dont_know', idk);
+        psychoJS.experiment.addData('tr_rt', Math.round(performance.now() - t0) / 1000);
+        window.tr_done = true;
+      }
+      inp.addEventListener('input', function () { next.disabled = (inp.value.trim() === ''); msg.textContent = ''; });
+      inp.addEventListener('keydown', function (e) {
+        e.stopPropagation();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (inp.value.trim() === '') { msg.textContent = 'Lütfen bir anlam yazınız ya da BİLMİYORUM düğmesini seçiniz.'; }
+          else { finish(inp.value.trim(), 0); }
+        }
+      });
+      inp.addEventListener('keyup', function (e) { e.stopPropagation(); });
+      next.addEventListener('click', function () { if (inp.value.trim() !== '') { finish(inp.value.trim(), 0); } });
+      document.getElementById('tr-idk').addEventListener('click', function () { finish('', 1); });
+      if (!window.isTouchDevice) { window.setTimeout(function () { inp.focus(); }, 50); }
+    })();
     psychoJS.experiment.addData('tr_trial.started', globalClock.getTime());
     tr_trialMaxDuration = null
     // keep track of which components have finished
     tr_trialComponents = [];
     tr_trialComponents.push(tr_word);
-    tr_trialComponents.push(tr_box);
-    tr_trialComponents.push(btn_next);
-    tr_trialComponents.push(btn_idk);
     
     for (const thisComponent of tr_trialComponents)
       if ('status' in thisComponent)
@@ -3142,109 +3129,7 @@ function tr_trialRoutineEachFrame() {
     if (tr_word.status === PsychoJS.Status.STARTED) {
     }
     
-    
-    // *tr_box* updates
-    if (t >= 0 && tr_box.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      tr_box.tStart = t;  // (not accounting for frame time here)
-      tr_box.frameNStart = frameN;  // exact frame index
-      
-      tr_box.setAutoDraw(true);
-    }
-    
-    
-    // if tr_box is active this frame...
-    if (tr_box.status === PsychoJS.Status.STARTED) {
-    }
-    
-    
-    // *btn_next* updates
-    if (((tr_box.text != '')) && btn_next.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      btn_next.tStart = t;  // (not accounting for frame time here)
-      btn_next.frameNStart = frameN;  // exact frame index
-      
-      btn_next.setAutoDraw(true);
-    }
-    
-    
-    // if btn_next is active this frame...
-    if (btn_next.status === PsychoJS.Status.STARTED) {
-    }
-    
-    if (btn_next.status === PsychoJS.Status.STARTED) {
-      // check whether btn_next has been pressed
-      if (btn_next.isClicked) {
-        if (!btn_next.wasClicked) {
-          // store time of first click
-          btn_next.timesOn.push(btn_next.clock.getTime());
-          // store time clicked until
-          btn_next.timesOff.push(btn_next.clock.getTime());
-        } else {
-          // update time clicked until;
-          btn_next.timesOff[btn_next.timesOff.length - 1] = btn_next.clock.getTime();
-        }
-        if (!btn_next.wasClicked) {
-          // end routine when btn_next is clicked
-          continueRoutine = false;
-          
-        }
-        // if btn_next is still clicked next frame, it is not a new click
-        btn_next.wasClicked = true;
-      } else {
-        // if btn_next is clicked next frame, it is a new click
-        btn_next.wasClicked = false;
-      }
-    } else {
-      // keep clock at 0 if btn_next hasn't started / has finished
-      btn_next.clock.reset();
-      // if btn_next is clicked next frame, it is a new click
-      btn_next.wasClicked = false;
-    }
-    
-    // *btn_idk* updates
-    if (t >= 0.5 && btn_idk.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      btn_idk.tStart = t;  // (not accounting for frame time here)
-      btn_idk.frameNStart = frameN;  // exact frame index
-      
-      btn_idk.setAutoDraw(true);
-    }
-    
-    
-    // if btn_idk is active this frame...
-    if (btn_idk.status === PsychoJS.Status.STARTED) {
-    }
-    
-    if (btn_idk.status === PsychoJS.Status.STARTED) {
-      // check whether btn_idk has been pressed
-      if (btn_idk.isClicked) {
-        if (!btn_idk.wasClicked) {
-          // store time of first click
-          btn_idk.timesOn.push(btn_idk.clock.getTime());
-          // store time clicked until
-          btn_idk.timesOff.push(btn_idk.clock.getTime());
-        } else {
-          // update time clicked until;
-          btn_idk.timesOff[btn_idk.timesOff.length - 1] = btn_idk.clock.getTime();
-        }
-        if (!btn_idk.wasClicked) {
-          // end routine when btn_idk is clicked
-          continueRoutine = false;
-          
-        }
-        // if btn_idk is still clicked next frame, it is not a new click
-        btn_idk.wasClicked = true;
-      } else {
-        // if btn_idk is clicked next frame, it is a new click
-        btn_idk.wasClicked = false;
-      }
-    } else {
-      // keep clock at 0 if btn_idk hasn't started / has finished
-      btn_idk.clock.reset();
-      // if btn_idk is clicked next frame, it is a new click
-      btn_idk.wasClicked = false;
-    }
+    if (window.tr_done) { continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
       return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
@@ -3282,13 +3167,7 @@ function tr_trialRoutineEnd(snapshot) {
       }
     }
     psychoJS.experiment.addData('tr_trial.stopped', globalClock.getTime());
-    psychoJS.experiment.addData('tr_box.text',tr_box.text)
-    psychoJS.experiment.addData('btn_next.numClicks', btn_next.numClicks);
-    psychoJS.experiment.addData('btn_next.timesOn', btn_next.timesOn);
-    psychoJS.experiment.addData('btn_next.timesOff', btn_next.timesOff);
-    psychoJS.experiment.addData('btn_idk.numClicks', btn_idk.numClicks);
-    psychoJS.experiment.addData('btn_idk.timesOn', btn_idk.timesOn);
-    psychoJS.experiment.addData('btn_idk.timesOff', btn_idk.timesOff);
+    uiHide();
     // the Routine "tr_trial" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
